@@ -15,6 +15,8 @@ These are AI-assisted research drafts for expert review. The arguments have not 
 
 The [full manuscript](pdf/manuscript.pdf) gives the longer proposed proofs. Pages 72–79 cover the bend and the exceptional segment in dimension seven. Page 54 flags a boundary case of strict concavity that needs independent review. The [working reports](reports/) include alternative arguments and a [separate check of the bend](reports/bending.md).
 
+[Further research and calculations](reports/further/) includes a standalone gluing paper, five exploratory drafts, unfinished arguments and eight scripts.
+
 ## Reproduce the results
 
 With TeX Live, latexmk and uv installed, run the following from the repository root.

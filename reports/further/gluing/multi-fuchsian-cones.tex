@@ -1,0 +1,1049 @@
+% !TeX program = pdflatex
+% Standalone source. Run pdflatex twice, or latexmk -pdf.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1.1in,top=1.03in,bottom=1.05in,headheight=15pt,headsep=18pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathpazo}
+\usepackage[scaled=.91]{helvet}
+\usepackage{array,booktabs,microtype,xcolor,fancyhdr,titlesec,enumitem,needspace}
+\definecolor{ink}{HTML}{182D42}
+\definecolor{sea}{HTML}{056760}
+\usepackage[unicode,colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,
+ pdftitle={Exact gluing and exposed faces of multi-Fuchsian length cones},
+ pdfsubject={Hyperbolic surfaces, geodesic currents, and entropy}]{hyperref}
+\usepackage{bookmark}
+\bookmarksetup{depth=2}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\setlist{nosep,topsep=5pt,leftmargin=*}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{ink}\sffamily\footnotesize Multi-Fuchsian length cones}
+\fancyhead[R]{\color{sea}\sffamily\footnotesize Research draft}
+\fancyfoot[C]{\sffamily\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\titleformat{\section}{\color{ink}\sffamily\bfseries\Large}{\textcolor{sea}{\thesection}}{.7em}{}
+\titleformat{\subsection}{\color{ink}\sffamily\bfseries\large}{\thesubsection}{.65em}{}
+\titleformat{\subsubsection}{\color{ink}\sffamily\bfseries\normalsize}{\thesubsubsection}{.6em}{}
+\titlespacing*{\section}{0pt}{2.0ex plus 1ex minus .3ex}{1.0ex}
+\titlespacing*{\subsection}{0pt}{1.8ex plus .8ex minus .2ex}{.7ex}
+\newtheoremstyle{result}{9pt}{9pt}{\itshape}{}{\color{sea}\bfseries}{.}{.5em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.2em}
+\linespread{1.03}
+\raggedbottom
+\widowpenalty=5000 \clubpenalty=5000
+\begin{document}
+\thispagestyle{empty}
+\noindent{\sffamily\small\bfseries\color{sea} RESEARCH DRAFT\hfill 12 DECEMBER 2026}\par
+\vspace{.55em}\hrule height .6pt
+\vspace{2.1em}
+{\noindent\sffamily\bfseries\color{ink}\fontsize{26}{31}\selectfont
+Exact gluing and exposed faces\\of multi-Fuchsian length cones\par}
+\vspace{1.4em}
+\noindent{\large\itshape Prescribing geodesic currents on closed hyperbolic surfaces\par}
+\vspace{1.7em}
+\noindent\textbf{\color{sea}Abstract.}
+A finite tuple of marked hyperbolic metrics assigns a vector of lengths to each geodesic current. We study which parts of the resulting convex cone can be prescribed on a closed surface. Our gluing criterion asks for an auxiliary closed tuple whose lengths satisfy the desired inequalities strictly. Under this hypothesis, one can attach finitely many prescribed bordered cores and preserve their full contact sets simultaneously. This includes supports through the diagonal. A Liouville-current obstruction rules out unconditional adjoining of the diagonal.
+\par\smallskip
+We give a second-variation criterion for finding auxiliary metrics and construct a continuous interval of uniquely exposed currents on a pair of pants. A four-metric example exposes every nonperipheral simple slope on a one-holed torus. Finally, we give an entropy argument for cancellation of the active coefficients in classes of equal average length. For triples, transverse intersections then force a common isometric subsurface.
+\par\vspace{1em}
+{\setlength{\parskip}{0pt}\small\tableofcontents}
+\vfill
+\noindent\textcolor{sea}{\rule{\linewidth}{.5pt}}\par
+\noindent\small\textbf{Status.} These are proposed arguments for independent verification. The gluing and symbolic constructions do not depend on the entropy argument. The last section records the outstanding prescription problem.\par\normalsize
+\clearpage
+
+\section{Exact prescription by strict auxiliary metrics}\label{sec:glue}
+Let $X=(X_1,\ldots,X_d)$ be a tuple of marked hyperbolic metrics on a compact oriented surface $S$ of negative Euler characteristic. Boundaries, when present, are geodesic. Write
+\[
+ {\cal L}_X(\mu)=(\ell_{X_1}(\mu),\ldots,\ell_{X_d}(\mu)),\qquad
+ C(X)={\cal L}_X(\operatorname{Curr}(S)).
+\]
+We also use $\ell_X$ for the vector of lengths when the argument is a curve. We use positive, unoriented geodesic currents. On a bordered surface we take currents supported on the convex core, including the boundary currents. A contact of $h$ is a current with $h({\cal L}_X(\mu))=0$ when $h$ is nonnegative on $C(X)$. Put $\mathbf1=(1,\ldots,1)$ and $K^*=\{h:h|_K\geq0\}$. All interiors are ambient unless otherwise specified.
+
+We use compactness of the slice of currents of unit length, density of weighted closed curves, and the correspondence between currents and flip-invariant geodesic-flow measures \cite{Bonahon,Sigmund}. On a bordered core these properties also follow from the reduced-word coding of its free group. Thus $C(X)$ is the closed convex cone generated by the translation length vectors. Its nonzero vectors have strictly positive coordinates. For background on the problem see \cite{DGK,CK}.
+
+\begin{theorem}[Strict auxiliary gluing]\label{thm:glue}
+On each of finitely many compact connected cores $P_j$ with nonempty geodesic boundary prescribe a tuple $X^j$ of $d$ marked metrics. Let $D$ be a nonempty compact set of nonzero covectors such that, for every $h\in D$,
+\[
+ h({\cal L}_{X^j}(\mu))\geq0
+ \qquad(\mu\in\operatorname{Curr}(P_j),\ \text{all }j).
+\]
+Suppose a closed surface $M$ has a tuple $Y$ with
+\begin{equation}\label{eq:strict}
+ h({\cal L}_Y(\nu))>0
+ \qquad(h\in D,\ 0\ne\nu\in\operatorname{Curr}(M)).
+\end{equation}
+The auxiliary metrics may repeat. In every sufficiently large genus there is a closed tuple $Z$ extending the $X^j$ on disjoint isometrically embedded marked cores $\iota_j(P_j)$. All $h\in D$ are nonnegative on $C(Z)$ and, simultaneously,
+\begin{equation}\label{eq:contacts}
+ \{\mu:h({\cal L}_Z(\mu))=0\}
+ =\sum_j\iota_{j*}\{\nu:h({\cal L}_{X^j}(\nu))=0\}.
+\end{equation}
+\end{theorem}
+
+\begin{corollary}[Equality of cones]\label{cor:cone}
+Let $K$ be the cone generated by the prescribed core cones. If $C(Y)\setminus\{0\}\subset\operatorname{int}K$ for some closed tuple, then $C(Z)=K$ with exactly the contact sets in \eqref{eq:contacts} for all supporting planes.
+\end{corollary}
+\begin{proof}
+The finite sum of core cones is closed, by compactness after normalization by the first coordinate. Apply the theorem with $D=K^*\cap\{\|h\|=1\}$. Duality gives $C(Z)\subset K$, and inclusion of the cores gives the reverse inclusion. For a larger target $K$ containing the core cones, the same proof gives containment and \eqref{eq:contacts}.
+\end{proof}
+
+Taking all $Y_i$ equal recovers the case $\inf_{h\in D}h(\mathbf1)>0$. The purpose of a variable auxiliary tuple is to allow $h(\mathbf1)=0$ or even $h(\mathbf1)<0$. We prove Theorem~\ref{thm:glue} in the remainder of this section. Compactness gives a constant $c>0$ such that $h({\cal L}_Y(\nu))\geq c\ell_{Y_1}(\nu)$ uniformly for $h\in D$.
+
+\subsection{Closing based segments simultaneously}
+
+\begin{lemma}\label{lem:close}
+For finitely many convex cocompact Fuchsian markings $\rho_i$ of a non-elementary surface group, with basepoints $o_i$, there are a finite set $F$ of group elements and a constant $B$ such that for each $g$ some common $f\in F$ satisfies
+\[
+ |d(o_i,\rho_i(g)o_i)-\ell_i(gf)|\leq B
+ \qquad\text{for all }i.
+\]
+The estimate permits initial and terminal points varying in fixed compact lift sets. For corresponding displacement vectors $b$ one consequently has $h(b)\geq-B'$ on the prescribed cores and $h(b)\geq c b_1-B'$ on the original closed auxiliary surface, uniformly on $D$.
+\end{lemma}
+\begin{proof}
+Choose matrix coordinates based at $o_i$. For any sequence of escaping group elements, subsequential limits of the matrices divided by their operator norms are rank one in every factor. For any such collection $Q_i$, choose $f$ so that $\operatorname{tr}(Q_i\rho_i(f))\ne0$ for all $i$. Each excluded condition asks that $\rho_i(f)$ send the image line of $Q_i$ to its kernel. Choose a hyperbolic element with fixed points avoiding all the respective source lines, possible by taking sufficiently many elements with pairwise disjoint fixed point sets. Among its powers each condition excludes at most one exponent.
+
+Compactness of the simultaneous normalized limit set now gives a finite list of multipliers and a positive uniform lower bound on the absolute normalized traces for all sufficiently large $g$, using the best multiplier on the list. Since $d(o_i,\rho_i(g)o_i)=2\log\|\rho_i(g)\|$ in the chosen coordinates, the trace formula gives the claim. Enlarge the constant for the finitely many bounded cases. Compact endpoint changes cost a bounded amount by the triangle inequality, and the last assertions follow by applying the length inequalities to $gf$. In the applications to large covers we close in the original group of $M$, keeping this bound independent of the cover.
+\end{proof}
+\subsection{Replacing a point by a geodesic boundary}
+
+We give details of the auxiliary pieces. A port is a boundary circle to
+be glued to another piece. The list of lengths required in each metric
+is finite. It includes the lengths of the prescribed boundaries and,
+for connections between auxiliary pieces, the entries of a fixed
+vector $v$ with $\inf_{h\in D}h(v)>0$, for instance the length vector
+of a nontrivial closed curve on $M$. By compactness of $D$, a small
+perturbation of this vector still works. We choose its coordinates
+pairwise distinct, so that a single extra joining circle will distinguish
+all final marked metrics. We use only boundedly many ports per piece. All estimates below are independent of the number of
+copies of a piece.
+
+Choose a point of $M$ and smooth marking maps which identify small
+polar disks there isometrically, using fixed oriented frames. This can
+be arranged by isotopy. For arbitrarily large $R$ we may take a single
+connected finite cover in which a prescribed finite number of lifts of
+the point have disjoint embedded disks of radius $3R$ in every metric.
+Indeed, residual finiteness gives a normal cover excluding all nonidentity
+elements moving a chosen lift at most $6R$ in any metric. Take a
+further connected cover of sufficiently large degree and use distinct
+lifts of the same point of the first cover. Denote the genus of the
+resulting closed cover by $G$.
+
+Here is the construction in one metric. Allow each trial length $l$
+to range independently from half to twice its target. Write
+$a=l/(2\pi)$ and use an angular coordinate of period $2\pi$.
+In place of the disk about a selected point put an annulus with metric
+\[
+ dr^2+f(r)^2d\theta^2,\qquad
+ f(r)=(1-\chi(r/R))a\cosh r+\chi(r/R)\sinh(r+\log a),
+\]
+where $\chi$ is smooth, takes values in $[0,1]$, vanishes up to
+$1/3$ and equals one from $2/3$ onwards. At the outer end identify
+$s=r+\log a$ with the old polar radius, ending at $s=R$.
+At $r=0$ we have a geodesic boundary. Since
+\[
+ a\cosh r=\sinh s+(1+a^2)e^{-s}/2,
+\]
+the curvature $-f''/f$ is $-1+o(1)$ uniformly, and on $r\ge T$
+for large fixed $T$ the new metric and the old one in coordinate
+$s$ differ in relative norm and first covariant derivative by
+$O(e^{-2T})$. Indeed the ratio $f/\sinh s$ differs from one by
+this amount together with its first derivative, and the polar
+orthonormal frame has bounded connection coefficients there.
+
+Double along all the boundaries and uniformize the smooth doubled
+metric $g$ to $e^{2u}g$ of curvature $-1$. Reflection preserves the
+new metric by uniqueness. The equation
+$\Delta_g u=K_g+e^{2u}$ and the maximum principle give
+$\|u\|_\infty=o(1)$. Also $\|du\|_\infty=o(1)$ by interior elliptic
+estimates on disks with uniformly controlled metric coefficients.
+For clarity, in the annuli use boxes of fixed small radial size
+and angular size proportional to $1/f$ at the center, rescaling
+the angular variable, and reflect at zero. Elsewhere one can use
+ordinary hyperbolic disks, lifting locally as necessary.
+The uniformized lengths are thus $l(1+o(1))$ uniformly. They
+depend continuously on all the trial lengths by elliptic dependence
+after smooth identification of the doubles (the linearization
+$\Delta_g-2e^{2u}$ is invertible). The map taking each trial length
+to the target divided by the ratio of actual to trial length maps
+the product box into itself. Brouwer's theorem supplies the exact
+lengths simultaneously.
+
+We record two details about the markings. Identify the annulus with
+the real oriented blowup of the disk, using $s=r+\log a$ outside
+a fixed large radius and a smooth increasing interpolation from
+$s=0$ at $r=0$, with derivative bounded above and away from zero.
+Thus the old marking maps lift to uniformly bilipschitz comparisons
+of the new metrics. Indeed away from small disks both metrics in
+each comparison are uniformly comparable to their respective old
+metrics, and close to zero the maps preserve polar coordinates in
+the blowup. The same bounds hold on intermediate compact radial
+ranges. This argument does not require that large polar disks
+correspond under the old markings. On the boundary use normalized
+arclength from the marked origin instead of normalized angle.
+The change is uniformly bilipschitz and can be interpolated to the
+identity in a fixed collar by linearly interpolating increasing
+lifts. We use compatible normalized arclength markings also on the
+prescribed pieces and glue by fixed orientation reversing circle
+identifications in these coordinates. All comparisons of the resulting
+closed metrics $Z_i$ are therefore uniformly bilipschitz. On filling
+the auxiliary pieces back in, the comparisons away from a fixed
+neighborhood of the ports are exactly the old markings in the
+coordinates just described.
+
+\subsection{Matching and cutting geodesics}
+
+We explain the estimates on a closed geodesic in all the metrics,
+using the first as reference. Geodesics equal to a joining circle
+or lying in a prescribed piece already satisfy the required inequalities.
+In the universal covers the marking comparisons are uniformly
+bilipschitz maps of hyperbolic planes. A lifted reference axis maps
+within bounded Hausdorff distance of the corresponding axis by the
+Morse lemma. We will use the following more precise facts, with all
+bounds uniform.
+
+First, the crossings of joining lines correspond in order and their
+points match up to bounded distance, even at arbitrarily small
+angles. Order follows from separation by disjoint lines and the
+induced homeomorphism at infinity. For a line and an ideal point
+off its ends, the foot of the perpendicular from that ideal point
+is carried within bounded distance of the corresponding foot.
+Indeed it is a center of the ideal triangle formed with the two
+ends of the line, up to a universal error. The Morse lemma on its
+three sides and bounded diameter of the intersection of fixed
+neighborhoods of the three sides give the assertion. The crossing
+is the midpoint on the joining line of the feet from the two ends
+of the crossing axis, as is seen with joining line $(0,\infty)$
+and axis ends $-x,y$ with $x,y>0$, where the crossing height is
+$\sqrt{xy}$. The comparison restricted to a joining line is affine
+in arclength, proving the claim.
+
+Second, all other cut points can be matched in order at bounded
+distance from their images, periodically and respecting these
+crossings. To see this, project the image of the parametrized
+reference axis onto the target axis. Its signed coordinate is a
+continuous quasi-isometry of lines tending to the appropriate
+infinities, with uniformly bounded backtracking. Indeed any reversal
+must be recovered, and two times with equal projection are a bounded
+distance apart by the Morse bound and bilipschitz comparison.
+On each interval of crossings take the running maximum, clipped
+to the target interval, assigning the exact endpoints. This
+changes coordinates by bounded amounts. With no crossings use
+the running supremum from minus infinity. Coincident cuts are
+allowed. The construction commutes with the period translations.
+
+In each auxiliary passage mark the portions in the reference
+annuli $0\le r\le T$, for $T$ large but fixed. There is at most
+one such interval per lifted port in a passage. In fact on
+$T\le r\le R/4$ the levels are strictly convex towards increasing
+$r$ by the formula for the metric and the gradient estimate for
+$u$ (the Hessian of $r$ on unit level tangents is positive).
+More intrinsically, each lifted level $r=T$ bounds with its
+joining line a convex strip in the hyperbolic plane. This follows
+from local convexity of the closed strip and completeness, or by
+taking intrinsic shortest paths, which by local convexity are
+ambient geodesics. The same observation applies at $R/4$.
+Distinct lifted strips of width parameter $T$ are separated
+within the piece by at least $2(1-o(1))(R/4-T)$, since their
+enlargements are disjoint and radial distance costs at least
+$(1-o(1))|dr|$. This applies also to distinct lifts of one port.
+Thus the intervening outside intervals are long. The description
+is cyclic for geodesics entirely in an auxiliary piece. A complete
+axis contained in one bounded-width strip must be the joining
+line itself.
+
+Match these physical cuts by the preceding rule. Each matched
+inside interval has endpoints within a bounded distance depending
+on $T$ of the corresponding joining line. Its vector of lengths is
+\[
+                 |n|\,L+O_T(1),
+\]
+where $L$ is the vector of actual port lengths and $n$ is common
+to all factors. Indeed project the reference endpoints to the
+line and take their signed separation in units of its length.
+The images of these projections are uniformly close, with a bound
+depending on $T$, to the matched endpoints, and the comparison
+on the line preserves normalized distance. This argument also
+covers intervals ending at an actual crossing. Hence the contribution
+to any $h\in D$ is at least $-O_T(1)$.
+
+On the matched outside intervals the distance from every boundary
+of the piece is at least $T/C-C$ for a uniform $C$, after increasing
+$C$ if necessary. In the reference metric this follows by the
+radial lower bound. In the other metrics use bilipschitz comparison
+and the Morse bound, observing that the continuous projection of
+the reference subarc covers the matched segment except possibly
+for bounded end intervals. Equivalently one may measure distance
+to the union of all joining lines. In particular the old polar
+coordinates apply, and each such arc in the filled metric has
+speed within $1+O(\eta)$ of one and absolute geodesic curvature
+at most $\eta$, where $\eta$ can be made arbitrarily small by
+taking $T$ large and then $R$ large. This follows from the
+first derivative estimates above and the connection formula for
+a conformal change. Here distance from boundary forces large
+radial parameter wherever the arc lies in a modified disk, by
+the upper bound on radial path length.
+
+\subsection{Estimating the outside intervals}
+
+For an arc of length $b$ parametrized by arclength in the filled
+hyperbolic plane with curvature bounded by $\eta<1$, its endpoint
+distance is at least $\sqrt{1-\eta^2}\,b$. Indeed if $p$ is
+distance from the initial point and $q=p'$, then
+\[
+ q'\ge \coth(p)(1-q^2)-\eta\sqrt{1-q^2}.
+\]
+Starting with $q=1$ this prevents a drop below
+$\sqrt{1-\eta^2}$, and also prevents a return to the initial point.
+
+For each outside interval of reference length $b_1$ let $b_i$
+be the matched lengths. In the filled base $M$ join the endpoints
+to the marked center by paths of length $O_T(1)$. These can be
+chosen so the resulting based words agree in all markings.
+In detail, the reference endpoints lie on $r=T$ and have radial
+paths to their centers. Transport the paths by the old markings
+and append the bounded corrections from the images of the cuts to
+the matched cuts. Those corrections can be taken in the auxiliary
+piece by convexity of its lift, and remain outside the small
+modified neighborhoods by the lower distance estimate at the cuts.
+The marked reference subarc and the matched subarc with these
+corrections are homotopic in the auxiliary piece by lifting.
+Filling preserves this homotopy, and the old and new identifications
+agree along the outside subarc. Projection of the cover to $M$
+therefore gives the claimed common word. Its displacement vector
+$d$ satisfies
+\[
+ |d_i-b_i|\le C\eta b_i+O_T(1),\qquad b_i\le C b_1+C,
+\]
+the latter by bilipschitz comparison and bounded errors at cuts.
+By Lemma~\ref{lem:close} and compactness of $D$ we obtain
+\[
+ h(b)\ge (c-O(\eta))b_1-O_T(1).
+\]
+For a periodic geodesic with no visits or crossings the same
+argument uses the filled free homotopy class. Apply the curvature
+estimate to arbitrarily many periods and divide by their number
+to compare translation lengths. The filled class is nontrivial
+by the lower bound, and the strict auxiliary inequality applies
+without additive loss.
+
+Each passage through a prescribed piece costs at worst a uniform
+constant in the inequality, again by Lemma~\ref{lem:close}.
+Indeed choose lifts of the reference endpoints in fixed compact
+fundamental boundary intervals by deck transformations separately
+at the two ends. Applying the same transformations in every metric
+places the matched endpoints in fixed compact sets by the crossing
+estimate. The relative deck element is common and intrinsic
+displacements equal segment lengths by convexity.
+
+Choose $T$ so the coefficient loss above is less than $c/2$ for
+all sufficiently large $R$. Each auxiliary passage between crossings
+has at least one outside interval, since its endpoint lines are
+distinct. The number of inside intervals is at most twice the
+number of outside intervals, and the number of prescribed passages
+is at most the number of outside intervals because prescribed
+pieces are joined only to auxiliary pieces. The cyclic case obeys
+the same bounds. Taking $R$ sufficiently large now absorbs all
+additive losses. Denote the union of the open auxiliary regions outside
+the closed strips by $U$. For the reference geodesic representative
+$\gamma_1$ of each closed class $\gamma$ we have proved, simultaneously
+for every $h\in D$,
+\begin{equation}\label{eq:strict-outside}
+ h(\ell_Z(\gamma))\ \geq\ c_0\int_{\gamma_1}\mathbf1_U\,ds_{Z_1}
+ \qquad\text{for a fixed }c_0>0.
+\end{equation}
+
+By density of weighted closed geodesics in currents the same
+inequality holds with that time replaced by the integral of
+any continuous function between zero and one supported over those
+open regions, using the reference geodesic flow measure of the
+current. Thus a contact current avoids those regions. A complete
+geodesic remaining in the complement lies in a prescribed piece
+or is a joining line. Indeed the lifted components are bounded
+neighborhoods of convex prescribed lifts or single joining lines,
+and a complete geodesic at bounded distance from a closed convex
+set with both ideal endpoints in its ideal boundary lies in that
+set. The auxiliary-to-auxiliary joining lines have strictly positive
+pairing. Restricting the current to the disjoint invariant sets
+of geodesics in the prescribed pieces and to the remaining joining
+lines therefore gives exactly sums of prescribed contact currents,
+since every summand has nonnegative pairing. Conversely all those
+sums are contacts by geodesic convexity.
+
+\subsection{Choice of genus}
+
+Use one main auxiliary piece with a port for every prescribed
+boundary and two extra ports of vector $v$. Pair the extra ports,
+or insert a chain between them. A two-port copy of the closed
+cover with two disks removed increases genus by $G$. A block made
+from two three-port copies joined to each other along two pairs
+of ports has two ports left and increases genus by $2G+1$.
+These counts follow by additivity of Euler characteristic under
+circle gluings. All extra ports have vector $v$. The nonnegative
+combinations of $G$ and $2G+1$ contain every sufficiently large
+integer since they are coprime. The estimates used only the fixed
+finite list of piece types and so hold throughout this construction.
+
+This completes the proof of Theorem~\ref{thm:glue}.\hfill$\square$
+
+\section{The obstruction to adjoining the diagonal}\label{sec:obstruction}
+\begin{proposition}\label{prop:obstruction}
+For pairwise distinct marked hyperbolic metrics on a closed surface, each coordinate is strictly smallest on some length vector. In particular a nonzero $h\in C(X)^*$ with $h(\mathbf1)=0$ has at least two positive coefficients.
+\end{proposition}
+\begin{proof}
+Normalize the Liouville current $\lambda_i$ of $X_i$ by $\ell_{X_i}(\lambda_i)=1$. The average stretch inequality gives
+\[
+                       \ell_{X_j}(\lambda_i)>1 \quad(j\ne i).
+\]
+Here are details of the strictness. The geodesic flows are related by a positive Hölder time change with periods $\ell_{X_j}$ on the flow of $X_i$. For instance, take the cocycle of frames in Section~\ref{sec:entropy} and average it over a sufficiently long time interval of length $T$, using the speed $v\mapsto\tau_j(v,T)/T$. Integration along an orbit differs from the cocycle by a coboundary, and this changes the frame correspondence by a shift along flow lines. Positivity makes it an orbit equivalence. The boundary conjugacy is bi-Hölder by the equivariant quasi-isometry of the hyperbolic planes.
+
+The Liouville probability is the measure of maximal entropy of the first flow, of entropy one. The mean speed is $\ell_{X_j}(\lambda_i)$ by periodic approximation. Abramov's formula and the variational principle bound this mean below by one. Equality would make this probability an equilibrium state both for the constant potential $-1$ and for minus the speed, each of pressure zero. Equality of equilibrium states for Hölder potentials gives equality of their periods by the Gibbs estimates on repeated periodic orbits \cite{Bowen,BR,PP}. Marked length spectrum rigidity \cite{Otal} then gives the same marked metric. Finally if $i$ were the sole positive coefficient of $h$, then $h({\cal L}_X(\lambda_i))<0$, a contradiction.
+\end{proof}
+
+A simultaneous necessary condition also follows. The matrix
+\[
+ B_{ij}=\ell_{X_i}(\lambda_j)-1
+\]
+is symmetric by the intersection formula for Liouville currents and the common self-intersection for a fixed topology \cite{Bonahon}. It has zero diagonal and strictly positive off-diagonal entries. If $C(X)$ is full dimensional, $Bh$ is strictly positive coordinatewise for every nonzero $h\in C(X)^*$ annihilating $\mathbf1$. Indeed equality in one coordinate would give zero integral of the corresponding Hölder length potential against a maximal-entropy probability of full support. Since all its periodic averages are nonnegative, all invariant averages are nonnegative. That probability would be an equilibrium state both for zero and for minus the length potential, at equal pressure. The same period argument would force $h$ to vanish on the entire cone.
+
+\subsection{A bordered counterexample}
+Fix two distinct metrics on a pair of pants. In a third metric take a classical free group with two long generators of length $T$, holding the configuration of the four fixed points constant with disjoint axes as in Section~\ref{sec:interval}. A cyclically reduced word of length $n$ has third length $Tn+O(n)$ uniformly as $T\to\infty$. This follows from the expanding eigenline estimate of that section. In the first two metrics the lengths are at most $Cn$ by the triangle inequality for based displacements. For $T$ sufficiently large, $2\ell_3-\ell_1-\ell_2$ has a strict positive margin per letter and hence on all nonzero currents. Adjoining $\mathbf1$ to the core cone produces a supporting covector $(-1,-1,2)$. Proposition~\ref{prop:obstruction} rules out this cone for closed metrics. Repeating a metric cannot help, since the prescribed cone already distinguishes the three coordinates.
+
+\subsection{Auxiliary tuples far from the diagonal}
+For contrast, fix a closed metric $Y_0$ and simple closed curves $\alpha,\beta$ that fill the surface. Let $Y_{\alpha,n}$ and $Y_{\beta,n}$ be changes of marking by their $n$th Dehn twists. On the slice $\ell_{Y_0}(\mu)=1$ one has uniformly
+\[
+ \frac1n\ell_{Y_{\alpha,n}}(\mu)\longrightarrow
+    \ell_{Y_0}(\alpha)i(\alpha,\mu)
+\]
+and the analogous formula for $\beta$. One verification uses the convergence of the twisted Liouville currents divided by $n$. For a fixed closed test curve the limit follows by cutting at its crossings with $\alpha$ and inserting $n$ turns. In a lift the intervening segments join distinct axis lifts, so the lengths differ from the total inserted length by a bounded amount depending on the test curve. A finite filling set of test curves bounds the normalized currents in a compact set. Intersection with all closed curves determines the limit, and joint continuity gives uniformity on the compact slice \cite{Bonahon}. The sum of the two limits is strictly positive there, since the pair fills. Thus for any $0<\delta<1/2$ and all large $n$ the tuple satisfies
+\[
+ a\ell_{Y_{\alpha,n}}+(1-a)\ell_{Y_{\beta,n}}-\ell_{Y_0}>0
+       \qquad(\delta\le a\le1-\delta)
+\]
+on every nonzero current. Its cone misses the diagonal, and any target containing its projectivization strictly in the interior qualifies for Corollary~\ref{cor:cone} when generated by the prescribed pieces.
+\section{A quadratic criterion at the diagonal}\label{sec:germ}
+
+The following test uses only the germ of the proposed cone at the diagonal.
+We identify covectors with their coefficient vectors and write $K^*$ for
+the dual with nonnegative pairing.
+
+\begin{theorem}\label{thm:germ}
+Let $K\subset\mathbb R^d$ be a closed convex cone containing $\mathbf1$,
+and set $N=K^*\cap\mathbf1^\perp$. Suppose $t_1,\ldots,t_d\in\mathbb R^r$,
+$r\ge1$, satisfy
+\[
+ \big((1+\langle t_i,x\rangle/2)^2\big)_{i=1}^d\in K
+ \quad\text{for all $x$ near $0$},
+ \qquad
+ M_h=\sum_i h_i t_i t_i^{\mathsf T}\succeq0,\quad M_h\ne0
+ \quad(0\ne h\in N).
+\]
+Then on any closed oriented surface of genus $g\ge2$ with $6g-6\ge r$
+there are pairwise distinct marked hyperbolic metrics $Y_i$, arbitrarily
+close to any one prescribed metric, such that
+\[
+ C(Y)\setminus\{0\}\subset\operatorname{int}K .
+\]
+For polyhedral $K$ the germ condition may be replaced by
+$\sum_i h_i t_i=0$ for all $h\in N$.
+\end{theorem}
+
+\begin{proof}
+Pairing the germ with $h\in N$ shows that its linear coefficient vanishes
+and its quadratic form is nonnegative. Conversely these two properties
+suffice for the germ when there are finitely many defining inequalities,
+since all the other inequalities are strict at $\mathbf1$.
+
+We prove the uniform second variation estimate needed here directly.
+For related length Hessian formulas see \cite{Wolf}.
+Fix a base hyperbolic metric $g_0$ and an injective real linear map
+$x\mapsto\phi_x$ into the holomorphic quadratic differentials of $g_0$,
+which have real dimension $6g-6$. Write
+$A_x=g_0^{-1}\operatorname{Re}\phi_x$.
+This endomorphism is symmetric and traceless, with
+$A_x^2=|\phi_x|_{g_0}^2 I$, and satisfies the Codazzi equation
+$(\nabla_v A_x)w=(\nabla_w A_x)v$ by the Cauchy--Riemann equations.
+For small $x$ put
+\[
+ b_x=g_0((I+A_x)\cdot,(I+A_x)\cdot),\qquad g_x=e^{2u_x}b_x
+\]
+where $g_x$ has curvature $-1$. The connection of $b_x$ is
+$(I+A_x)^{-1}\nabla((I+A_x)\cdot)$ by metric compatibility and Codazzi,
+so its curvature is $-1/\det(I+A_x)$ by conjugating the curvature
+operator and dividing by the area factor. With $\Delta$ nonpositive,
+$\Delta_{b_x}u_x=K_{b_x}+e^{2u_x}$. Thus elliptic implicit
+differentiation at zero gives, uniformly in smooth norms of any fixed order,
+\[
+ u_{\tau x}=\tau^2 U_x+O(\tau^3),\qquad
+ U_x=(2-\Delta_{g_0})^{-1}|\phi_x|_{g_0}^2
+ \qquad (|x|=1).
+\]
+
+For every nontrivial closed class $\gamma$ we claim
+\[
+ \frac{\ell_{g_x}(\gamma)}{\ell_{g_0}(\gamma)}
+ =1+a_\gamma^{\mathsf T}x+x^{\mathsf T}Q_\gamma x+O(|x|^3),
+ \qquad Q_\gamma\succeq a_\gamma a_\gamma^{\mathsf T}/4+\eta I
+\]
+with $\eta>0$, bounded coefficients and uniform remainder.
+Work on the cyclic cover in Fermi coordinates
+$dr^2+\cosh^2 r\,ds^2$ along the axis of period $P$.
+For unit $x$ the $g_{\tau x}$ geodesic is a periodic graph
+$r=\tau w(s)$ with $w$ uniformly bounded in $C^2$ and
+$w=w_0+O(\tau)$ there. Indeed the graph length Euler equation at
+$(\tau,r)=(0,0)$ has graph derivative $-d^2/ds^2+1$.
+Its inverse on periodic functions is convolution on the line with
+$e^{-|s|}/2$, bounded from $C^0$ to $C^2$ independently of $P$.
+All derivatives through order three of the equation as a map
+$\mathbb R\times C^2\to C^0$ are uniformly bounded on a fixed small ball,
+by compactness of the base frame bundle and the local Fermi formulas.
+The contraction proof of the implicit function theorem therefore gives
+a uniform parameter interval and bounded first three graph derivatives
+in $\tau$. Uniqueness of the closed geodesic identifies this solution.
+
+Write $\alpha,\beta$ for the first column of $A_x$ in the orthonormal
+frame $(\operatorname{sech}r\,\partial_s,\partial_r)$, evaluated on the
+axis. Expanding the norm of $(I+\tau A_x)(\partial_s+\tau w'\partial_r)$
+at $r=\tau w$ and including the conformal factor gives the integrand
+\[
+ 1+\tau\alpha+\tau^2\left(
+ U_x+\tfrac12 w^2+w\partial_r\alpha+\beta w'
+ +\tfrac12(w'+\beta)^2\right)+O(\tau^3).
+\]
+Here $\partial_r\alpha=\beta'$ on the axis by Codazzi, so the two mixed
+terms integrate to zero. Denoting period averages by brackets, we obtain
+$a_\gamma^{\mathsf T}x=\langle\alpha\rangle$ and
+$x^{\mathsf T}Q_\gamma x\ge\langle U_x\rangle$.
+The Taylor coefficients are linear and quadratic by smooth dependence
+on the vector parameter, with the asserted uniform bounds.
+
+To estimate the last average use $z=s+iy$, $dy=\operatorname{sech}r\,dr$,
+$y(0)=0$, and write $\phi_x=F(z)\,dz^2$. There is a uniform $c>0$
+such that the complex variance of $F$ on every unit interval of the real
+axis is at least $c$. Indeed the variance depends continuously on the
+initial unit tangent and on $|x|=1$, a compact parameter space.
+Zero variance would make $F$ constant throughout the strip by holomorphicity.
+A nonzero constant would have norm proportional to $\operatorname{sech}^2r$
+on the universal cover, impossible by deck invariance since the maximum
+locus would be a single geodesic. The zero constant contradicts injectivity.
+Averaging the unit interval bound over starting points modulo $P$ gives
+$\langle|F|^2\rangle\ge\langle\alpha\rangle^2+c$ at $y=0$.
+By Parseval the mean of the two period averages of $|F|^2$ at heights
+$\pm y$ is at least the central one, since each squared Fourier
+coefficient acquires a hyperbolic cosine factor.
+
+Consequently the even part $V(r)$ of the period average of $U_x(s,r)$
+satisfies
+\[
+ (2-\partial_r^2-\tanh r\,\partial_r)V
+ \ge(\langle\alpha\rangle^2+c)\operatorname{sech}^4r .
+\]
+The same operator takes $\operatorname{sech}^2 r$ to
+$4\operatorname{sech}^4 r$. Comparison applies on the whole line since
+$U_x\ge0$ and the comparison function tends to zero. At $r=0$ this proves
+the claim with $\eta=c/4$.
+
+Take $Y_i=g_{\varepsilon t_i}$. After dividing by the base length,
+the length vector equals the prescribed germ at $x=\varepsilon a_\gamma$
+plus
+\[
+ \varepsilon^2\big(t_i^{\mathsf T}
+ (Q_\gamma-a_\gamma a_\gamma^{\mathsf T}/4)t_i\big)_i
+ +O(\varepsilon^3).
+\]
+On unit $h\in N$ the pairing with the quadratic coefficient is at least
+$\eta\operatorname{tr}M_h$, uniformly positive by compactness. By boundedness
+this remains uniformly positive in a neighborhood of that set in the unit
+dual. On its compact complement $h\cdot\mathbf1$ has a positive lower
+bound. Thus for fixed sufficiently small $\varepsilon>0$ all normalized
+length vectors have a common positive margin against the entire unit dual.
+The margin persists for convex combinations and limits, proving the
+cone inclusion. It also persists under small independent bilipschitz
+perturbations, so we can separate any coincident metrics.
+\end{proof}
+
+\begin{corollary}
+If $K$ is polyhedral and $N$ is generated by one nonzero $h$ with at
+least two positive entries, a strict auxiliary tuple exists.
+\end{corollary}
+\begin{proof}
+Choose $r=1$ and a nonzero vector $(t_i)$ supported on two positive entries
+with $\sum h_i t_i=0$. Then $\sum h_i t_i^2>0$.
+\end{proof}
+
+\clearpage
+\section{Prescribing rays and polyhedral cones}\label{sec:rays}
+Let $K\setminus\{0\}\subset(0,\infty)^d$ for a full-dimensional closed convex cone $K$.
+
+\begin{lemma}[Adding one ray]\label{lem:ray}
+Given $v\in K\setminus\{0\}$, there is a one-holed torus tuple with cone in $K$ and a simple closed geodesic whose length vector is a positive multiple of $v$. For any nonzero $h\in K^*$ its only possible projective contact in that core is the designated geodesic, and this contact occurs exactly when $h(v)=0$.
+\end{lemma}
+\begin{proof}
+Choose $w\in\operatorname{int}K$. In metric $i$ use generators $A_i,B_i$ with axes intersecting perpendicularly and lengths $Tv_i,Tw_i$. For $T$ large the four paired half-planes are disjoint, and the alternating order of the endpoints gives a one-holed torus, as in Section~\ref{sec:interval}.
+
+In a cyclically reduced word write $n_A,n_B$ for the numbers of letters of each type, counting either sign, and $s$ for the number of switches of generator, counting cyclically. Uniformly in the word,
+\[
+ \ell_i(\gamma)=Tn_Av_i+Tn_Bw_i+O(s).
+\]
+Indeed in orthonormal eigenbases the absolute value of the expanding coordinate overlap on any switch is $1/\sqrt2$, and repeats have the identity transition. In each basis the ratio of the contracting to expanding coordinate of the attracting line at the start of the corresponding suffix is $O(e^{-T\min(v_i,w_i)})$. To see this directly, write the transition as $M$ and the next ratio as $z$. For letter $C$ the new ratio is $e^{-\ell_i(C)}(M_{21}+M_{22}z)/(M_{11}+M_{12}z)$. These maps contract a common small interval into itself. Multiplying the expanding coordinate multipliers around the cycle proves the estimate, since the logarithmic correction is uniformly bounded on switches and zero on repeats.
+
+For unit $h\in K^*$ the minimum of $h(w)$ is strictly positive. As $s\le 2n_B$, large $T$ gives $h(\ell(\gamma))\ge Tn_Ah(v)+cTn_B$ for a uniform $c>0$. The same inequality holds on shift measures with letter counts replaced by their integrals, by periodic approximation. A measure with zero $B$-frequency lives on the constant $A$ or $A^{-1}$ sequences. They define the same unoriented current ray.
+\end{proof}
+
+\begin{theorem}[Polyhedral prescription]\label{thm:poly}
+Suppose $K$ is polyhedral and contains the nonzero lengths of a closed auxiliary tuple in its interior. In every sufficiently large genus $K$ is the cone of a closed tuple. One can designate a separate disjoint simple geodesic for each extreme ray, with the entire contact cone of each supporting functional equal to the positive span of the designated geodesics on its face.
+\end{theorem}
+\begin{proof}
+Apply Lemma~\ref{lem:ray} to all extreme generators. Their finitely many core cones generate exactly $K$, so Corollary~\ref{cor:cone} gives both assertions. Full dimension precludes coincident factors in the final tuple.
+\end{proof}
+
+In particular every such polyhedral cone with $\mathbf1$ interior is realizable. If $\mathbf1$ lies in the relative interior of a facet, realizability is equivalent to the inward normal having at least two positive entries. Necessity is Proposition~\ref{prop:obstruction} and sufficiency follows from Theorem~\ref{thm:germ} and the preceding construction.
+
+For any prescribed cores generating $C$, suppose $K=C+\mathbb R_{\ge0}\mathbf1$ has a strict auxiliary tuple. Add one core for $\mathbf1$ and apply Corollary~\ref{cor:cone}. This realizes $K$ exactly and keeps all original cores isometric. The only additional generator of a contact cone is the designated diagonal geodesic, and it occurs only on planes containing the diagonal. The same proof adds any finite list of rays if their joint hull with $C$ has a strict auxiliary tuple.
+\section{Sturmian contacts on a pair of pants and a one-holed torus}\label{sec:interval}
+
+Write $A,B$ for a marked free basis. For $0\leq\rho\leq1$ let $\nu_\rho$ be the shift-invariant probability obtained by coding Lebesgue measure on $[0,1)$ by
+\[
+  \omega_j(t)=\lfloor (j+1)\rho+t\rfloor-\lfloor j\rho+t\rfloor,
+  \qquad j\in\mathbb Z,
+\]
+with $0=A$ and $1=B$. We also write $\nu_\rho$ for the corresponding unoriented current, understood projectively. These are the mechanical codings of rotations, Sturmian for irrational $\rho$ \cite{MH}. At a reduced rational $p/k$ the measure is supported on one periodic orbit of least period $k$. Indeed the $k$ equal intercept intervals are permuted transitively, and the frequency forces the least period. At an irrational the probability is ergodic by irrational rotation, and aperiodic by its frequency. Its entropy is zero since the intercept partition for $n$ symbols has at most $n+1$ intervals.
+
+\begin{theorem}\label{thm:sturm}
+There is an open set of triples of marked hyperbolic metrics on a pair of pants for which every $\nu_\rho$, $0\leq\rho\leq1$, is the unique projective contact of a supporting functional. The interior rational slopes give self-intersecting curves and the irrational slopes give currents which are not measured laminations.
+
+There is an open set of quadruples on a one-holed torus for which every nonperipheral simple slope, including every irrational measured lamination slope, is the unique projective contact of a supporting functional. Here the slope circle excludes any added boundary component of a lamination.
+
+In both statements the functionals can be taken from compact families with a uniform strictly positive diagonal margin. In particular the examples persist on closed surfaces of every sufficiently large genus by Theorem~\ref{thm:glue}.
+\end{theorem}
+
+\begin{proof}
+We give the two constructions together. Put $D(u)=\operatorname{diag}(e^{u/2},e^{-u/2})$ and take
+\[
+ A_i=D(a_i),\qquad B_i=P_iD(b_i)P_i^{-1},\qquad
+ P_i=\begin{pmatrix}c_i&-\epsilon s_i\\s_i&c_i\end{pmatrix}.
+\]
+On the pants take $\epsilon=-1$, $(c_i,s_i)=(\cosh\theta_i,\sinh\theta_i)$ and
+\[
+ a=T(1,2,5),\quad b=T(1,3,8),\quad
+ \theta=(1/100,1,4),\qquad h=(-1,3,-1).
+\]
+On the torus take $\epsilon=1$, $(c_i,s_i)=(\cos\theta_i,\sin\theta_i)$ and
+\[
+ \begin{split}
+ a&=T(1,2,1,4),\qquad b=T(1,1,2,4),\\
+ \theta&=(\pi/3,\pi/6,\pi/4,\pi/4),\qquad
+ h=(5/2,1/2,1/2,-1).
+ \end{split}
+\]
+Throughout, $T$ is sufficiently large and $q=e^{-T}$. Each pair gives a classical Schottky group. Indeed perpendiculars to each axis at signed distances $\pm\ell/2$ from a fixed origin on that axis bound paired half-planes shrinking to the two fixed points, so all four half-planes are disjoint. The cyclic orders of the attracting and repelling lines are $A^+,B^+,B^-,A^-$ and $A^+,B^+,A^-,B^-$ respectively. Thickening the rose with these orders gives respectively a pair of pants with cuffs $A,B,AB^{-1}$ up to inversion and conjugacy, and a one-holed torus with generators intersecting once.
+
+For a second sector on the same torus replace $B$ by $B^{-1}$, reflect the coordinates across the first axis, and use $h=(1/4,5/4,5/4,-1)$. This exchanges $c$ and $s$. In each of the three cases direct substitution gives, with coordinatewise logarithms,
+\[
+ h(a)=h(b)=0,\qquad h(\mathbf 1)>0,\qquad
+ -4<h(\log c)<0,\qquad h(\log(s/c))>0.
+\]
+We will work uniformly with functionals $h'$ in a sufficiently small fixed neighborhood of the indicated $h$.
+
+\medskip
+\noindent\textbf{Removing changes of sign.}
+Currents on the core can be read as finite shift-invariant measures on bi-infinite reduced words, with inversion and reversal identified. Indeed a geodesic of the Cayley tree is coded by its successive oriented edges, and restricting an invariant measure on endpoint pairs to lines through the identity gives the shift measure. Translating this restriction back gives the inverse construction. The orbit quasi-isometry identifies the tree boundary with the limit set. We use oriented probabilities and pass to unoriented currents at the end. Continuous potentials with the correct period sums compute lengths on these measures by density of periodic measures, or by approximating finite block frequencies by rational circulations and decomposing into cycles.
+
+Suppress the metric index. Take $E_A=I$, $E_B=P$, $E_{C^{-1}}=JE_C$ for $C=A,B$, where $J$ exchanges coordinates for the pants and rotates by $\pi/2$ for the torus. In each case $J$ conjugates both matrices to their inverses. Write the line of a future $f=CD\cdots$ as $E_C(1,z_f)^{\mathsf T}$. With $M=E_C^{-1}E_D$ and shift $\sigma$, the recursion is
+\[
+ z_f=e^{-\ell(C)}\frac{M_{21}+M_{22}z_{\sigma f}}
+                             {M_{11}+M_{12}z_{\sigma f}}.
+\]
+All allowed transitions have nonzero $M_{11}$. The finitely many maps preserve $[-C_0q,C_0q]$ and have Lipschitz constant at most $C_0q$ for a fixed sufficiently large $C_0$. Iteration gives the unique such coding, and the Hölder potential
+\[
+ \psi(f)=\ell(C)+2\log|M_{11}+M_{12}z_{\sigma f}|
+\]
+has the correct period sums, by multiplying the expanding eigenline multipliers around the period.
+
+Erase inverse signs, keeping the order of letters. On a change of sign the generators must differ, and $|M_{11}|$ changes from $s$ to $c$. The old $h'$-cost minus the new one is therefore $2h'(\log(s/c))+O(q)$ at this edge. On equal signs the matrices $M$ are unchanged. If the next sign change is $r\geq1$ edges away, contraction bounds the error by $O((C_0q)^r)$, enlarging constants if needed. With no future change the error vanishes. By invariance the integral of all these latter errors is bounded in absolute value by $O(q)$ times the frequency of sign changes. Consequently any $h'$ nonnegative on positive words is nonnegative on all currents, and equality requires constant sign almost surely. The all-negative component can be inverted and reversed to a positive one without changing unoriented currents.
+
+\medskip
+\noindent\textbf{Order of minimizing words.}
+Suppose the minimum of the $h'$-cost over invariant probabilities on the positive shift is zero. In the original coordinates normalize the line of a future as $(1,x(f))^{\mathsf T}$, with $x\in[0,s/c]$. The two projective maps preserve this interval and are increasing. Their derivatives are bounded above and below by fixed positive multiples of $e^{-\ell(C)}$, as follows from the reciprocal square of the first-coordinate multiplier. In particular their images are disjoint, ordered $A<B$, and lie within $O(q)$ of $0,s/c$, respectively. For a past $p$ read from most recent to oldest, the dual limiting row is proportional to $(1,\epsilon x(p))$, since transposition conjugates both generators by $\operatorname{diag}(1,\epsilon)$.
+
+Use the scalar potential $\phi$ given by twice the $h'$-weighted logarithm of the first-coordinate multipliers in this normalization. It has the same period sums. Define
+\[
+ w(f)=\inf_{W} S_{|W|}\phi(Wf),
+ \qquad S_n\phi=\sum_{j=0}^{n-1}\phi\circ\sigma^j,
+\]
+where $W$ ranges over finite positive words including the empty word. Comparing with $W^\infty$ bounds the sums below uniformly by summable variations and nonnegative period sums. The same variation estimate for two tails with a common prefix shows $w$ is Hölder. Appending a letter gives $w(\sigma f)\leq w(f)+\phi(f)$, with equality everywhere on minimizing supports by integration and continuity.
+
+Take any two points $(p,f),(r,g)$ in the union of the two-sided minimizing supports. If $U$ is the length-$N$ past block of the first point in chronological order, then
+\[
+ S_N\phi(Ug)-S_N\phi(Uf)\geq w(g)-w(f)+o(1)
+\]
+by the inequality on $Ug$, equality on $Uf$, and continuity. The first row of the product $U$, normalized by its first entry, tends to the dual row of $p$ by the transposed recursion. Thus the left side tends to $K(p,g)-K(p,f)$, where
+\[
+ K(p,f)=2\sum_i h'_i\log(1+\epsilon x_i(p)x_i(f)).
+\]
+Exchanging the points and adding gives
+\[
+ K(p,g)+K(r,f)\geq K(p,f)+K(r,g).
+\]
+
+For $p<r$ and $f<g$ in lexicographic order the reverse inequality is strict. Indeed if both pairs split at their first symbol, the right side minus the left is
+$2h'(\log(1+\epsilon(s/c)^2))+O(q)=-4h'(\log c)+O(q)>0$.
+Otherwise let $m\geq1$ be the sum of the common prefix lengths. The unsigned mixed differences of the individual kernels are comparable to the products of their two coordinate displacements, since the mixed derivatives are $2\epsilon/(1+\epsilon xy)^2$ on the indicated compact rectangles. Whenever both generator lengths of metric $i$ exceed the corresponding lengths of metric $1$ by at least $T$, its displacement product divided by that of metric $1$ is at most $C(Ce^{-T})^m$. This follows by applying the derivative bounds on the common prefixes and the uniform gap at the first split. On the pants all metrics other than $1$ are faster and $h'_1<0$. On the torus only metric $4$ has negative coefficient and it is faster than metric $1$. In both cases the total mixed difference is positive.
+
+It follows that $p<r$ forces $f\geq g$. Compare any two supported sequences at all integer positions. The signs of their nonzero symbol differences alternate, since a cut between consecutive mismatches of the same sign violates the order just proved. Hence any two length-$k$ factors have $B$-counts differing by at most one. Integrating and dividing by $k$ shows all minimizing probabilities have the same frequency $\rho$. For each $j$ the count $N_j$ in the first $j$ symbols is almost surely $\lfloor j\rho\rfloor$ or $\lceil j\rho\rceil$, with probabilities fixed by its mean. The vectors $(N_1,\ldots,N_k)$ form a chain in coordinatewise order, as the first mismatch determines the weak order of all subsequent prefix counts. Their joint law is determined by the marginals, since the upper events are nested. The mechanical coding has the same property by $N_j=\lfloor j\rho+t\rfloor$. Thus every minimizing probability equals $\nu_\rho$.
+
+\medskip
+\noindent\textbf{Sweeping the frequencies.}
+Choose $h_A,h_B$ within $O(1/T)$ of $h$ with
+\[
+ (h_A(a),h_A(b))=(0,20),\qquad
+ (h_B(a),h_B(b))=(20,0).
+\]
+The first two columns of the two length rows form an invertible matrix, so adjusting just those coefficients suffices. In the eigenbasis potential the correction vanishes on repeated letters and is $2\log c+O(q)$ at switches. Switch frequency is at most twice either symbol frequency. Since $4|h(\log c)|<20$, the two endpoint minima are zero and occur only on the corresponding constant sequences.
+
+For $g_t=(1-t)h_A+th_B$ let $m_t$ be the minimum of $g_t(\ell)/\ell_1$ over positive invariant probabilities. This minimum varies continuously by compactness. The numerator is uniformly bounded per symbol and the denominator at least $T-O(1)$, so $m_t=O(1/T)$. The functionals $g_t-m_t e_1^*$, where $e_1^*$ extracts the first coordinate, stay in the required neighborhood and have minimum zero. Uniqueness and compactness imply continuous variation of the minimizing probability. Its frequency therefore sweeps $[0,1]$. Distinct frequencies give distinct rays by uniqueness of projective contact. All strict bounds persist for sufficiently small perturbations of the metrics, since the axes can still be normalized by their angle or common perpendicular and the endpoint equations can be solved anew.
+
+On the pants a mixed positive periodic word cannot be a power of a cuff, so its geodesic self-intersects. An irrational coding cannot be a measured lamination, since the only compactly supported measured laminations on a pair of pants are weighted cuffs. On the torus the primitive mechanical words give the simple slopes in the indicated basis sector by the primitive word description \cite{Osborne}. Irrational slopes follow by continuity of projective measured laminations and of the coding probabilities, the latter clear on finite cylinders from the intercept formula. The two sectors cover the slope circle. The agreement of the endpoint currents on the shared generating rays and uniqueness of projective contacts give a continuous injection of this circle into the projectivized cone. Finally the paths of normals are compact and uniformly positive on the diagonal, which proves the asserted margin.
+\end{proof}
+
+\section{Simultaneous exposed simplices}
+
+\begin{corollary}
+For every $r\ge1$ there are closed tuples in $3r+1$ factors with an exposed $(r-1)$-simplex for every independent choice of a simple or irrational slope on each of $r$ disjoint one-holed tori. The union of these simplices is homeomorphic to $S^{2r-1}$ in the projectivized boundary.
+\end{corollary}
+\begin{proof}
+
+For each $r\geq1$ use $r$ disjoint torus cores and $1+3r$ coordinates. On core $j$ place the first three metrics of the torus construction in its own block of three coordinates and the fourth metric in every remaining coordinate, including a distinguished coordinate $0$. Choose one slope on each core independently. Normalize its exposing normal $h_j$ by $h_j(\mathbf1)=1$. Give a global normal $H$ the first three coefficients of $h_j$ on block $j$, and set its coefficient at $0$ equal to one minus the sum of all block coefficients. On the length vectors of core $j$ this restricts to $h_j$. The resulting family has compact closure with $H(\mathbf1)=1$ and a uniform strict margin. The coordinates are pairwise distinct as marked metrics on the collection of cores.
+
+Theorem~\ref{thm:glue} therefore exposes precisely the positive span of the selected currents, simultaneously for all choices. If auxiliary rays surrounding the diagonal are needed for the exact hull construction, Lemma~\ref{lem:ray} allows them inside a common neighborhood where every one of these normals is strictly positive. The selected vectors are linearly independent, since subtracting coordinate $0$ from each entry leaves each vector supported on its own block and nonzero there. Indeed a diagonal vector could not be a contact. Each face consequently cuts a positive affine normalization slice in an $(r-1)$-simplex.
+
+The union of these simplices is an embedded copy of the topological join of $r$ circles, hence of $S^{2r-1}$. To see this, normalize the individual vectors in the slice and take their convex combinations with the join weights. This map is continuous. If two such combinations agree, evaluation by the first selection's supporting functional forces every positive-weight vertex in the second selection to be a contact on its own core, hence the same selected slope there. Linear independence now identifies the weights. This is exactly injectivity on the join, and compactness gives the embedding.
+
+\end{proof}
+
+\section{Positive entropy and the partition of active indices}\label{sec:entropy}
+
+\begin{theorem}\label{thm:entropy}
+On a closed surface let $H=\sum h_i\ell_i$ be nonnegative on all closed curves. Suppose an ergodic invariant probability of positive entropy for the geodesic flow of a reference metric has zero $H$-average. Write $L_i$ for its length rates in the marked metrics. Then for each $s$,
+\[
+                 \sum_{i:L_i=s} h_i=0 .
+\]
+In particular $H(\mathbf 1)=0$, where here $H$ denotes the linear functional on length vectors.
+\end{theorem}
+
+\begin{proof}
+Discard zero coefficients. The case of the zero functional is immediate. Identify lifted reference frames with $\mathrm{PSL}_2(\mathbb R)$, with flow given by right multiplication by $a_t=\operatorname{diag}(e^{t/2},e^{-t/2})$. Choose orientation-compatible boundary conjugacies $\xi_i$. Define $U_i(v)$ by sending $(\infty,0,1)$ to $\xi_i(v(\infty,0,1))$, applying $\xi_i$ entrywise. Thus
+\[
+ U_i(va_t)=U_i(v)a_{\tau_i(v,t)}
+\]
+for continuous additive cocycles descending to the quotient. The $\tau_i(v,t)$ tend uniformly to $+\infty$ as $t\to+\infty$ by compactness of a set of representatives and convergence of $a_t1$ to $\infty$. Their time-one averages are $L_i$, since the periods are precisely the marked lengths and periodic measures are dense for the geodesic flow. Equivalently one can symmetrize before applying density of rational currents, since reversing frames changes the reversed time cocycle by a bounded coboundary. Take $T$ large with all $\tau_i(v,T)>1$ and with ergodic time-$T$ map (the excluded times are at most countable by the eigenvalue criterion). Almost surely $\tau_i(v,nT)/n\to TL_i$.
+
+\paragraph{A crossing inequality.}
+Take a bounded measurable lift using finitely many small charts. By recurrence of real zero-mean cocycles \cite{Atkinson}, almost every frame has returns $v_n\to v$ in lifted coordinates with $va_{nT}=\gamma_n v_n$ and $\sum h_i\tau_i(v,nT)\to0$. Here one applies recurrence on a countable family of refining chart sets. In metric $i$ the return matrix is
+\[
+ \rho_i(\gamma_n)=U_i(v)a_{\tau_i(v,nT)}U_i(v_n)^{-1}.
+\]
+After division by $\exp(\tau_i(v,nT)/2)$ this tends, up to sign, to the projector onto the forward endpoint $f_i$ along the past endpoint $p_i$. Inversion interchanges the endpoints. Multiply two independent such return sequences, with the second pair denoted $(g_i,q_i)$. The limiting normalized trace is the trace of the product of projectors, up to sign. By the trace formula for length and nonnegativity we obtain
+\begin{equation}\label{eq:cross}
+ \sum_i h_i\log\left|
+ \frac{(f_i-q_i)(g_i-p_i)}{(f_i-p_i)(g_i-q_i)}
+ \right|\ge 0 .
+\end{equation}
+This holds whenever the displayed ratios are defined and nonzero, also after reversing either pair or translating either lift independently by deck transformations. By continuity it holds on the entire lifted support.
+
+\paragraph{A finite process and its endpoint laws.}
+Choose a finite continuity partition of the frame space into small sets with compactly bounded local lifts, of positive time-$T$ entropy. Such partitions exist by taking a refining sequence of continuity partitions generating the Borel sets and choosing a sufficiently fine member. Record the partition symbol and the deck transition $\gamma$ defined by $va_T=\gamma v'$ at each step. This is a finite stationary ergodic process of entropy rate $h>0$. Denote the symbols at times $0,1,\ldots$ by $F$, and those at $-1,-2,\ldots$ by $P$. Here and below we record neighboring chart identifiers with the transition if needed. The forward endpoint $f$ is determined by $F$, the backward endpoint $p$ by $P$. Indeed products of $n$ successive transitions or inverse transitions put a fixed basepoint within bounded distance of the corresponding position on the lifted geodesic, so endpoint uncertainty is $O(e^{-nT})$ in a visual circle coordinate. The same estimates hold with $O(e^{-an})$ for some $a>0$ in all factors by the bi-Hölder property of boundary conjugacies. Work in fixed real charts on each initial partition cell, with forward and past endpoints in separated bounded intervals.
+
+We detail two consequences. The conditional law of $p$ given $F$ is atomless almost surely. Also on a set of futures of arbitrarily large probability, the restricted forward endpoint law assigns mass at most $e^{-cn}$ to every ball of radius $e^{-Cn}$ for all large $n$, for suitable $c,C>0$. To see this, apply Shannon--McMillan--Breiman \cite{Walters} to forward words and its conditional version to past words given $F$ (the latter follows directly by the chain rule and Birkhoff for the one-symbol conditional information). On sets tending to full measure the respective word probabilities are bounded by $e^{-nh/2}$ for all $n$ beyond a fixed threshold. Also impose that at most $\eta n$ visits in the relevant segment are within $\epsilon$ of partition boundaries, using Birkhoff with $\epsilon$ sufficiently small.
+
+Within a sufficiently fine fixed bin of initial lifted frames, two forward endpoints at distance $O(e^{-Cn})$, $C>T$, give segments uniformly as close as desired up to time $nT$. Indeed in $a_{-t}v^{-1}w a_t$ only the lower left entry grows, and before conjugation it is $O(e^{-Cn})$ by the endpoint bound. The reverse statement uses the upper right entry. Thus partition words agree except at the exceptional visits. Transitions agree whenever both adjacent labels agree, by uniform continuity of the local lifts on their closures and discreteness. Hence in each bin the number of possible good words in the ball is bounded by the size of a Hamming ball of radius $2\eta n+2$, less than $e^{nh/4}$ for small $\eta$ and large $n$. Multiplying by the fixed number of bins proves the forward bound, taking futures with a good representative. In reverse time the same count for fixed $F$ bounds the conditional mass on the good set of any single past endpoint by a quantity tending to zero. Exhausting by good sets proves the claim.
+
+\paragraph{Conditional spans.}
+Write $S_F$ for the compact support of the conditional past endpoint tuple, and
+\[
+ E_F=\operatorname{span}\left\{\bigotimes_i(p_i,1):p\in S_F\right\}.
+\]
+For the shifted future the conditional law includes the transported old law as a positive-weight component, by conditioning on the deleted symbol. Thus the transported span is included in the new one, and equality holds almost surely by stationarity of dimension. The transport is the tensor action of the inverse transitions. These spans are measurable, for example as the ranges of the conditional second-moment matrices of the displayed tensors.
+
+Use coordinates $y_i=1/(p_i-f_i)$, a projective chart change in each factor. We claim that the inverse image of the transformed span under the monomial map
+$y\mapsto(\prod_{i\in J}y_i)_J$, including the empty product, is precisely the affine span $A_F$ of the transformed support. Center these coordinates at the actual past $z=y(p)$. In centered coordinates transport over $n$ steps multiplies each coordinate by $e^{-\tau_i(v,nT)}$ times a factor bounded above and below in absolute value. Indeed $U_i(v)^{-1}$ sends the actual endpoints to $\infty,0$ in forward, backward order, so is a bounded nondegenerate scalar multiple of the centered coordinate on our charts.
+
+Consequently a Plücker coordinate indexed by a collection $\mathcal I$ of monomials has exponential rate, up to a common normalization,
+\[
+             -T\sum_{J\in\mathcal I}\sum_{i\in J}L_i .
+\]
+Any two nonzero Plücker coordinates have equal such weights by recurrence of their absolute ratio to a compact subinterval of $(0,\infty)$. Therefore the centered span is invariant under the monomial action of $D_t=\operatorname{diag}(t^{L_i})$ for every $t>0$, since its Plücker line is fixed. Disintegrating and using continuity, the polynomial inverse image is invariant under $y\mapsto z+D_t(y-z)$ for every support center $z$. Composing with the inverse for $z'$ gives translation by $(I-D_t)(z-z')$. Letting $t\downarrow0$ gives translation by $z-z'$. Integer iterates and polynomiality give the entire translation line. This proves containment of $A_F$, and the reverse follows because affine equations are multiaffine.
+
+The dependence pattern of coordinate linear parts on $A_F$ is shift invariant, since the chart transports are diagonal affine and the spans equivariant. It is thus constant almost surely. No coordinate is constant by conditional atomlessness. Parallel linear parts have equal $L_i$ by recurrence of the absolute slope under the same diagonal transport.
+
+\paragraph{Finding two futures.}
+Restrict to a positive-probability compact Lusin set of futures in one chart with the forward ball estimate above, on which $S_F$ varies continuously in Hausdorff distance and the affine and tensor spans vary continuously with fixed dimensions. All almost sure properties used here may be imposed before restriction. Given $F$, sample $k$ independent pasts. For some fixed finite $k$ there is a positive-probability event on this set where a fixed subcollection of their tensors is a basis of $E_F$ with smallest singular value bounded below, and three sampled endpoints are uniformly separated in every factor. This follows from the support definition and atomlessness.
+
+For any fixed large integer $M$ label a sample by $Y$, consisting of its $k$ past prefixes of length $Mn$ and the first $\lfloor\sqrt n\rfloor$ future symbols. For the unrestricted joint law,
+\[
+ I(F;Y)\le k\bigl(H_{Mn}-Mnh\bigr)+O(\sqrt n)=o(n),
+\]
+where $H_m$ is block entropy. This uses conditional independence and the chain rule for conditional entropy given the whole future. If within every label the good samples had forward diameter at most $e^{-Cn}$, one ball per label would cover them. The union of these balls restricted to the good futures, paired with their respective labels, has positive joint mass bounded below and product mass at most $e^{-cn}$. Indeed, if the two masses are $p$ and $q$, data processing for relative entropy gives $I(F;Y)\ge p\log(1/q)-\log 2$. This contradicts the information bound. Hence for all large $n$ two good samples share a label and have forward separation greater than $e^{-Cn}$. Denote their futures by $F,G$. Their forward differences $\Delta_i=g_i-f_i$ tend to zero and satisfy $|\Delta_i|\ge e^{-C'n}$ for fixed $C'$ by bi-Hölder continuity. Corresponding sampled pasts differ by $O(e^{-aMn})$. Choose $aM>3C'$. Passing to a subsequence, both futures converge to the same point of the compact set.
+
+\paragraph{Eliminating larger circuits.}
+Suppose a minimal dependence $J$ of the linear parts has size at least three. Take a normalized relation $b+\sum_{i\in J}b_i y_i^G=0$ on $A_G$, with coefficients converging along the subsequence. Every limiting $b_i$ is nonzero by minimality at the limit. In the $F$ chart the $G$ coordinate is $y_i/(1-\Delta_i y_i)$. Clear all these denominators in the relation to obtain a multiaffine polynomial. Its values on the sampled $F$ pasts are $O(e^{-aMn})$ by matching. The uniformly conditioned basis gives the same bound on bounded parts of $A_F$, by the inverse-image claim and bounded chart changes. Dividing back and expanding gives there, with $D=\max_{i\in J}|\Delta_i|$,
+\[
+ b+\sum_{i\in J}b_i y_i+\sum_{i\in J}b_i\Delta_i y_i^2
+             =O(D^2+e^{-aMn}).
+\]
+Take symmetric second differences along bounded tangent vectors, divide by $D$, and pass to a subsequence with $\Delta_i/D\to d_i$ on $J$. This yields $\sum b_i^{\rm lim}d_i u_i^2=0$ for every limiting tangent vector $u$, with some $|d_i|=1$. But the squares on a minimal circuit of size at least three are independent. Indeed the last linear form is a combination of the others with all coefficients nonzero, so its square alone has mixed terms in that basis. This contradiction shows that representatives of the parallel classes have independent linear parts. Clearing denominators before applying the basis estimate is essential here, since squares of individual coordinates are not multiaffine.
+
+\paragraph{Class sums.}
+Within each parallel class choose a representative $j$. The affine relations in the reciprocal coordinates give Möbius maps from factor $j$ to each factor $i$ of that class matching all conditional pasts and the future pole. The maps for $F,G$ differ by $O(e^{-aMn})$ in smooth local coordinates, since each is determined by three uniformly separated sampled pasts with matching accuracy. Thus in \eqref{eq:cross} for any $p\in S_F,q\in S_G$ the log ratios within each class agree up to $O(e^{-aMn})$ by projective invariance and uniform separation of forward and past arcs. These pairs belong to the lifted support by disintegration and closure.
+
+Let $c_j$ be the coefficient sum of class $j$. If some is nonzero put $D_*=\max_{c_j\ne0}|\Delta_j|$ and pass to limits $\Delta_j/D_*\to d_j$ for these representatives. For any two limiting support pasts choose approximants in $S_F,S_G$ using Hausdorff continuity. The representative logarithm is
+\[
+ \log|1-\Delta_j y_j(p)|-\log|1-\Delta_j y_j(q)|,
+\]
+with both coordinates in the $F$ chart. Divide the inequality by $D_*$ and take limits, then exchange the two limiting pasts. This gives
+$\sum_{c_j\ne0}c_j d_j(y_j(q)-y_j(p))=0$
+throughout the limiting support, contradicting independence since some $|d_j|=1$. All class sums vanish. As each class has a single length rate, this proves the theorem.
+\end{proof}
+\section{Common isometric subsurfaces}\label{sec:rigidity}
+
+\begin{theorem}\label{thm:rigidity}
+Suppose a nonzero supporting functional has exactly one negative
+coefficient and admits an ergodic contact measure of positive entropy.
+There is a compact hyperbolic surface with geodesic boundary and negative
+Euler characteristic that occurs as a marked isometric subsurface in
+every active metric. Its interior embeds, and we allow boundary copies
+arising from cutting along a closed geodesic. The measure is carried by
+this subsurface. For distinct active metrics the subsurface is proper.
+
+In particular, for a triple of distinct metrics every positive-entropy
+ergodic contact is carried by such a common proper subsurface for all
+three metrics. Conversely, for a support vanishing on the diagonal,
+every current carried by a common isometric subsurface of the active
+metrics is a contact.
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:entropy} we can normalize the functional to
+\[
+ H(\ell)=\sum_{i\in I}a_i\ell_i-\ell_0,\qquad
+ a_i>0,\qquad \sum_{i\in I}a_i=1.
+\]
+Here $0$ denotes the unique negative index. For triples, the same
+theorem and Proposition~\ref{prop:obstruction} exclude the other sign
+patterns, including a support with only two active coefficients.
+The converse follows immediately by equality of the active lengths
+on the subsurface.
+
+Use the markings to identify the ideal circles equivariantly, and let
+$\mathcal L$ be the support of the lifted measure on oriented geodesics,
+including its reversal. We use the endpoint properties of
+Section~\ref{sec:entropy}. In local boxes for the original orientation
+the future marginal is nonatomic and the conditional pasts given the
+future are nonatomic almost everywhere. These properties persist on
+restriction to any positive-measure subbox. We may always reverse a
+box to use this assertion in the original orientation.
+
+\medskip
+\noindent\textbf{Crossing angles.}
+For intersecting lines $(p,f),(q,g)$ in $\mathcal L$ put
+\[
+ x_i=\frac{(f_i-q_i)(g_i-p_i)}{(f_i-p_i)(g_i-q_i)}.
+\]
+Alternation gives $0<x_i<1$, and reversing the first line replaces
+$x_i$ by $1-x_i$. Applying \eqref{eq:cross} in both orientations gives
+\[
+ x_0\leq\prod_i x_i^{a_i}\leq\sum_i a_i x_i,
+ \qquad
+ 1-x_0\leq\prod_i(1-x_i)^{a_i}\leq\sum_i a_i(1-x_i),
+\]
+where the sums and products run over $I$. Addition forces equality,
+so $x_i=x_0$ for every $i$. Equivalently, all corresponding oriented
+crossing angles agree. Indeed one can send the first pair of endpoints
+to $0,\infty$ and compute the cosine from the semicircle with endpoints
+$q_i,g_i$, obtaining $2x_i-1$ up to a fixed sign convention.
+
+There are crossing lines. Otherwise take a positive-measure box with
+disjoint past and future intervals. For uncountably many different
+futures there are at least two distinct supported pasts. The open
+intervals between two such pasts for each future must be pairwise
+disjoint, since the past fibers are ordered by noncrossing. This is
+impossible.
+
+\medskip
+\noindent\textbf{A single isometry on a crossing component.}
+Work in the hyperboloid model with Lorentz form $B$ of signature
+$(2,1)$. An oriented line has a signed unit spacelike normal $n$, with
+sign fixed by the orientation of the plane. For crossing lines the
+pairing of normals is the cosine of the angle between the oriented
+tangents. Fix an active index $i$ and denote corresponding normals by
+$n$ and $n'$ in metrics $0$ and $i$.
+
+In every open box meeting the support, its supported normals are
+Zariski dense in the quadric $B(n,n)=1$. To see this, use finite
+endpoint charts and identify the Lorentz space with trace-zero real
+matrices with quadratic form $-\det$. The normal is, up to a fixed
+sign, the matrix with eigenlines $(f,1),(p,1)$ and respective
+eigenvalues $1,-1$. Its entries are rational functions of $f,p$
+with denominator $f-p$. If a polynomial vanishes on the supported
+normals, clear denominators. For infinitely many futures the resulting
+polynomial in the past has infinitely many zeros, by the conditional
+property above. Thus all its coefficients vanish identically as
+polynomials in the future. This proves the claim since the charts
+parametrize a dense open part of the quadric. The argument works in
+either metric, as the circle identifications preserve nonatomicity.
+
+Take two open boxes $U,V$ around crossing lines, small enough that
+every line of one crosses every line of the other. Choose three
+supported normals in each forming bases in metric $0$. Their matrix
+of cross pairings is invertible, and is unchanged in metric $i$, so
+the corresponding triples are bases there too. Pairing against the
+basis in $V$ now shows that on all supported lines of $U$ we have
+$n'=An$ for a single invertible linear map $A$. By Zariski density
+$B(An,An)=1$ on the whole unit quadric. Homogeneity gives
+$A\in O(2,1)$. Pairing against the basis in $U$ then gives the same
+map on $V$. Consequently a hyperbolic isometry (use the time-preserving
+choice of $\pm A$) takes every underlying line in both boxes to its
+correspondent.
+
+Join unoriented supported lines by edges when they cross. On each
+component containing an edge the isometry is unique and consistent
+along every finite chain. Indeed successive boxes at a shared line
+overlap in a neighborhood of that line, with orientations chosen
+consistently, and its supported normals span the Lorentz space.
+Reversing orientations in both metrics does not change the linear
+map. Write $T_i$ for the resulting isometry on a fixed component $C$.
+For every element $\gamma$ of its stabilizer $\Gamma_C$, uniqueness
+and equivariance give
+\[
+ T_i\rho_0(\gamma)=\rho_i(\gamma)T_i .
+\]
+
+\medskip
+\noindent\textbf{Passage to the surface.}
+Each component containing an edge is relatively open in the line
+support, since all lines near any of its members cross a fixed
+neighbor. The union of the translates of one such component therefore
+has positive measure and is invariant under the deck group. Passing
+back to the geodesic flow and using ergodicity shows that this one
+orbit of components carries the measure.
+
+Let $D$ be the closed convex hull in the hyperbolic plane of the union
+of the lines of $C$. It has interior and is the hull of their ideal
+endpoints (with closure taken on the circle). Its boundary in the
+plane consists of complete geodesics bounding complementary gaps.
+Different components containing edges have hulls with disjoint
+interiors. Indeed each line of the second component misses the
+connected union of the first, so that union lies on one side of the
+line. Thus every line of the second misses the interior of the first
+hull. Their connected union lies in a single complementary half-plane
+of that interior, as does its hull.
+
+It follows that the interior of $D/\Gamma_C$ embeds in the closed
+surface, so the quotient has finite area. For clarity, double this
+complete convex surface along its geodesic boundary if the boundary
+is nonempty. The double is complete (fold a Cauchy sequence onto
+one copy and use the two copies of its limit) and has finite area.
+By the finite-area surface theorem its fundamental group is finitely
+generated. The quotient is a retract of the double, so $\Gamma_C$
+is finitely generated too, and it has no parabolics.
+
+In fact $D$ is the convex hull of the limit set of $\Gamma_C$.
+Every member of $C$ lies in the interior of $D$ because it crosses
+another member. By recurrence, almost every such line returns in
+both time directions to a small projected flow box in this embedded
+interior. Lifting the returns shows that both endpoints are limit
+points of $\Gamma_C$, since the lifts in the interior of $D$ differ
+by elements of precisely this subgroup. Such lines are dense in $C$
+by relative openness and full support. The reverse inclusion follows
+by invariance and convexity of $D$. The subgroup is thus nonelementary,
+and its convex core is compact by the classification of finitely
+generated Fuchsian groups without parabolics.
+
+Finally $T_i$ takes $D$ to the corresponding hull in metric $i$ and
+descends by the intertwining identity. The same disjointness argument
+gives embedded interiors there. The markings agree by the subgroup
+identification, and boundary geodesics can occur in paired copies
+along a cut. In particular the boundary action of $T_i$ agrees on
+the subgroup limit set with the marked identification, since both
+send attracting fixed points of subgroup elements to their marked
+attracting fixed points. This also determines its orientation. If the core had no boundary its embedded interior would
+be the whole surface, contradicting distinctness of the active marked
+metrics.
+\end{proof}
+
+\section{Scope and the open prescription problem}\label{sec:scope}
+The strict auxiliary condition separates two questions. Once one has a closed tuple with projective cone in the interior of the target, Theorem~\ref{thm:glue} permits exact gluing without losing any exposed contact set. Whether such an auxiliary tuple exists is a separate problem about the target cone. In the polyhedral case the condition is sufficient for realization by Theorem~\ref{thm:poly}. No claim of its necessity is made.
+
+A remaining case is a narrow triple cone with a corner at the diagonal. Its diagonal normals can include several distinct covectors
+\[
+              (a,1-a,-1),\qquad 0<a<1.
+\]
+Two distinct such relations already force $t_1=t_2=t_3$ in the linear part of Theorem~\ref{thm:germ}, violating the nonzero quadratic condition. The large twists of Section~\ref{sec:obstruction} satisfy the diagonal inequalities, but may violate the other supporting inequalities of a narrow cone. It remains open here whether the Liouville constraints suffice or whether further obstructions intervene.
+
+The entropy result concerns the currents on a supporting plane. It places no finiteness restriction on the set of zero-entropy exposed rays. In particular Theorem~\ref{thm:sturm} gives a continuum of uniquely exposed projective currents while all its exposing planes stay uniformly away from the diagonal.
+
+\subsection*{Which criterion applies?}
+\noindent In the table, $K$ is a closed, full-dimensional convex cone whose nonzero vectors have strictly positive coordinates. A strict tuple means a closed tuple $Y$ with $C(Y)\setminus\{0\}\subset\operatorname{int}K$.
+
+\medskip
+\begingroup\small
+\renewcommand{\arraystretch}{1.25}
+\noindent\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.385\linewidth}>{\raggedright\arraybackslash}p{.465\linewidth}r@{}}
+\toprule
+\textbf{Hypothesis}&\textbf{Conclusion}&\textbf{Result}\\
+\midrule
+Prescribed cores generate $K$ and a strict tuple exists
+ & Exact cone and all original contact sets in every sufficiently large genus
+ & \ref{cor:cone}\\[3pt]
+$K$ polyhedral, $\mathbf1$ interior
+ & Every extreme ray can be designated on a separate simple curve
+ & \ref{thm:poly}\\[3pt]
+$K$ polyhedral, $\mathbf1$ in the relative interior of a facet
+ & Realizable exactly when its inward normal has at least two positive entries
+ & \ref{prop:obstruction}, \ref{thm:germ}, \ref{thm:poly}\\[3pt]
+Several diagonal supports, with the quadratic germ and matrix conditions
+ & Existence of a strict tuple
+ & \ref{thm:germ}\\[3pt]
+A diagonal support with only one positive coefficient
+ & Impossible for pairwise distinct closed metrics
+ & \ref{prop:obstruction}\\
+\bottomrule
+\end{tabular}
+\endgroup
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{.6em}
+\bibitem{Atkinson} G. Atkinson, Recurrence of co-cycles and random walks,
+\emph{J. London Math. Soc.} (2) \textbf{13} (1976), 486--488.
+\bibitem{Bonahon} F. Bonahon, The geometry of Teichmüller space via geodesic currents,
+\emph{Invent. Math.} \textbf{92} (1988), 139--162.
+\bibitem{Bowen} R. Bowen, \emph{Equilibrium States and the Ergodic Theory of Anosov Diffeomorphisms}, Lecture Notes in Mathematics 470, Springer, 1975.
+\bibitem{BR} R. Bowen and D. Ruelle, The ergodic theory of Axiom A flows,
+\emph{Invent. Math.} \textbf{29} (1975), 181--202.
+\bibitem{CK} Canary and Kim, \href{https://arxiv.org/abs/2609.10325}{arXiv:2609.10325}.
+\bibitem{DGK} Danciger, Guéritaud and Kassel, \href{https://arxiv.org/abs/2512.04684}{arXiv:2512.04684}.
+\bibitem{MH} M. Morse and G. A. Hedlund, Symbolic dynamics II. Sturmian trajectories, \emph{Amer. J. Math.} \textbf{62} (1940), 1--42.
+\bibitem{Osborne} R. P. Osborne and H. Zieschang, Primitives in the free group on two generators, \emph{Invent. Math.} \textbf{63} (1981), 17--24.
+\bibitem{Otal} J.-P. Otal, Le spectre marqué des longueurs des surfaces à courbure négative, \emph{Ann. of Math.} (2) \textbf{131} (1990), 151--162.
+\bibitem{PP} W. Parry and M. Pollicott, \emph{Zeta Functions and the Periodic Orbit Structure of Hyperbolic Dynamics}, Astérisque 187--188, 1990.
+\bibitem{Sigmund} K. Sigmund, On the space of invariant measures for hyperbolic flows, \emph{Amer. J. Math.} \textbf{94} (1972), 31--37.
+\bibitem{Walters} P. Walters, \emph{An Introduction to Ergodic Theory}, Graduate Texts in Mathematics 79, Springer, 1982.
+\bibitem{Wolf} M. Wolf, The Weil--Petersson Hessian of length on Teichmüller space, \emph{J. Differential Geom.} \textbf{91} (2012), 129--169.
+\end{thebibliography}
+\end{document}

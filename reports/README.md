@@ -9,3 +9,5 @@ These are working reports from six original investigations and a separate check 
 - [Gluing and global realization](global.md)
 - [Prescribing an extremal closed geodesic](realize.md)
 - [Separate check of the bending construction in Section 23](bending.md)
+
+[Further research and calculations](further/) includes a standalone gluing paper, five exploratory drafts, unfinished arguments and eight scripts.
