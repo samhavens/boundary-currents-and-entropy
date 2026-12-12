@@ -1,0 +1,130 @@
+\newpage
+\bk{22. The principal ray}{principal}
+\sect{22}{The principal ray}
+
+Let $\rho:\Gamma\to\PSL_n(\R)$ be Zariski dense and Hitchin, $n\ge3$.
+Use simple gap coordinates $\alpha_i=\lambda_i-\lambda_{i+1}$ for the
+ordered logarithms of eigenvalue moduli. Fix a nonzero supporting
+form $H=\sum h_i\alpha_i$ as in Section 19.
+
+\lead{Two elements detect positive entropy.}
+There is an ergodic contact of positive entropy if and only if one of
+the following tests succeeds. In each test the two elements of
+$\rho\Gamma$ must be noncommuting and normalize the \emph{same}
+copy of the indicated Lie algebra.
+\[
+\begin{array}{lll}
+\text{all } n & \sum_i h_i=0 & \text{principal }\mathfrak{sl}_2\\[2pt]
+n=7 & h_1+h_3+h_4+h_6=h_2+h_5=0
+      & \text{split }\mathfrak g_2\text{ on }\R^7 .
+\end{array}
+\]
+Section 24 realizes the exceptional plane with nonprincipal ergodic means.
+
+\lead{The possible closures.}
+Call a subgroup null if all its periods are killed by $H$. By Section 20
+we must study non-elementary null subgroups $K$. For any such $K$
+the restriction is strongly irreducible. Indeed each finite-index
+subgroup has the same infinite limit set. Its attracting lines span
+$\R^n$ by the Frenet property, and dually its repelling hyperplanes have
+zero intersection. A nonzero invariant subspace therefore contains an
+attracting line by iteration, hence every limit line by minimality.
+The unipotent radical of the Zariski closure has a common fixed vector,
+so is trivial. Its connected center is trivial too, since it commutes
+with a real simple-spectrum element of the identity component and its
+eigenspaces would be invariant.
+
+The flag limit sets are the respective projections of the restricted
+boundary curve, hence minimal. Choosing a third limit point and reversing
+a nontrivial element if needed gives a positive loxodromic triple.
+Thus \cite[Theorem A and Table 1]{S} applies even for infinitely
+generated $K$. Besides the full group and the two rows above, the only
+possibilities for the connected closure are symplectic in even dimension
+and split orthogonal in odd dimension.
+
+\newpage
+\sect{22\enspace{\small continued}}{Maximal carriers}
+
+By Benoist's interior theorem \cite{Ben}, applied after passing to the
+identity component, $H$ kills the span of the dominant chamber of the
+closure in ambient coordinates. In these embeddings the ordered weights
+are linear throughout the chamber. The full group is impossible. In the
+symplectic and odd orthogonal cases the ordered weights are
+$t_1,\ldots,t_m,-t_m,\ldots,-t_1$ with an additional central zero in
+odd dimension, for $t_1\ge\cdots\ge t_m\ge0$. Thus the span is precisely
+the fixed space of gap reversal $\iota$. This would give $H\iota=-H$.
+Inversion preserves the ambient cone by reversal, so $H$ would vanish
+on that entire full-dimensional cone.
+
+The principal chamber has equal gaps. For split $G_2$ the ordered
+weights, in short and long simple roots $a,b$, are
+\[
+           2a+b,\ a+b,\ a,\ 0,\ -a,\ -a-b,\ -2a-b .
+\]
+The gaps are $(a,b,a,a,b,a)$, giving exactly the second row.
+Conversely the normalizers have these same period constraints, by
+taking powers. Indeed their Lie algebras equal the displayed algebras
+since derivations are inner and the centralizers are discrete.
+The two elements generate a non-elementary convex cocompact subgroup
+in the auxiliary surface group. Periodic approximation on its compact
+trapped flow gives contact for every invariant probability. Its positive
+entropy survives projection, since the compact trapped set maps with
+uniformly finite fibers under the covering.
+
+\lead{Uniqueness.}
+Use the second model if its numerical conditions hold, the first
+otherwise. Every non-elementary null subgroup normalizes a unique
+copy of that model. The only point to check is a principal algebra
+in dimension seven when the second model applies. A principal
+$\mathfrak{sl}_2$ in split $\mathfrak g_2$ acts irreducibly on $\R^7$
+by the weight list at $a=b=2$. Hence any ambient principal algebra lies
+in such a copy. This copy is unique since
+$\mathfrak{sl}_7=\bigoplus_{j=1}^6\operatorname{Sym}^{2j}\R^2$
+under the principal algebra, and only the summands of dimensions
+$3$ and $11$ can form a $14$-dimensional submodule containing it.
+Consequently the non-elementary inverse images of these normalizers
+are precisely the maximal null carriers. Distinct ones intersect at
+most cyclically, and each equals its commensurator in $\Gamma$.
+
+\newpage
+\sect{22\enspace{\small continued}}{One number controls the boundary}
+
+Let $C$ be the section $\alpha_1=1$ of the limit cone. For an invariant
+probability $\mu$ on the auxiliary flow write $L_\mu$ for its mean
+Jordan vector and $r_\mu=\alpha_1(L_\mu)>0$. Put
+\[
+       f(x)=\max_{L_\mu/r_\mu=x}\frac{h_\mu}{r_\mu},\qquad x\in C .
+\]
+Periodic approximation and compactness give exactly $C$ as the range,
+and upper semicontinuity gives the maximum. In a mixture the normalized
+vector and normalized entropy are both averaged with weights proportional
+to the original weights times $r_\mu$. In particular any desired
+normalized weights can be obtained.
+
+\lead{Boundary law.}
+Write $e=(1,\ldots,1)$. If $n\ne7$ and $e\notin\partial C$, then $f$
+vanishes on $\partial C$. If $n\ne7$ and $e\in\partial C$, then for
+every $x\in\partial C$,
+\[
+ \boxed{\quad f(x)=f(e)\max\{t\in[0,1]:x=te+(1-t)y,\ y\in C\}.\quad}
+\]
+Indeed take any supporting form at $x$. Almost every ergodic component
+of a realizing measure is a contact. Each positive-entropy component
+has normalized vector $e$, by the classification and the subgroup lift.
+To see the last step directly, return to the atom and rectangle of
+Section 20. The intervening words close to periodic codes in $K$.
+Their averages converge to the original mean by Birkhoff and summable
+variations. Thus every linear constraint on those periods holds on
+the mean. The total normalized mass of these components is at most
+the displayed maximum. Affinity gives the upper bound, and mixing
+maximizers at $e$ and $y$ gives the reverse inequality.
+
+\lead{The exceptional dimension.}
+For $n=7$ the same argument reduces the entire boundary to at most one
+interval. Put $I=C\cap\{(1,b,1,1,b,1):b\in\R\}$. Then for $x\in\partial C$,
+\[
+ f(x)=\max\big(\{0\}\cup
+ \{t f(z):z\in I,\ y\in C,\ 0\le t\le1,\ x=tz+(1-t)y\}\big).
+\]
+Here $z$ is the barycenter of the positive-entropy part when present.
+The reverse bound again follows by mixing. \hfill$\square$

@@ -1,0 +1,54 @@
+\newpage
+\bk{Where the turning occurs}{turning}
+\sect{11\enspace{\small continued}}{Where the turning occurs}
+
+Return to a fixed forward alphabet. Use the chart $Y=1$ and choose a
+continuous branch of directions containing the one-sided velocities,
+possible because their $Z$ coordinates are strictly negative. The
+tangent angles are monotone by convexity. The corner at each reduced
+$r/s$ in $(0,1)$ has angular size $\omega(r/s)$ given up to bounded
+factors by (11), uniformly for this alphabet. In particular the angles
+are bounded above and below by exponentials in $s$.
+
+\lead{Purely atomic turning.}
+Truncate the three potentials in Section 7 at depth $j$. Their vector
+of averages is affine on each component of the complement of the
+fractions of denominator at most $j$. Its projective image therefore
+lies on a line there. The errors in both values and one-sided derivatives
+are $O(e^{-cj})$ for some $c>0$, by the summable bounds proving (9).
+Since the genuine velocities have a uniform positive lower bound on
+this alphabet, the directions of all irrational tangents on one such
+interval lie within $O(e^{-cj})$ of a single direction.
+
+There are $O(j^2)$ intervals. The irrational directions consequently
+have Hausdorff dimension zero. Apart from countably many endpoints
+every other direction between the limiting tangents lies in a rational
+corner's open angle, by monotonicity and the one-sided limits. Thus the
+entire turning is the sum of the corner angles. The same conclusion
+holds along the whole arc, counting also the junctions.
+
+\lead{The separation estimate.}
+For two irrational slopes let $m$ be the smallest denominator of any
+rational between them. They lie in the same interval at depth $m-1$.
+The corner at the separating rational and the preceding estimate give,
+for their angular separation $\Delta$ and suitable constants,
+\[
+                   e^{-Cm}\le\Delta\le C e^{-cm}.
+\]
+In particular a Farey interval whose endpoints have denominators $b,d$
+has irrational angular diameter at most $C e^{-c(b+d)}$, since the
+smallest interior denominator is $b+d$. This follows immediately by
+writing an interior primitive vector as a positive integer combination
+of the two unimodular endpoint vectors.
+
+\lead{Counting corners.}
+For a parameter interval $I\subset(0,1)$ the number of corners larger
+than $t$ has the asymptotic
+\[
+ N_I(t)\sim\frac{3}{\pi^2}\log^2(1/t)\int_I\frac{d\rho}{L_Y(\rho)^2}.
+\]
+Indeed (11) sandwiches the primitive lattice count between dilations
+by $(1\pm o(1))\log(1/t)$ of the region $r/s\in I$, $0<s<1/L_Y(r/s)$.
+Its area is half the displayed integral. The density $6/\pi^2$ follows
+by Möbius inversion, first for finitely many divisibilities and then by
+bounding the tail after $k$ by $O(1/k)$ of the squared dilation.

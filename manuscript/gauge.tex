@@ -1,0 +1,117 @@
+\newpage
+\bk{12. The size of the irrational directions}{size}
+\sect{12}{The size of the irrational directions}
+
+Fix one alphabet $\{n,n+2\}$. Write $\theta(\rho)$ for the tangent angle
+at $x=n+2\rho$ and $E$ for the image of the irrational $\rho\in(0,1)$.
+We measure $E$ in angular distance. Its Hausdorff dimension is zero,
+but even among logarithmic gauges there is a sharp threshold.
+
+\lead{Integral test.}
+Let $f\ge1$ be nondecreasing on $[1,\infty)$ with $f(2s)\le D f(s)$.
+For a Hausdorff gauge $h_f$ satisfying
+\[
+          h_f(t)\asymp
+          \frac{f(\log\log(1/t))}{\log^2(1/t)}
+          \qquad(t\downarrow0)
+\]
+we have
+\[
+ \boxed{\quad \sH^{h_f}(E)=
+ \begin{cases}
+   0 & \displaystyle\int_1^\infty ds/f(s)=\infty ,\\[3pt]
+   \infty & \displaystyle\int_1^\infty ds/f(s)<\infty .
+ \end{cases}\quad}
+\]
+For $f(s)=s^p$ the measure is zero for $0\le p\le1$ and
+infinite for $p>1$. Compare the Farey metric calculation of Bonahon and
+Zhu \cite[Prop.~36]{BZ} for $f=1$. The same test holds for the union
+over all alphabets by countable subadditivity.
+
+A continuous increasing gauge near zero is obtained by integrating
+$f(s)e^{-2s}$ from $\log\log(1/t)$ to infinity. Indeed doubling bounds
+$f(s+v)/f(s)$ by a fixed polynomial in $1+v$ for $s\ge1$, $v\ge0$.
+
+\lead{The convergent case.}
+Fix $M>1$. Retain a set $S$ of irrational slopes of length at least
+$1/2$ by deleting around each reduced $a/b$ in $[0,1]$ the interval of radius
+\[
+                 M/(b^2 f(\log b))\qquad (b\ge b_0).
+\]
+This is possible since $\sum_{b\ge3}1/(b f(\log b))$ converges by the
+integral test. Also delete tiny neighborhoods of the finitely many
+remaining rationals of denominator below $b_0$.
+
+By the angular separation estimate, an interval of angles of length $t$
+can meet $\theta(S)$ only over a single Farey gap of order
+$Q=\lfloor c\log(1/t)\rfloor$ for sufficiently small fixed $c>0$.
+Indeed no rational of denominator at most $Q$ can separate two such
+slopes. Write $b\le d$ for the endpoint denominators. Then
+$Q<b+d$, so $d>Q/2$. For small $t$ any gap meeting $S$ has $b\ge b_0$
+since its length is at most $2/Q$. Hence
+\[
+ \frac{M}{b^2 f(\log b)}\le\frac1{bd}
+ \quad\Longrightarrow\quad
+ |S\cap\mathrm{gap}|\le\frac1{bd}\le
+ \frac{f(\log b)}{Md^2}\ll\frac{h_f(t)}M .
+\]
+Summing over a cover gives $\sH^{h_f}(E)\gg M$ with a constant
+independent of $M$. Let $M$ tend to infinity.
+
+\newpage
+\sect{12\enspace{\small continued}}{Covering by continued fractions}
+
+\lead{The divergent case.}
+The cost of a slope interval will mean $h_f$ of the angular diameter
+of its irrational points. For a Farey gap with endpoint denominators
+$b,d$ the exponential diameter bound gives cost
+$\ll f(\log(b+d))/(b+d)^2$. We shall save by covering many consecutive
+continued fraction cylinders with one such gap.
+
+Write $\rho=[0;a_1,a_2,\ldots]$ and let $q_j$ be the convergent
+denominators. A rank $j$ cylinder $I$ fixes the first $j$ digits.
+With $q=q_j$, $r=q_{j-1}$, its part $T_K$ where $a_{j+1}\ge K$
+is a Farey gap with denominators $q,Kq+r$, by varying the complete
+quotient from $K$ to infinity. Thus
+\[
+       |I|=\frac1{q(q+r)},\qquad
+       |T_K|=\frac1{q(Kq+r)}\ge\frac{|I|}K .
+\]
+
+\lead{Large denominators.}
+For large fixed $B$ the slopes with $q_j>e^{Bj}$ infinitely often have
+angular image of zero $h_f$-measure. Indeed $f$ grows at most polynomially
+and $q_j\ge\prod_{i=1}^j a_i$, so the cost at rank $j$ of all such cylinders is
+\[
+ \ll \sum_{q_j>e^{Bj}}\frac{f(\log q_j)}{q_j^2}
+ \ll e^{-Bj/4}\sum_{a_1,\ldots,a_j}q_j^{-3/2}
+ \le e^{-Bj/4}\zeta(3/2)^j .
+\]
+This is summable and diameters shrink uniformly by Fibonacci growth of
+$q_j$. It remains to cover, for each fixed $m$, the slopes with
+$q_j\le e^{Bj}$ for every $j\ge m$. Then for $1\le K\le e^j$ we have
+\[
+                  \operatorname{cost}(T_K)\le A f(j)|T_K|/K
+\]
+by doubling. Taking $K=1$ covers the entire cylinder.
+
+\lead{Choosing where to stop.}
+Work backwards from rank $N$ with $V_N=A f(N)$. At rank $j$ we seek
+a cover of the retained slopes in each $I$ costing at most $V_j|I|$.
+While $V_{j+1}>\eps$ choose
+\[
+ K=\left\lceil\frac{2A f(j)}{V_{j+1}}\right\rceil,\qquad
+ V_j=\min\big\{A f(j),(1-1/(2K))V_{j+1}\big\}.
+\]
+Restrict to $j\ge J\ge m$, choosing $J$ so large that
+$1+2A f(j)/\eps\le e^j$. Cover $T_K$ at cost at most
+$V_{j+1}|T_K|/2$ and use the child covers elsewhere.
+Since $|T_K|\ge |I|/K$, this gives the second bound in the minimum.
+Since $V_{j+1}\le AD f(j)$, rounding gives $K V_{j+1}\le A(2+D)f(j)$.
+Consequently
+\[
+             V_j^{-1}\ge V_{j+1}^{-1}+\frac1{2A(2+D)f(j)} .
+\]
+As $\sum 1/f(j)$ diverges, large $N$ forces $V_j\le\eps$ at some
+$j\ge J$. Summing over these rank $j$ cylinders costs at most $\eps$.
+Both $\eps$ and the mesh can be arbitrarily small.

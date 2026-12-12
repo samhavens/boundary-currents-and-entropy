@@ -1,0 +1,13 @@
+.DS_Store
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+__pycache__/
+.venv/
+manuscript/Cuff.pdf
+manuscript/gluing.pdf
+notes/note[1-4].pdf

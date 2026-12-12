@@ -1,0 +1,259 @@
+\newpage
+\bk{11. Closing the surface}{caps}
+\sect{11}{Closing the surface without changing the contacts}
+
+The extension works for any compact connected orientable surface $P$ with
+nonempty boundary and $\chi(P)<0$. A curve can wind arbitrarily often
+around an attaching cuff on which a supporting form vanishes. We will
+separate the cost of this winding from the cost of visiting the complement.
+
+\lead{Transfer theorem.}
+Fix marked hyperbolic metrics $X_1,\ldots,X_d$ with geodesic boundary on
+$P$ and $0<\delta<1$. In every sufficiently large genus one can embed
+$P$ in a closed orientable surface $S$ and extend the metrics so that the
+following holds simultaneously for all forms
+\[
+ H(v)=\sum_i h_i v_i,\qquad \sum_i\max(h_i,0)=1,\qquad
+                  H(\mathbf 1)=\sum_i h_i\ge\delta .
+\]
+If $H$ is nonnegative on the multi-length cone of $P$, it is nonnegative
+on that of $S$. The currents on $S$ on which it vanishes are exactly
+those from $P$ on which it already vanished, cuffs included. The same implication holds on
+an open neighborhood of the extensions, using each new tuple's restriction
+to the core cut out by the geodesic cuffs.
+
+\lead{Closing a core arc.}
+Identify boundary points by normalized arclength from marked origins.
+Given a path in $P$ between boundary points, let $d_i$ be its length
+after straightening relative to the endpoints in $X_i$. We claim
+\[
+                H\big((d_i)_i\big)\ge -C_P
+                \qquad\text{if } H\ge0\text{ on the core cone}.
+\]
+Cut $P$ to a disk by $1-\chi(P)$ disjoint essential arcs and straighten
+them perpendicular to the boundary. They stay disjoint, as is seen by
+doubling. The lifted compact convex disks have dual tree the Cayley
+tree of the resulting free basis. Choose a center in the marked disk,
+using markings that match the cuts. Then normalize the boundary
+parametrizations by isotopies near the boundary fixing the center.
+Move both lifted endpoints to lifts of the center at bounded
+cost, going at most one turn to an origin and then following a fixed
+marked path. The center labels are now $1,w$ in all metrics after a
+common translation.
+
+For $w\ne1$ reduced, append a letter $a$ so $wa$ is cyclically reduced.
+There are at most two forbidden letters and the rank is at least two.
+The axis visits disks $1,w,wa$ in order. Indeed its itinerary is the
+invariant tree line, since it cannot recross a cut and the disks are
+compact. Count cut endpoints for a peripheral axis. One period thus
+contains a segment from disk $1$ to disk $w$, and joining the centers
+of $1,wa$ gives the upper bound. Indeed $w,wa$ are adjacent,
+so for disk diameter $D_i$ and center $z_i$ in disk $1$,
+\[
+ \big|\ell_i(wa)-d_{X_i}(z_i,wz_i)\big|\le 2D_i .
+\]
+Hence $\ell_i(wa)=d_i+O(1)$. For $w=1$ the $d_i$ are bounded. This proves the claim
+since $\sum |h_i|\le2$, with locally uniform constants.
+
+\newpage
+\sect{11\enspace{\small continued}}{Building the caps}
+
+For each cuff write $L=(L_i)_i$ for its length vector, so $H(L)\ge0$.
+Choose a large odd integer $m$. In metric $i$ start with pants of cuff
+lengths $L_i/m,1,1$ and take the cyclic $m$-cover with oriented peripheral
+monodromies $2,-1,-1$ modulo $m$. Their sum is zero and each generates,
+so upstairs there are three cuffs of lengths $L_i,m,m$. Glue the latter
+two by a lift of a fixed orientation-reversing isometry of the unit cuffs.
+This gives a one-boundary cap of genus $(m+1)/2$ by Euler characteristic.
+Choose one lift of the seam from the short cuff to a unit cuff downstairs.
+Attach the cap to $P$ with the initial foot of this lift at the marked
+origin. Use the same topological choices in all metrics. The cap genera can be chosen independently, so
+their sum plus the genus of $P$ realizes every sufficiently large genus.
+
+\lead{Comparison away from the cuff.}
+Fix $\rho=1/10$. The collar lemma downstairs gives an embedded one-sided
+collar out to circumference $2\rho$ for large $m$. Lift it and use only
+the part out to circumference $m\rho$ upstairs. In turns $t$ about the
+attaching cuff the metric and width are
+\[
+ dy^2+L_i^2\cosh^2 y\,dt^2,\qquad t\in\R/\mathbb Z,\qquad
+ 0\le y\le W_i=\acosh(m\rho/L_i)=\log m+O(1).
+\]
+Between any two metrics the compact remainders of the cap admit marking
+maps of Lipschitz constant $1+o(1)$ matching $t$ on the outer circles.
+Here and below $o(1)$ tends to zero with $m$, uniformly for cuff lengths
+in a fixed compact positive interval.
+
+Indeed the truncated base pants converge smoothly to the same pants
+with a cusp cut off by a horocycle of length $\rho$. Cut into right-angled
+hexagons. The common perpendicular of the two unit cuffs converges by
+the hexagon formula, fixing the two half-sides of length $1/2$ and
+their outgoing normals. Each normal runs to the cutoff a distance
+\[
+             \acosh\!\big(\coth(1/2)\coth(L_i/(4m))\big)-W_i,
+\]
+with finite limit. The cutoff arc has length $\rho/2$, curvature
+$\tanh W_i\to1$, and meets these normals orthogonally. The compact
+polygons admit identifications converging to isometries in $C^1$
+by matching arclength fractions on sides and extending in boundary
+charts, using right-angle charts at corners. Gluing and lifting
+preserve the Lipschitz bounds. On the collar itself, matching turns and
+rescaling the radial interval gives an extension in the marking class.
+We will compare lengths there directly.
+
+\newpage
+\sect{11\enspace{\small continued}}{Following the same geodesic in every metric}
+
+With several positive coefficients, competitors in the other metrics give
+only part of the information we need. We compare the actual geodesics
+of one closed class. Exclude the attaching cuffs and their powers.
+Lifted markings preserve circular order at infinity, so corresponding
+axes cross the same cuff lifts in the same order. Indeed a lifted
+marking is a quasi-isometry with equivariant boundary homeomorphism,
+and crossing is interlacing of endpoints.
+
+\lead{Locating the crossings.}
+On a cuff lift $B$ write $p_i(\xi)$ for the coordinate in lifted turns
+of the perpendicular projection of an ideal point $\xi$ to $B$.
+Use corresponding lifts of the origin. On each of the two ideal arcs
+cut out by $B$ this coordinate is monotone, and for the positive
+stabilizer generator $g_B$,
+\[
+                       p_i(g_B\xi)=p_i(\xi)+1 .
+\]
+On either side choose a corresponding reference ideal point of bounded
+coordinate. On the core side use an endpoint of a fixed other boundary
+lift of the lifted core. On the cap side use an endpoint of the glued
+geodesic lift reached by our chosen seam. Its projection is close to
+the origin since the seam length tends to infinity, as quantified below.
+For each other lift of this cuff transport the origin and references by
+the same deck transformation. Bracketing $\xi$ by consecutive
+$g_B$-translates of the reference on its side gives
+$|p_i(\xi)-p_j(\xi)|=O(1)$ for corresponding points.
+By the half-turn about a crossing, its coordinate is the mean of the two
+ideal projections. Thus corresponding crossings differ by $O(1)$ turns.
+In particular each actual core arc still costs at least $-C_P$ in $H$.
+Indeed, match its two lifted endpoints in the first metric to
+the same turns on the corresponding lifts in all the others. The
+resulting distances are those of a common core arc. Moving to the actual
+endpoints changes them by bounded amounts, absorbed by enlarging $C_P$.
+
+\lead{Winding in a collar.}
+The projection of an outward ray starting at distance $W$ from $B$
+moves by at most
+\[
+                         b(W)=\atanh(\sech W)
+\]
+in \emph{arclength}. Its endpoint lies between the endpoints of the
+tangent geodesic on the outward ideal arc. In the hyperboloid model
+with $B$ in the plane of the first two coordinates, the tangent at
+$(\cosh W,0,\sinh W)$ has ideal endpoints $(\cosh W,\pm1,\sinh W)$,
+giving the bound. In particular $b(W_i)=O(1/m)$.
+
+\newpage
+\sect{11\enspace{\small continued}}{Separating winding from distance}
+
+Consider one excursion in a cap, or one period of a closed geodesic
+contained in that cap. Write $q=1$ for the excursion and $q=0$ for the
+period. Each excursion has two legs from cuff to outer circle or back.
+Indeed a line cannot return to the cuff lift it just left. Every other
+collar visit is a return from the outer circle to itself.
+
+\lead{Matching visits.}
+Let $v_i$ be the absolute displacement in lifted turns during a visit.
+For a leg this is, up to $b(W_i)/L_i$, the absolute difference between
+the crossing coordinate and the projection of the ideal endpoint on
+the cap side. Pair returns by the other boundary lifts of the same lifted
+cap, modulo the period for a closed orbit. Each such band meets the
+axis in at most one interval by convexity, necessarily in that cap.
+Set $v_i=0$ on a miss. For a return $v_i$ differs from the absolute
+difference of the two ideal projections by at most $2b(W_i)/L_i$.
+This includes a miss by applying the outward ray bound at closest
+approach. Thus in both cases
+\[
+                           |v_i-v_j|\le C
+\]
+with $C$ independent of the class and the degrees. Only finitely many
+visits per excursion or period are nonempty by local finiteness.
+
+\lead{Exact costs.}
+For displacement $v\ge0$ the length of a leg is
+\[
+ \acosh\!\big(\cosh W_i\cosh(L_i v)\big)=L_i v+\log m+O(1).
+\]
+For a return the hyperbolic cosine rule gives length $L_i v+2J_i(v)$,
+where
+\[
+ J_i(v)=\asinh\!\left(\frac{m\rho}{L_i}\sinh(L_i v/2)\right)-L_i v/2.
+\]
+For $v>0$ the ratios $J_i(v)/J_j(v)$ tend uniformly to one. Indeed,
+along any sequence with $mv$ bounded, $J_i(v)$ is asymptotic to
+$\asinh(m\rho v/2)$ by Taylor expansion, also when $mv\to0$.
+When $mv\to\infty$,
+\[
+ J_i(v)=\log\!\left(\frac{m\rho}{L_i}(1-e^{-L_i v})\right)+o(1)
+       =\log\min(mv,m)+O(1).
+\]
+These logarithms diverge. Also $J_i$ is increasing and concave, by
+differentiation. Thus $\min(C,v)\le C J_i(v)/J_i(C)=o(1)J_i(v)$.
+For paired returns this improves the bounded error, even on a miss, to
+\[
+ |v_i-v_j|\le \min(C,v_i)+\min(C,v_j)
+             \le o(1)\big(J_i(v_i)+J_j(v_j)\big).
+\]
+
+\newpage
+\sect{11\enspace{\small continued}}{Comparison in both directions}
+
+Write $A_i$ for the length of the excursion or period, $T_i$ for its
+length beyond the collar, and $V_i$ for the sum of its absolute
+displacements over all visits. The preceding estimates give
+\[
+ \begin{aligned}
+ E_i&=T_i+2q\log m+2\sum_{\rm returns}J_i(v_i),\\
+ A_i&=L_i V_i+E_i+O(q),\qquad
+ |V_i-V_j|\le O(q)+o(1)(E_i+E_j).
+ \end{aligned}
+\]
+To bound $A_j$ use the path from metric $i$. Map the part beyond the
+collar by the comparison map, and replace collar visits by geodesics with
+the same endpoint coordinates and lifted displacements. They stay in
+the band by convexity. For an excursion adjust both ends along the cuff
+to the actual crossings in metric $j$, at bounded cost. These are
+competitors between the prescribed lifted endpoints or in the prescribed
+closed class. The uniform return ratios give
+\[
+                 A_j\le L_j V_i+(1+o(1))E_i+O(q).
+\]
+Subtract $L_j V_j$ and absorb $O(q)$ using $E_i\ge 2q\log m$.
+This gives $E_j\le E_i+o(1)(E_i+E_j)$. Interchanging $i,j$ yields
+$E_j=(1+o(1))E_i$. Therefore
+\[
+ A_j=L_j V_1+E_1+o(1)E_1,\qquad H(A)\ge (\delta/2)E_1
+\]
+for all sufficiently large degrees, since $H(L)\ge0$ and $\sum |h_i|\le2$.
+
+\lead{Equality.}
+Let $D_0$ be the union of the attaching cuffs and $U$ the open part of
+the caps beyond their collars in the first metric. Choose degrees so that
+$\delta\log m\ge C_P+2$. Summing over alternating arcs and including
+curves in a single piece gives
+\[
+ H(\la(\g))\ge i(\g,D_0)+(\delta/2)T_U(\g),
+\]
+where $T_U$ is time over $U$ in the first metric. This passes to currents
+by periodic approximation, continuity of intersection and lower
+semicontinuity of mass on an open set. A current with $H(\la(\mu))=0$ has no transverse
+cuff crossings or support over $U$. A complete line in a lifted collar
+has both endpoints of its cuff axis, so is that axis. Thus only core
+currents remain. Their lengths agree with those in $S$ by convexity and
+periodic approximation on $P$.
+
+\lead{Openness.}
+Fix the degrees with slack in the estimates. The extra collar margin
+preserves the bands of outer circumference $m\rho$ under small changes.
+Use smooth identifications on their compact complements, matching the
+boundary coordinates and absorbing small twists. The comparison constants
+can be kept arbitrarily close to the original ones. The reference
+projections vary continuously and the core and collar estimates were
+locally uniform. Thus the conclusion persists without covering symmetry.

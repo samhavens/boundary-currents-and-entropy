@@ -1,0 +1,190 @@
+\newpage
+\bk{17. The entire boundary growth function}{profile}
+\sect{17}{The entire boundary growth function}
+
+Let $X_1,X_2,X_3$ be pairwise distinct marked hyperbolic metrics on a
+closed surface. Work in $v_1=1$ and write $D=(1,1,1)$. Let $\Psi(v)$
+be the left side of (16) for $K=\{v\}$. We give the same formula for
+displacements, closed classes and primitive classes, and it is unchanged
+with an inner lower limit.
+
+\lead{Boundary theorem.}
+At any boundary point $v$ take a supporting line and let $E$ be its face,
+possibly a singleton. Unless $D\in E$, we have $\Psi(v)=0$. If $D\in E$,
+take the common subsurfaces of Section 16. Put $c$ equal to the largest
+critical exponent of their fundamental groups in the first metric,
+or zero for an empty list. Then
+\[
+       \boxed{\quad\Psi(v)=c\,\max\{a\in[0,1]:
+                 v=aD+(1-a)w,\ \ w\in E\}.\quad}                 \tag{20}
+\]
+Along each nontrivial portion from the diagonal to an endpoint this
+is linear, falling from $c$ to zero. The coefficient of $D$ is exactly
+the largest possible weight of common-subsurface measures in an
+invariant probability realizing $v$ when $c>0$.
+In particular a boundary ray realized by just one projective current always has
+zero growth. Even at $D$, positive growth requires a non-elementary
+common piece, which supplies many different periodic currents.
+
+\lead{Why these are all cases.}
+A supporting form through $D$ has coefficient sum zero. On a closed
+surface it cannot have just one positive coefficient. Evaluate it on
+the Liouville current of the corresponding metric. All the other
+lengths on this current are strictly larger, by the self-intersection
+inequality for Liouville currents \cite[Theorem 19]{B}.
+For triples this leaves precisely (18) with all indices active.
+If $D$ is on the supporting line but outside the face, all contacts
+have zero entropy. Indeed a positive-entropy ergodic component would
+itself realize $D$ by (15). The other lines were handled in Section 15.
+
+A lamination carries no positive-entropy invariant probability.
+Otherwise take a positive-entropy ergodic component and a rectangle as
+in Section 14. At almost every future the conditional past has infinitely
+many endpoints. The future endpoint distribution is nonatomic by
+positive entropy and bounded coding multiplicity. For distinct future
+endpoints the open intervals spanned by the corresponding past fibers
+must be disjoint, since interleaving would give a transverse crossing.
+There can only be countably many disjoint nonempty intervals.
+
+\newpage
+\sect{17\enspace{\small continued}}{The upper bound and a bounded connector}
+
+An ergodic measure on the contact support therefore has zero entropy
+or is carried by one of the common pieces. Indeed the sets of geodesics
+carried by the pieces are invariant and closed. Each piece contributes
+only $D$. Its trapped-flow entropy equals the critical exponent
+$\delta_G$ of its group $G$ by the convex cocompact entropy theorem
+\cite[Section 2]{CK}. The upper-bound proof of Section 15 gives an
+invariant probability at $v$ of entropy at least the upper growth rate,
+by taking shrinking neighborhoods and separated sets at rates tending
+to that bound. Entropy is affine under ergodic decomposition. The total
+mass of positive-entropy components is at most the maximum in (20),
+since their barycenter is $D$ and the remaining components belong to
+$E$. This proves the bound. The same argument works with more factors
+on a face having a support of type (18) with every index active.
+
+\lead{Joining and closing.}
+Write $\kappa(g)$ for the vector of basepoint displacements. There are
+a finite set $J$ of group elements and a constant $C$ such that for
+every $g,h$ some $s\in J$ satisfies
+\[
+                \|\kappa(gsh)-\kappa(g)-\kappa(h)\|\le C .
+\]
+Also for every $y$ some $t\in J$ satisfies
+\[
+                \|\la(yt)-\kappa(y)\|\le C
+\]
+and for large $y$ the first axis of $yt$ meets a fixed ball.
+Use the identity and two hyperbolic elements without a common fixed point.
+For the first claim, if both arguments escape, take subsequential
+ideal limits $\xi,\eta$ of $g^{-1}o,ho$ in the first metric.
+Choose $s$ with $\xi\ne s\eta$. The same separation holds in all
+factors by equivariant boundary homeomorphisms. The Gromov products
+of $g^{-1}o_i$ and $sho_i$ at their basepoints are then bounded in
+each factor, which proves the claim by contradiction. A bounded argument
+causes only bounded error.
+
+Similarly take ideal limits $\xi,\eta$ of $yo,y^{-1}o$ and choose
+$t$ with $t\xi\ne\eta$. The forward and backward limits of $yt$ are
+distinct. Indeed $yt\,o$ stays a bounded distance from $yo$ while
+$(yt)^{-1}o$ tends to $t^{-1}\eta$. Its fixed points tend to those
+two limits, by convergence on the circle off the repeller, applied
+also to the inverses. Hence the axes meet bounded balls, proving
+the second estimate. Both assertions are uniform since any violating
+sequence would give the indicated subsequence.
+
+\newpage
+\sect{17\enspace{\small continued}}{The lower bound, including primitive classes}
+
+Suppose the right side of (20) is positive and write
+$v=aD+(1-a)w$ with maximal $a>0$. Choose a common piece with exponent
+$c$ and basepoints in its convex core, corresponding under the marked
+isometries. Its elements $g$ have
+$\kappa(g)=d(o,go)D$ in these basepoints. The change from the original
+basepoints costs $O(1)$.
+
+For clarity, with $N_G(R)$ the ball count of this group we have
+$\log N_G(R)/R\to c$. Indeed if its orbit is $B$-dense in the hull,
+subdivision of a segment into $m$ steps of length at most $R$ gives
+$N_G(mR)\le N_G(R+2B)^m$. The same argument at arbitrary length with
+a final partial step gives $c\le \log N_G(R+2B)/R$ by the limsup
+definition. Thus any annulus with radii $(1-\tau)R,R$, for fixed
+$0<\tau<1$, contains $\exp(cR+o(R))$ elements.
+
+Choose a closed word $b$ whose normalized vector approximates $w$ as
+closely as desired, by periodic approximation. With $R=aT$, take $g$
+in the indicated annulus and $h$ a power of $b$ of first length
+$(1-a)T+O(1)$, or the identity for $a=1$. Use the two connectors to get
+\[
+ \la(gsht)=d(o,go)D+(1-a)T\,\la(b)/\ell_1(b)+O_b(1).
+\]
+The same holds for displacements. For any prescribed neighborhood of
+$v$ choose $\tau$ small and the approximation sufficiently close.
+Allow a fixed additive margin in the length cutoff, or reduce $T$ by
+that margin. The number of inputs per output element is bounded by
+$|J|^2$, since $h$ is fixed.
+
+Passing to conjugacy costs at most $O(T)$ since the axes meet a fixed
+ball. Indeed on a representative axis cover one primitive period by
+$O(T)$ unit balls. Only boundedly many translates of each meet the
+fixed ball, by uniform discreteness and cocompactness. Taking primitive
+roots costs at most another $O(T)$ by the systole and preserves ratios.
+These polynomial losses leave the full exponential rate $ac$ for every
+sufficiently large cutoff. This proves (20), including the lower-limit
+assertion. \hfill$\square$
+
+\lead{Interpretation.}
+All the exponential growth in (20) comes from the common pieces.
+Nevertheless a long geodesic can spend just part of its time there.
+This is why growth can be positive at a direction which is realized by
+no ergodic measure of positive entropy.
+
+\newpage
+\bk{18. Prescribing a face and its entropy}{prescribe}
+\sect{18}{Prescribing a face and its entropy}
+
+We can make the distinction in the last paragraph exact. Use the
+Fenchel--Nielsen parametrization of Bestvina, Bromberg, Fujiwara and
+Souto \cite[Theorem 1.1 and Section 4]{BBFS}. In this particular
+choice of twists every closed-curve length is convex in the parameters,
+and cuff lengths are the ordinary length coordinates.
+
+\lead{Realization theorem.}
+Fix (18), with $k\ge2$, now using the section $v_0=1$. Prescribe any
+nonempty finite list $v^1,\ldots,v^n$ of positive vectors in that
+section satisfying $H(v^j)=0$, none equal to $D=\mathbf1$.
+There is a closed tuple with exposed face exactly
+\[
+                   \operatorname{conv}(D,v^1,\ldots,v^n).
+\]
+The points realized by ergodic probabilities in this face are precisely
+$D$ and the listed points, including any prescribed interior ones.
+Only $D$ admits ergodic positive entropy. Formula (20) holds on this
+face with the critical exponent of a freely chosen pair of pants.
+If the vectors together with $D$ span $\ker H$ this is a facet of a
+full-dimensional cone.
+
+Repeat entries to make the list length $3m\ge3$. Take $3m$ exterior
+pairs of pants in a cycle, one cuff glued along each edge. Attach the
+third cuff of each to one of $m$ central pants, three per center.
+This is a closed surface of genus $2m+1$. Give the cycle edges full
+length vectors $v^j$ in the padded list. Fix the remaining cuffs to
+give identical copies of the chosen central pants in every metric.
+Choose the same twists in the indicated chart for all metrics.
+Coordinate $0$ is the weighted barycenter of the others, so (18) is
+nonnegative by convexity and vanishes on every cuff. It is strict on
+a filling curve by strict convexity in \cite{BBFS}.
+
+\lead{Exhaustion.}
+All pants cuffs are contacts. No boundary of a maximal common piece
+can cross one of them, by Section 16. Such a boundary is therefore
+a pants cuff itself. Each piece consists of whole pants, and no exterior
+one is possible since it has a varying cuff. Each central pair of pants
+is common by pants rigidity, and its full geodesic system lies in the
+contact support. The residual lamination cannot cross any cuff either.
+The only measured laminations in pants disjoint from the boundary
+transversely are weighted boundary curves. For instance on doubling,
+the pants decomposition has zero intersection with the doubled
+lamination, so its Dehn--Thurston coordinates are just cuff weights.
+This proves the description, including the assertion about ergodic
+measures. The proof of (20) applies verbatim with reference metric $0$.

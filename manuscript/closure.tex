@@ -1,0 +1,92 @@
+\newpage
+\bk{9. Two closing edges}{closing}
+\sect{9}{Closing the boundary with two edges}
+
+We claim that $[B,C]$ and $[C,V_1]$ are exposed edges, writing brackets
+for the segment between projective images. The estimates will be strict
+at the specified triple with $\eps_X=-10^{-10}$, $\eps_Y=\eps_Z=0$,
+and uniform on a small open neighborhood.
+
+\lead{A local cost.} Use raw departure coordinates in one metric. Write $G_j(z)=D_j(z,z)$ for the
+leg with signed preferred foot $u_j$ and distance $d_j$. At the junction
+of legs $j-1,j$ define
+\[
+ f_j(z)=\tfrac12(G_{j-1}(z)+G_j(z)),\qquad
+ J_j=\min_z f_j(z),\qquad z_j^*=\arg\min_z f_j(z).
+\]
+Here $G_j(z)=2\asinh(\sinh(d_j/2)\cosh(z-u_j))$. Differentiating with
+respect to $\log\cosh(z-u_j)$ bounds $G_j(z)-d_j$ between
+$2\tanh(d_j/2)\log\cosh(z-u_j)$ and $2\log\cosh(z-u_j)$.
+Consequently the excess of $J_j$ over $(d_{j-1}+d_j)/2$ lies between
+$\tanh(25/2)P_j$ and $P_j$, where
+\[
+ P_j=2\log\cosh((u_{j-1}-u_j)/2).
+\]
+Indeed the sum of the two translated $\log\cosh$ functions is minimized at the midpoint, and all $d_j>25$. Set $L_i=2(R_i-b_i)=-\log(1-e^{-2R_i})$ in each factor.
+Write $L=(L_X,L_Y,L_Z)$. In vector notation, with $\bar m=(m_{j-1}+m_j)/2$ and $\chi=1$ at a
+change of direction and $0$ otherwise,
+\[
+ \|J_j-\bar m h-2b-\chi L\|_\infty<10^{-8}.
+\]
+Indeed $|d_j-v_j-2b|<6\cdot10^{-9}$ by the distance formula.
+The foot differs from $e_j\operatorname{artanh}(e^{-R})$ by at most
+$3e^{-R-v_j}<4\cdot10^{-10}$. Use $|(\log\cosh)'|\le1$, $|\eps|<2\cdot10^{-10}$ and
+$2\log\cosh(\operatorname{artanh}(e^{-R}))=-\log(1-e^{-2R})$.
+
+\lead{Unit jumps.} For $m_{j-1}=m_j=1$, the local cost is exactly $B$
+or $C$ at a straight junction and $V_1$ at a turn. In the first case
+the two legs have identical preferred feet. In the second the alternating
+two-leg cycle has the same minimizing coordinate at both junctions,
+since interchanging the legs leaves $f_j$ unchanged. Thus the local
+minima give the actual cyclic lengths, by symmetry of $D_j(x,y)$ and
+stationarity. In particular $\|V_1-h-2R\|_\infty<10^{-8}$.
+
+\lead{The two normals.}
+At the specified triple $B-C$ is a negative multiple of the first
+coordinate vector. Thus $U=Y-(C_Y/C_Z)Z$ vanishes on $B,C$, with
+$U(h)>.0018$ and $U(V_1)>.0024$. Here $X,Y,Z$ denote coordinate forms.
+Indeed $25.99751<C_Y<25.99753$ and $103.99993<C_Z<103.99995$.
+
+
+\newpage
+\sect{9\enspace{\small continued}}{Paying for changes of direction}
+
+For $K=-X+sY+tZ$ vanishing on $C,V_1$, put $w=V_1-C$. Then
+\[
+ s=\frac{w_X-C_Xw_Z/C_Z}{w_Y-C_Yw_Z/C_Z}\in(.0024,.0026),
+ \qquad t=(C_X-sC_Y)/C_Z\in(.49,.51).
+\]
+Use $\|w-L\|_\infty<2\cdot10^{-8}$, $6.14\cdot10^{-6}<L_X<6.15\cdot10^{-6}$,
+$.00248<L_Y<.00249$, $L_Z<10^{-10}$.
+Also $K(B)>0$ and $K(h)>4\cdot10^{-6}$, since $K(V_1)=0$ and
+\[
+ \big|(1+2R_Z/80)K(h)-.98L_0(1-s/.4)\big|<2\cdot10^{-8}.
+\]
+These strict bounds persist by continuity, defining $U$ by $U(B)=U(C)=0$
+and unit $Y$ coefficient. Both forms have coefficients of modulus at most
+one and $Y$ coefficient $>.002$. For either form, each junction involving
+$m\ge2$ costs at least $10^{-6}$, comparing $J_j$ to $C$ or $V_1$
+plus $(\bar m-1)h$ by the preceding page.
+
+\lead{The remainder.} Let $E=\ell-\sum J_j$ in one metric. For
+$T_j=D_j(x,y)-(G_j(x)+G_j(y))/2$, we have on $|x|,|y|\le .06$
+\[
+ \tfrac12e^{-d_j}(x-y)^2\le T_j\le 2e^{-d_j}(x-y)^2,\qquad
+ -\partial_{xy}D_j=\frac{\sinh^2d_j\cosh(x-u_j)\cosh(y-u_j)}{\sinh^3D_j}.
+\]
+Integrate the derivative over the square with opposite corners $(x,x),(y,y)$
+and divide by two, using $|u_j|<.051$ and $d_j\le D_j\le d_j+.23$.
+Since $\ell=\min_y\sum_j(f_j(y_j)+T_j(y_j,y_{j+1}))$, we have
+$S/6\le E\le 2S$ for $S=\sum e^{-d_j}(z_j^*-z_{j+1}^*)^2$.
+For the upper bound try $z^*$. For the lower bound insert the two actual
+coordinates between the starred ones, use $(a+b+c)^2\le3(a^2+b^2+c^2)$,
+and charge the endpoint squares to $f_j(z)-J_j\ge(z-z_j^*)^2/2$ by
+the distance Hessian. All minima are in the box by the preferred-foot bounds.
+
+\lead{Strictness.} Call a pair of adjacent junctions a link. In the lower bound for either form obtained from $S/6\le E\le 2S$, the negative terms per link
+from $X,Z$ cost less than $10^{-22}$ since
+$d_X>51,d_Z>103$. Each nonunit junction pays this loss on both incident links. Between unit junctions the starred difference vanishes
+unless a turn meets a straight junction. Then its $Y$ modulus exceeds $.04$
+by continuity since $\eps_Y=0$ at the base, and the positive contribution exceeds
+$.002e^{-27}(.04)^2/6>10^{-19}$. Thus every forbidden junction or switch
+has a positive penalty. At equality only the stated cycles remain, since $A$ costs strictly more. The cylinder argument gives exactly the claimed edges.

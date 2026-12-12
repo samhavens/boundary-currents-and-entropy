@@ -1,0 +1,152 @@
+\newpage
+\bk{14. How much can the past tell us?}{information}
+\sect{14}{How much can the past tell us?}
+
+Write $\lambda_F$ for the conditional law of the past endpoints $p$
+given the future word $F$. Each coordinate has nonatomic conditional
+law almost surely. Indeed the probability of the observed past
+$n$-block given $F$ has negative logarithm equal to a sum of $n$ shifted
+one-step conditional informations, by the chain rule. Dividing by $n$
+gives $h>0$ almost surely by the ergodic theorem and the entropy formula
+for a finite alphabet. Now use bounded multiplicity of the endpoint.
+
+\lead{A finite-dimensional object.}
+Use the tensor
+\[
+       m(p)=\bigotimes_{i=1}^d(1,p_i),\qquad
+       E(F)=\operatorname{span}\{m(p):p\in\operatorname{supp}\lambda_F\}.
+\]
+Its coordinates are all square-free monomials in $p$. Thus the
+annihilator of $E$ records precisely the equations that have degree
+at most one in each variable separately. The space is measurable,
+for example as the image of $\int m(p)m(p)^{\mathsf T}\,d\lambda_F$.
+
+Under one shift the coordinate changes in the ideal circles are
+Möbius transformations, acting linearly on the tensor up to scale.
+The shifted conditional law is one component of the next conditional
+law, since forgetting the first future symbol gives a finite mixture.
+More explicitly, condition first on the new future, then additionally
+on the symbol just forgotten. Almost surely the latter choice has
+positive conditional weight. The transformed space is therefore
+contained in the next one. Stationarity of its dimension forces equality.
+This proves equivariance, and the dimension is constant by ergodicity.
+
+\lead{The affine span lemma.}
+In the coordinates $y_i=1/(p_i-f_i)$, the equations recorded by $E$
+cut out exactly the affine span $A_F$ of the transformed conditional
+support, among finite $y$. Indeed multiplication by the product of
+denominators carries equations of separate degree at most one to equations
+of the same type. In particular the zero set is contained in $A_F$.
+
+To prove the reverse inclusion, center each $y_i$ at its value for the
+actual past of the two-sided code. The shift now acts by multiplication
+by $1/g_i'(f_i)$, where $g_i$ is the inverse deck change in endpoint
+charts. This follows by subtracting reciprocals for a fractional linear
+map. Over $n$ steps the multiplier has logarithm
+$-n\ell_i^*+o(n)$ almost surely. Indeed the derivative of $G_{n,i}^{-1}$
+at $f_i$ in the visual metric based at $o_i$ has logarithm
+$B_{f_i}(o_i,G_{n,i}o_i)$ by the Poisson kernel formula.
+The finite chart changes contribute a bounded error. Apply Birkhoff.
+
+\newpage
+\sect{14\enspace{\small continued}}{Dilations and conditional information}
+
+In the centered monomial basis each coordinate indexed by a subset $I$
+scales with exponential rate $-\sum_{i\in I}\ell_i^*$. Represent the
+transformed space by the maximal minors of a basis matrix, up to common
+scale. Each minor has rate the sum of its coordinate rates.
+Two nonzero minors must have the same rate. Otherwise the absolute
+value of their ratio would tend to zero or infinity, contrary to
+recurrence on the measurable sets where it lies between $1/k$ and $k$
+for a positive integer $k$.
+
+Consequently the centered space is invariant under all diagonal
+dilations induced by
+$D_t=\operatorname{diag}(t^{\ell_i^*})$, $t>0$, since these multiply its
+nonzero minors by a common scalar. For fixed typical $F$ the zero set
+in $y$ is invariant under these dilations about almost every center
+from the conditional law. Composing a dilation around one center with
+the inverse around another gives translation by $(I-D_t)$ times the
+difference of centers. Let $t$ tend to zero. By closedness we have
+translations by the differences themselves, with either sign. Thus we
+have all their real multiples, since polynomials vanishing at every
+integer on a line vanish on the whole line. Typical centers are dense
+in the support, so the zero set contains $A_F$. This proves the lemma.
+
+\lead{Little information about $E$.}
+Write $\mathsf H$ for Shannon entropy, in nats. For every fixed $N>0$,
+quantizing the orthogonal projection onto $E(F)$ on a mesh of
+$e^{-Nn}$ gives a variable with entropy $o(n)$.
+
+To see this, sample $k$ independent pasts conditionally on $F$ and
+keep their first $l$ past symbols, excluding $x_0$. Write $Z$ for the
+result, with $x_0$ appended once. For fixed $k$ we have
+\[
+      I(F;Z)\le\mathsf H(x_0)+k(\mathsf H_l-lh)=o(l),
+\]
+where $\mathsf H_l$ is the entropy of a stationary $l$-block. Use
+subadditivity for the unconditional entropy, conditional independence
+and the exact conditional entropy $lh$ given the infinite future.
+
+With probability arbitrarily close to one, for $k$ sufficiently large
+the samples span $E$, and some basis among them has least singular
+value bounded below by a fixed positive number. Indeed an infinite
+sample is almost surely dense in the support. Approximate the samples
+to $O(e^{-cl})$ from their past words and take the best conditioned
+basis of the known dimension. The resulting projection has error
+$O(e^{-cl})$ on the good event, by the basis matrix formula for projection.
+Take $l$ a sufficiently large constant multiple of $n$. Given $Z$, only
+boundedly many mesh cells are then possible on that event. On its
+complement there are $\exp(O_N(n))$ possibilities. The entropy chain
+rule, charging also a bit for failure, proves the claim by letting the
+failure probability tend to zero.
+
+\newpage
+\sect{14\enspace{\small continued}}{Two futures with nearly identical spans}
+
+Call two coordinates parallel if their restrictions to $A_F$ have
+proportional linear parts. None is constant. Parallelism is preserved by
+the shift, since it acts by separate affine changes in these charts.
+It thus gives a fixed partition almost surely. Within a class choose
+a representative $j$. For each $i$ in it, an affine relation
+$y_i=a y_j+b$, $a\ne0$, gives a Möbius map $M_i(F)$ carrying $p_j$
+to $p_i$ throughout the conditional support and $f_j$ to $f_i$.
+
+These maps too have quantized entropy $o(n)$ on the mesh $e^{-Nn}$.
+Use their projective matrix entries in finitely many bounded charts.
+The same sampling proof applies using three pasts. Their coordinates
+are pairwise distinct almost surely, so the unique projectivity matching
+the triples is recovered stably on compact sets of arbitrarily high
+probability. This argument also proves measurability, or one may recover
+its graph equation from the two-coordinate tensor span.
+
+\lead{Choosing good futures.}
+On a compact set $K$ of positive probability in one symbol take the
+conditional laws, $E$, the maps $M_i$, and the affine spans continuous
+by Lusin's theorem, keeping all the preceding almost sure conclusions.
+We may also fix the ranks of projections of $A_F$ on every coordinate
+subset, by finite partition. By Shannon--McMillan--Breiman and Egorov
+we can require the probability of each $n$-prefix meeting $K$ to lie
+in $[e^{-1.1hn},e^{-.9hn}]$ for all sufficiently large $n$.
+
+There is $C>0$ such that, in any factor, the mass restricted to $K$
+over any endpoint interval of length $2e^{-Cn}$ is at most $e^{-3hn}$.
+Here are details to account for possible overlaps in the coding.
+Let $B$ bound endpoint multiplicity at a symbol. For each fixed $k$,
+a sufficiently short interval meets at most $B$ possible $k$-prefixes
+at that symbol, by compactness of their finitely many images. Include
+the terminal symbol of each block. Successive inverse deck changes
+expand distances on the circle by at most a fixed factor $D>1$ per step
+in angular coordinates. Thus for $C>5\log D+1$ an interval as above
+allows at most $B^{\lceil 5n/k\rceil}$ prefixes of length $5n$,
+by working in blocks of $k$ steps, for large $n$. Take $k$ large
+and use the prefix probability bound. Fixed chart constants do not
+affect the estimate.
+
+Now bin $K$ by the $n$-prefix and by all quantized data above, with
+$N>C+1$. Under the law restricted to $K$ and normalized, the joint
+entropy is at most $1.1hn+o(n)$, since conditioning on a fixed event of
+positive probability preserves the $o(n)$ estimates. Some bin has original
+mass greater than $e^{-2hn}$. It contains a pair $F_n,G_n$ with endpoints
+$f,g$ separated by at least $e^{-Cn}$ in \emph{every} factor, by the union
+bound. Along a subsequence both words tend to the same $F_0\in K$.

@@ -1,0 +1,108 @@
+\newpage
+\bk{15. Counting almost extremal curves}{count}
+\sect{15}{Counting almost extremal curves}
+
+We give the argument for (16) directly for group elements. This avoids
+any assumption that a typical displacement and a translation length
+are close. Let $o$ be an interior point in the lifted first core, and
+$o_i$ its images under smooth lifted markings $F_i$. Changing any fixed
+basepoint changes displacements by bounded amounts. For a unit-speed
+first-metric geodesic $z$ with endpoint $\xi$, use the continuous function
+on its initial vectors
+\[
+ b_i(\dot z(0))=\left.\frac{d}{dt}\right|_{t=0}
+ B_{\xi_i}(F_i z(0),F_i z(t)),
+\]
+where $\xi_i$ corresponds to $\xi$ by the marking at infinity. With
+boundary, extend the markings smoothly to the doubles, using product
+coordinates near the boundary. Work on the compact double.
+On the trapped flow the periods of $b_i$ give precisely the lengths
+in factor $i$, so its integral against any invariant probability there
+is the corresponding normalized length by periodic approximation.
+Here $b_1=1$.
+
+On the segment from $o$ to $\gamma o$ the integral of $b_i$ is
+$d(o_i,\gamma o_i)+O(1)$ by the ray estimate in Section 13. The whole
+segment stays in the core. Any weak limit of its time averages as
+length tends to infinity is invariant and supported on the trapped set,
+since it is supported over the core and is invariant for all time.
+
+\lead{Separated sets.}
+If (16) fails, for a sequence of shrinking neighborhoods one obtains
+sets of $\ge e^{cT}$ such elements with first displacement in
+$[T,T+\eta]$, $T\to\infty$, for some $c>0$ and small fixed $\eta$.
+Indeed split each range into fixed-width intervals and keep the most
+populous, decreasing $c$ if necessary. Choose $\eta$ much smaller than
+the injectivity radius. Their initial vectors in the quotient are
+uniformly separated for the time-one map through time $\lfloor T\rfloor$.
+Otherwise uniform continuity through one unit of time would keep the
+projected segments close throughout $[0,T]$. Since they start at the
+same lift, so do their lifts by uniqueness within the injectivity
+radius. The terminal orbit points would then be closer than the minimum
+separation of distinct translates of $o$.
+
+Take the uniform probability on these initial vectors. Average its
+integer translates through $\lfloor T\rfloor$ and take a weak limit
+$\nu$. This is time-one invariant and has entropy at least $c$.
+Indeed use a finite partition of diameter less than the separation
+and with $\nu$-null boundary. The entropy of the full name under the
+initial law is at least $cT$. For fixed $k$, split names into $k$-blocks
+for each of the $k$ starting offsets. Subadditivity and concavity give
+the entropy per step bounded above by the $k$-name entropy under the
+averaged law divided by $k$, plus $O(k/T)$. Pass to the limit, then let
+$k\to\infty$.
+
+\newpage
+\sect{15\enspace{\small continued}}{Consequences and a sharp exception}
+
+Averaging $\nu$ under the flow for one unit of time preserves entropy
+by affinity and conjugacy. This is the limit of the corresponding
+continuous time averages, so is supported on the trapped set.
+The vector of its $b_i$ integrals lies in the target $K$, by convexity
+and the bounded errors. In the face case, almost every ergodic component
+is a contact by nonnegativity. In the extreme point case, almost every
+component has that very vector by extremality. Positive total entropy
+requires a component of positive entropy. Both alternatives contradict
+(15). This proves the displacement bound. Choose a conjugate whose
+first-metric axis meets a fixed compact fundamental region for the core.
+All the other axes pass a uniformly bounded distance from their
+basepoints by quasi-geodesic stability. This injects conjugacy classes
+into elements with bounded errors in every length and proves (16).
+
+In particular the directional exponential growth exponent in arbitrarily
+small cones about a target ray is zero, in any norm. This is the
+vanishing of the growth indicator in the usual product normalization.
+All coordinates of displacements are comparable at infinity. Arbitrarily
+small such cones contain unbounded sequences by periodic approximation
+and taking powers.
+
+\lead{The diagonal exception.}
+On a closed surface twist a marked metric across one separating simple
+geodesic by amounts $-t,0,t$, $t\ne0$. The three metrics are distinct.
+Convexity of length along the twist \cite{K} gives the support
+\[
+                         v_1-2v_2+v_3\ge0 .
+\]
+Every geodesic in either complementary subsurface realizes the diagonal,
+including measures of positive entropy. Indeed each complementary group
+has a free basis of rank at least two and its trapped flow has a
+reduced-word coding with bounded positive return times. The diagonal
+is exposed. For any contact current its length as a function of the
+twist parameter is convex, by periodic approximation. Equality at
+the midpoint forces an affine interval. The function is real analytic,
+so it is affine everywhere, hence constant by positivity.
+
+Here is one justification of analyticity. Locally the real analytic
+twist family complexifies into the open quasi-Fuchsian locus. For each
+positive weighted closed geodesic take the holomorphic branch of its
+weighted complex length positive on the real interval. It has positive
+real part on this common disk. The approximating lengths at the real
+center are bounded, so the half-plane Schwarz lemma gives local uniform
+bounds on smaller disks. A normal-family limit agrees with the current
+length on the real interval by continuity. This proves the assertion.
+
+Thus in a triple the distinction between positive entropy and aperiodicity
+is essential. The currents on our curved arc have positive
+self-intersection and at irrational parameters no periodic component,
+yet even the nearby closed curves have vanishing exponential growth in
+the sense of (16).

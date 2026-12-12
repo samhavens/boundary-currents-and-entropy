@@ -1,0 +1,282 @@
+\newpage
+\bk{10. The full boundary and its inverse}{inverse}
+\sect{10}{The whole boundary and the inverse problem}
+
+\lead{Putting the arcs together.}
+The three cuff lengths in each metric determine that metric.
+The joint representation is Zariski dense since the factors already differ
+on $A$ \cite[Lemma 2.1]{DGK}. Thus the projectivized cone is a convex
+body with interior. In fact the three cuff vectors are independent. The
+form $U$ annihilates $B,C$ but not $A$, and $K$ separates $B$ from $C$.
+
+The edges of Section 3 concatenate from $V_1$ toward $A$, because
+$V_m=mh+O(1)$. Their successive supports are distinct by the precise
+contact lists. The last line of the contact argument there excludes
+every finite jump from a current realizing the limiting support, by
+Section 2. Hence it exposes $A$. The supporting forms of Section 5
+converge as $n\to\infty$ to the solution of
+$H(h)=H(2b+\eps)=0$. This is a different line through $A$, by (2).
+Thus $A$ is a corner, with only its own projective current.
+
+On the curved part only $B$ is a cuff, and no realizing current can be
+one of the alternating curves. In particular none of the curved part
+other than the limit meets the alternating chain. These statements
+follow from the equality itineraries, including on the closing edges.
+Adding $[V_1,C]$ and $[C,B]$ therefore gives a simple closed curve in
+the boundary. Since the latter is itself a circle, this accounts for
+the full boundary. It also shows directly that no other projective
+currents occur over its points beyond the combinations specified by the
+faces. In particular a unique current realizes each vertex.
+
+\lead{Local rigidity under a change of coordinates.}
+Suppose an ambient $C^1$ diffeomorphism between open sets in the
+projective plane maps any nonempty open subarc of the strictly convex
+side onto such a subarc of another example. Then the two triples agree
+up to permutation of factors and simultaneous relabeling of cuffs.
+In the ordered coordinates $Y,X,Z$ the diffeomorphism fixes every point
+of the given arc. Both triples belong to our example neighborhood.
+
+On the polygonal side take a one-sided germ at $A$. A projectivity
+between such germs identifies the three metrics up to independent
+swaps of $B,C$. Where the shifts have prescribed nonzero signs there
+is no such ambiguity. In particular the entire projective cone
+determines the triple in this family up to relabeling.
+
+\lead{Strategy.}
+Every open piece has densely many corners. Near one of them we can
+recognize two sequences of neighbors by the rate at which their
+angles shrink. This rate gives one absolute length. An identity for
+the sum of the two limiting secants then detects two more lengths,
+even through a nonlinear change of coordinates. Three nearby corners
+give a free basis and the traces needed to recover the metrics.
+
+Compare the recognition of twist sequences in the Thurston norm
+by facet size in \cite[Theorem 6.8 and proof of Theorem 1.4]{DLRT}
+and \cite[Section 5.1]{G}. Our family restriction matters. Nolte
+\cite[Theorem 7.4 and following discussion]{N} gives deformations
+of closed surfaces for which even the entire cone stays fixed.
+
+\newpage
+\sect{10\enspace{\small continued}}{Finding the Farey neighbors}
+
+Restrict the subarc so that both it and its image are interior to
+single binary alphabets, possibly with different initial letters.
+This is possible since the junctions are locally finite away from $A$.
+A local diffeomorphism preserves corners. By Section 7 it therefore matches
+rational frequencies with rational frequencies, without a priori
+preserving their labels.
+
+\lead{Angular estimate.}
+Fix an interior rational frequency $\rho_0=p/d$. In the $Y=1$ chart put
+$P(\rho)=L(\rho)/L_Y(\rho)$. At another nearby reduced rational
+$\rho=r/s$ write $\omega(\rho)$ for its exterior angle. Here $s$ is the
+denominator, and we denote the supporting form by $H$ without naming
+its coefficients. We have
+\[
+               \omega(\rho)\asymp s\,e^{-sL_Y(\rho)}.             \tag{11}
+\]
+The comparison constants may depend on the fixed alphabet.
+In (10) the numerator of $\kappa_i$ is fixed and its denominator
+is comparable to $\exp(sL_i(\rho))$. Thus the absolute jump of $L'_Y$
+has the claimed order. The other two jumps are exponentially smaller
+as $s\to\infty$ because $L_X,L_Z$ uniformly exceed $L_Y$. This gives
+the upper bound after projection, since both velocities
+$w_\pm=P'_\pm(\rho)$ are bounded above and bounded away from zero
+by (9). For the lower bound take a form from (5). Then
+\[
+ H(w_-)\le0\le H(w_+),\qquad
+ H(w_+-w_-)=\frac{H(L'_+-L'_-)}{L_Y}\asymp s\,e^{-sL_Y(\rho)}
+\]
+by (2). Normalizing the two velocities can decrease this last positive
+quantity by at most the factor $\max\{\norm{w_+},\norm{w_-}\}$ in
+the denominator. The chart norms of the forms are bounded. This proves
+(11).
+
+\lead{A test without coordinates.}
+On one chosen side of $\rho_0$, write $\delta=\norm{P(\rho)-P(\rho_0)}$.
+Since the one-sided speed $\sigma_0$ is positive,
+\[
+    -\delta\log\omega(\rho)
+      =\frac{\sigma_0 L_Y(\rho_0)}{d}\,|rd-ps|\,(1+o(1)).          \tag{12}
+\]
+The error is relative, even for unbounded determinant. Thus among
+corners sufficiently close on that side, those with $-\delta\log\omega$
+less than $3/2$ times its one-sided lower limit are precisely the ones
+with $|rd-ps|=1$. Indeed the positive-denominator solutions on this side
+are exactly the tail $(kp+p_\pm)/(kd+d_\pm)$ using that Farey parent.
+
+Under a $C^1$ diffeomorphism in local affine charts the distance
+$\delta$ changes by an asymptotically constant factor, since the secants
+have a one-sided limiting direction. Angles change by bounded factors
+bounded away from zero, since the derivative is invertible. The test
+therefore identifies the same tail. Ordering toward the central point
+matches the indices $k$ up to one unknown integer shift.
+
+\newpage
+\sect{10\enspace{\small continued}}{One length from the angles}
+
+In the chart with $Y=1$, write $Q$ for the pair of coordinates
+$(X/Y,Z/Y)$, $F$ for the given map and primes for the second system.
+Here and below we work on one of the open pieces selected above.
+Each rational corner in it corresponds to a period $W$. Write $Q_k$
+for its recognized neighbors on either side. They have words $UW^k$
+with $U$ the corresponding Farey parent, up to cyclic shift.
+Use $U,V$ for left and right parents when both are needed.
+
+\lead{The first length.}
+The exponential decay of the angles reads off the actual length in
+one factor, without any denominator labels. By (11),
+\[
+              \ell_Y(W)=\lim_{k\to\infty}
+                  \frac{-\log\omega(Q_k)}{k} .
+\]
+Indeed the exponent is $\ell_Y(UW^k)=k\ell_Y(W)+O(1)$ by Section 7.
+Neither bounded angle distortion nor an unknown shift of $k$ affects
+this limit. Thus $\ell_Y(W)=\ell'_Y(W')$ at every matched rational,
+in particular at all the nearby corners we will use below.
+
+\lead{The commutator constant.}
+Two consecutive neighbors on the same side give the words
+$R=UW^k$ and $RW$ in addition to $W$. On the other side we may
+cyclically write $W^kV$ as $VW^k$. The pairs $(W,R)$ are free bases.
+In fact if $m=(n-1)/2$, then
+\[
+     S=M_{n+2}M_n^{-1}=JT(2h)J^{-1},\qquad M_1=S^{-m} M_n .
+\]
+These are the strip translation and the seam pairing $T(h+\eps)J$
+after the common conjugation of Section 5, hence a basis by cutting the
+pants along the seam. The displayed change of generators and all the
+subsequent parent moves and multiplications by $W^k$ are invertible
+free basis changes.
+
+In each factor the traces of $W,R,RW$ in the given lifts are positive.
+Each letter maps $(w,1)$ with $w\in I$ to a positive multiple of another
+such vector. At the attracting line this gives positive expanding
+eigenvalue. Therefore lengths determine all three traces.
+
+For traces $a,b,c$ of these three words, the commutator trace is
+$a^2+b^2+c^2-abc-2$ by Cayley--Hamilton. By Section 7 it equals
+$2+4\cosh^2 r\,\sinh^2 h$. Thus in the $Y$ factor we know the numerator
+of $\kappa_Y$ in (10) and it agrees in the two examples.
+
+\newpage
+\sect{10\enspace{\small continued}}{Two lengths from the differential}
+
+At a rational corner $Q$ define $b_i=2\log(1-\kappa_i(W))$ temporarily
+and put $b_*=(b_X,b_Z)$. In particular $b_Y=b'_Y$. For a three-vector
+$z$ write $\pi_Q z=(z_X,z_Z)-Qz_Y$. On the left and right tails form
+the two vectors
+\[
+      A_\pm=\lim_k \ell_Y(W_k)(Q_k-Q),\qquad
+      W_k=UW^k\ \text{or}\ VW^k .
+\]
+The trace expansion of Section 7 gives $A_-=\pi_Q c_U$ for
+$(c_U)_i=2\log |U_{11,i}|$, in eigenbases of $W$ with expanding line first.
+Similarly $A_+=\pi_Q c_V$. Since $V_{11}=\lambda U_{22}$ and
+$U_{11}U_{22}=1-\kappa$,
+\[
+             c_U+c_V=\la(W)+(b_X,b_Y,b_Z),\qquad
+             A_-+A_+=b_*-Q b_Y .
+\]
+At the individual matched points $Q_k$ the actual $Y$ lengths agree.
+Consequently the differential takes the two limits to the two primed
+limits, possibly interchanging them. Their sum gives
+\[
+              DF_Q(b_*-Q b_Y)=b'_* - F(Q)b_Y .                   \tag{13}
+\]
+
+\lead{Separating the rates.}
+As distinct rational corners tend to an interior point the denominators
+diverge in both systems. In each system, uniformly in the fixed alphabet,
+$|b_i|\asymp\exp(-\ell_i(W))$. By (9) the means are strictly ordered
+$L_Y<L_X<L_Z$ with gaps bounded away from zero. Divide (13) by $b_Y$
+and take limits. Continuity gives $DF_Q Q=F(Q)$ everywhere on the
+piece, so at every rational corner we have exactly
+\[
+                             DF_Q b_* = b'_* .
+\]
+Both vectors have limiting direction $(-1,0)$ along distinct rational
+corners. Hence $DF_Q$ preserves the horizontal line at every point.
+It is invertible, so locally both $\norm{b_*}$ and $|b_Z|$ change by
+factors bounded above and away from zero. Along a recognized tail,
+\[
+ \ell_X(W)=\lim_k\frac{-\log\norm{b_*(Q_k)}}{k},\qquad
+ \ell_Z(W)=\lim_k\frac{-\log|b_Z(Q_k)|}{k}.
+\]
+These two lengths therefore agree as well. All rational points match
+in ordered coordinates. By density and continuity $F$ is the identity
+on the arc, including the junctions omitted in selecting the pieces.
+
+\lead{Recovering the metrics.}
+Take the same three words in all factors. Diagonalize $W$.
+The traces of $R,RW$ give the diagonal entries of $R$ and its determinant
+gives the product of the off-diagonal entries. Both are nonzero by the
+commutator trace. Diagonal conjugation in $\mathrm{PGL}_2$ identifies
+the pairs. The resulting isometries of the convex cores implement the
+same identification of free bases, so the cuff permutation is simultaneous.
+
+\newpage
+\sect{10\enspace{\small continued}}{The polygonal germ}
+
+\lead{A rate lemma.}
+Suppose two sequences, each with three coordinates, have expansions
+for large integers $k$ of the form
+\[
+ F(k)=kh+D+\sum_{\lambda>0} c_\lambda e^{-\lambda k}.
+\]
+Assume $h,D$ independent, the entries $h_i$ positive and distinct,
+the series absolutely convergent, and the rates in coordinate $i$
+contained in $h_i\N$ with nonzero first coefficient at $h_i$.
+Suppose an invertible matrix $M$ sends $[F(k)]$ to $[F'(k+J)]$ for
+all large $k$, where primes denote the second sequence.
+Then the unordered triples $h,h'$ coincide.
+
+Indeed take the exterior product of $MF(k)$ with $F'(k+J)$.
+Its polynomial part vanishes identically. Comparing the three
+coefficients and using independence, rescale $M$ so that
+$Mh=h'$ and $MD=D'+Jh'$. In fact
+\[
+                         MF(k)=F'(k+J).
+\]
+If the difference had first nonzero term $w e^{-\lambda k}$, wedging
+with $F'(k+J)$ and dividing by $e^{-\lambda k}$ would give
+$k\,w\wedge h'+w\wedge(D'+Jh')+o(1)=0$ and hence $w=0$.
+A first term exists if any coefficient survives after grouping equal
+rates, since the rates form a locally finite union of progressions.
+The same argument works on a subsequence of one parity.
+
+Remove the affine parts. The first rate of any nonzero linear combination
+of the three scalar remainders is the least $h_i$ used, since the $h_i$
+are distinct. Thus the set of possible first rates is exactly the
+unordered triple, an invariant under an invertible linear change.
+Moreover after ordering by increasing $h_i$ the matrix is upper triangular.
+The series identities hold for real $k$ sufficiently large as well.
+
+\lead{The vertices.}
+On the straight side the vertices are already recognizable. Direct
+multiplication for the two signed spans of the alternating curve gives
+\[
+      \cosh V_k=e^{2R}\cosh(kh)
+                     -\sinh^2 r\,\cosh(\mathbf1_{k\ {\rm odd}}\eps).
+                                                                  \tag{14}
+\]
+Indeed the spans are $kh+\delta\eps,-kh+\delta\eps$ for odd $k$,
+and $kh,-kh$ for even $k$. The trace is $-2\cosh V_k$.
+Apply the rate lemma separately on each parity with $D=2R$,
+independent of $h$ by Section 3. The first coefficient is
+$-2(1-e^{-2R})\cosh(\mathbf1_{k\ {\rm odd}}\eps)$.
+The last row of the upper triangular matrix is $(0,0,1)$ since $Mh=h$.
+Thus $2R_Z-2R'_Z=Jh_Z$, so $J=0$ in our neighborhood.
+
+On even indices the functions are $2\asinh(e^{R_i}\sinh(h_i t/2))$.
+Their real analytic identities continue to zero. Substitute $t=\sqrt{-1}\,s$
+in their derivative power series. The resulting functions
+\[
+       h_i\cos(h_i s/2)\big/\sqrt{e^{-2R_i}-\sin^2(h_i s/2)}
+\]
+first diverge at $2\arcsin(e^{-R_i})/h_i$, strictly decreasing in order
+$Y,X,Z$ in disjoint ranges for nearby triples. Any row using a later
+column would have its last such term diverge before all the others,
+including the target. Thus the matrix is diagonal, hence the identity.
+The intercepts recover $R$ and the odd terms of (14) recover $|\eps|$.
+Independent sign changes preserve (14), proving the stated ambiguity.

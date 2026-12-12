@@ -1,0 +1,105 @@
+\newpage
+\bk{7. Rational corners and irrational tangents}{rational}
+\sect{7}{The tangent and its jumps}
+
+There is a direct way to read the difference between rational and
+irrational frequencies on the boundary itself. We give the calculation
+because it also allows us to recover the metrics from the curved side.
+Compare the differentiability pattern for stable norms on tori in
+\cite{SV}. The expression here comes from a pair of matrices with a
+positive commutator trace greater than two.
+
+Fix the alphabet $(n,n+2)$ and use $\rho$ as parameter. Write $D_i=2b_i+\eps_i$.
+In each metric, suppressing subscripts and using $z=e^{-nh-\eps}$, we claim
+\[
+ \begin{split}
+  L(\rho)&=h(n+2\rho)+D+O(5z),\\
+  |L'_\pm(\rho)-2h|&\le 10z .
+ \end{split}                                                     \tag{9}
+\]
+In the first line the error has modulus at most $5z$. The one-sided
+derivatives exist everywhere on their respective domains and agree at
+irrational $\rho$.
+
+Indeed the correction to $kh+D$ in the potential of
+Section 5, for first letter $k$, is
+\[
+                    2\log\frac{P(\sigma x)-\alpha z_k}{\alpha}.
+\]
+Approximate it by a function of $j$ symbols by using
+$f_{x_1}\cdots f_{x_{j-1}}(\alpha)$ for $P(\sigma x)$, with the actual
+jump letters in the subscripts. The first approximation has norm at most
+$3z$. The change on passing from $j-1$ to $j$ is bounded by
+$3(2\beta z)^{j-1}$ for $j\ge2$, by contraction,
+$|f_k(\alpha)-\alpha|\le2\beta z$, and the log derivative bound $3$.
+
+The expectation of any function $F$ of $j$ symbols under (8) is continuous
+piecewise affine in $\rho$. Its possible knots have denominator at most
+$j$. Indeed the phase endpoints are $-l\rho\bmod1$ for $0\le l\le j$.
+Between collisions each interval has a fixed word and its length is
+affine. Summing the endpoint velocities bounds the slopes by
+$j(j+1)\norm F_\infty$. Since $2\beta<.01$, summing the resulting
+Lipschitz bounds proves (9), including termwise one-sided differentiation.
+At an irrational parameter every finite approximation is differentiable.
+
+\lead{Projective regularity.}
+Use the chart with $Y$ coordinate one. Put $u=h/h_Y$ and
+$v=(D-uD_Y)/h_Y$. At our example $v_Z$ lies between $.00048$ and
+$.00051$. Shrink the neighborhood so that $.00045<v_Z<.00055$.
+In particular
+\[
+   L'_{Z,\pm} L_Y-L_Z L'_{Y,\pm}
+                 =-2h_Y^2v_Z+\text{an error of modulus below } .001 .
+\]
+This follows by (9) and $nq^n\le q$. Thus the projective curve has
+nonzero one-sided velocities. At irrational parameters all supporting
+lines must contain the common tangent, so the support is unique.
+
+\newpage
+\sect{7\enspace{\small continued}}{An exact commutator formula}
+
+At a reduced fraction $0<p/d<1$ take its Farey parents
+$p_-/d_-<p/d<p_+/d_+$. Thus $p_+d_--p_-d_+=1$ and numerator and
+denominator add. Let $U,V$ be the period words from (8) at phase zero
+for the parents, and $W$ that of $p/d$. Then $W=UV$. Indeed the
+prefix sums of the first $d_-$ letters are $\lfloor jp_-/d_-\rfloor$,
+since the change in slope adds $j/(dd_-)$, too small to cross the next
+integer. After $d_-$ the change from $p_-+jp_+/d_+$ is
+$(d_+-j)/(dd_+)$, again too small. The same rule shows that the
+neighboring fractions $(kp+p_\pm)/(kd+d_\pm)$ have words
+$UW^k$ and $W^k V$, respectively.
+
+In one metric identify words with their matrix products. Write $W$ in
+an eigenbasis with diagonal entries $\lambda,\lambda^{-1}$,
+$|\lambda|=e^{\ell(W)/2}$. We obtain
+\[
+ \boxed{\ L'_+(p/d)-L'_-(p/d)=2d\log(1-\kappa),\qquad
+   \kappa=\frac{\cosh^2 r\,\sinh^2 h}{\sinh^2(\ell(W)/2)}.\ }       \tag{10}
+\]
+To prove this, note that $\operatorname{tr}[U,W]=\operatorname{tr}[U,V]$
+equals $\operatorname{tr}[M_n,M_{n+2}]$. Indeed Farey subdivision
+replaces a pair by $(U,UV)$ or $(UV,V)$, preserving the commutator
+trace. Here $M_{n+2}=M_nT(2h)$, so this trace is
+$\operatorname{tr}[J,T(2h)]=2+4\cosh^2 r\,\sinh^2 h$.
+Computing in the eigenbasis gives
+$2-(\lambda-\lambda^{-1})^2U_{12}U_{21}$. Thus
+$U_{11}U_{22}=1-\kappa$ and $V_{11}=\lambda U_{22}$.
+
+The bound $\ell(W)=d L(p/d)$ in (9) gives $0<\kappa_i<1/2$
+in every metric, since $d\ge2$ and $dn+2p\ge4$.
+Both diagonal coefficients needed below are nonzero. The trace formula
+gives $\ell(UW^k)-k\ell(W)\to2\log|U_{11}|$, and similarly for $V$.
+The neighboring frequencies differ from $p/d$ by
+$\pm1/[d(kd+d_\pm)]$. Taking the difference quotients for lengths
+\emph{per letter} gives the jump
+$2d\log|U_{11}V_{11}|-d\ell(W)$, proving (10).
+
+By (9), $\ell_X(W)-\ell_Y(W)>89$, while the ratio of the two
+numerators in (10) is below $e^{47}$. Hence $\kappa_X/\kappa_Y<10^{-12}$.
+Using (2), $H(L'_+-L'_-)>0$ for the form in (5). Both projective
+velocities have negative $Z$ component. If collinear they would point the
+same way, forcing $H(L'_-)=H(L'_+)=0$ by support.
+The integer junctions between adjacent alphabets are corners too.
+Their two supports have disjoint ranges of $a$ in (1). At $x=1$ there
+are distinct supports as well, by the strict endpoint comparison in
+Section 6 and its persistence for nearby $a$.

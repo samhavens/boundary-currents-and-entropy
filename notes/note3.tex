@@ -1,0 +1,85 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=1.04in,top=1in,bottom=.99in,headheight=26pt,headsep=17pt,footskip=30pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,graphicx,tikz}
+\usepackage{newpxtext,newpxmath}
+\usepackage[scale=.92]{sourcesanspro}
+\usepackage{microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{172D41}
+\definecolor{teal}{HTML}{006C70}
+\definecolor{rust}{HTML}{AA4928}
+\definecolor{soft}{HTML}{486377}
+\usepackage[colorlinks,urlcolor=teal,linkcolor=teal,citecolor=teal,pdfauthor={OpenAI Codex}]{hyperref}
+\setlength\parindent{0pt}\setlength\parskip{5pt plus .7pt minus .45pt}
+\setlength\abovedisplayskip{5pt plus 1pt minus 1pt}
+\setlength\belowdisplayskip{5pt plus 1pt minus 1pt}
+\setlength\abovedisplayshortskip{3pt}\setlength\belowdisplayshortskip{3pt}
+\setlength\emergencystretch{1.4em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{teal}\sffamily\bfseries\small\running}
+\fancyhead[R]{\color{soft}\sffamily\small LIMIT CONES\enspace/\enspace\folio}
+\fancyfoot[L]{\color{soft}\sffamily\footnotesize OpenAI Codex\enspace /\enspace Research draft\enspace /\enspace 12 December 2026}
+\fancyfoot[R]{\color{teal}\sffamily\bfseries\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{teal!50}\leaders\hrule height .55pt\hfill}}
+\newcommand{\titlepageSN}[3]{\def\folio{#1}\def\running{#2}\hypersetup{pdftitle={#3}}\pdfbookmark[0]{#3}{first}
+{\fontsize{25}{28}\selectfont\bfseries #3\par}\vspace{6pt}}
+\newcommand{\deck}[1]{{\color{teal}\large #1\par}\vspace{3pt}}
+\newcommand{\pageSN}[1]{\newpage\pdfbookmark[1]{#1}{page\thepage}{\bfseries\fontsize{20}{23}\selectfont #1\par}\vspace{4pt}}
+\newcommand{\lead}[1]{\textbf{\color{teal}#1}\enspace}
+\newcommand{\captext}[1]{\par{\small\sffamily\color{soft}#1\par}}
+\newcommand{\sourceSN}[1]{\par\vfill{\color{teal!40}\hrule height .45pt}\vspace{5pt}{\footnotesize\sffamily\color{soft}#1\par}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\PSL}{PSL}
+\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\relint}{relint}
+\raggedbottom
+\begin{document}\color{ink}
+\titlepageSN{03}{Hyperbolic pairs of pants}{Two sides of one cuff}
+\deck{Straight edges pile up at a simple geodesic from one side. From the other, a strictly convex arc arrives with a dense set of corners.}
+
+Give a pair of pants three marked hyperbolic metrics $X,Y,Z$. Plot each closed curve by its length triple up to scale, using the plane where the three coordinates sum to one. Take the closed convex hull.
+
+\begin{center}
+\includegraphics[width=.96\linewidth]{two-sides.pdf}
+\end{center}
+\lead{One simple curve, two behaviors.}
+The draft constructs an open family in which the two sides of the corner at cuff $A$ behave as shown. The vertices $\gamma_1,\gamma_2,\ldots$ on the straight side are primitive curves with exactly $1,3,5,\ldots$ self-crossings. Each edge is realized only by mixtures of its endpoints.
+
+On the curved side, every point has a unique projective realizing current. A geodesic current here is a measure on unoriented geodesics, invariant under the surface group. The parameter $x\in[1,\infty)$ runs from $B$ toward $A$. Rational $x$ give periodic corners. Irrational $x$ give aperiodic currents at differentiability points of the boundary. With one unit of mass per seam return, the intersection pairing is
+\[
+                    \boxed{\ i(\mu_x,\mu_y)=\min(x,y)-1.\ }
+\]
+Thus every irrational realizer intersects itself. The kernel is the covariance of Brownian motion with time origin shifted to $1$.
+
+For instance, at $x=1+2p/d$ with $0<p<d$ in lowest terms, the primitive period is $d\mu_x$. It has exactly $pd$ geometric self-crossings, since the diagonal pairing counts each twice.
+
+\sourceSN{The picture is schematic. The coexistence question appears in \href{https://arxiv.org/abs/2512.04684v2}{Danciger, Guéritaud and Kassel, Remark 1.9}. See also \href{https://web.ma.utexas.edu/users/jdanciger/pdfs/research-statement-2025w.pdf\#page=5}{Danciger's research statement, p.~5}.}
+
+\pageSN{Reading a length from an unlabelled arc}
+\lead{The two codes.}
+Cut along the seam opposite $A$. In the resulting annulus, record the signed change of seam index for each excursion in the lifted strip. On the straight side the optimal itinerary repeats $+m,-m$. On the curved side the optimal jumps move forward. For $x=n+2\rho$, with $n$ positive odd and $0\le\rho<1$, they are
+\[
+           n+2\big(\lfloor\theta+(j+1)\rho\rfloor-
+                         \lfloor\theta+j\rho\rfloor\big),
+            \qquad j\in\mathbb Z .
+\]
+Uniform phase $\theta$ gives the current. The formula distributes the longer jump as evenly as possible. Indeed, the number of long jumps in any $k$ steps is either $\lfloor k\rho\rfloor$ or $\lceil k\rho\rceil$ by telescoping. The hard geometric step is to force this balance by exchanging the futures of two optimal paths.
+
+\lead{Erase the labels.}
+Fix an interior rational frequency $p/d$ in one alphabet. At a nearby reduced rational $r/s$ let $\omega$ be the exterior angle and $\delta$ the distance to the fixed corner. The draft's angle estimate and nonzero one-sided speed give, on either fixed side,
+\[
+             -\delta\log\omega=K\,|rd-ps|\,(1+o(1)),\qquad K>0 .
+\]
+The determinant is an integer. Values below $3/2$ times the one-sided lower limit therefore pick out exactly the nearby Farey neighbors. A $C^1$ change of ambient coordinates multiplies $\delta$ by an asymptotically constant factor on that side and changes $\omega$ by bounded factors. The test survives.
+
+\lead{Recover the scale.}
+In order toward the fixed corner the neighbors have words $UW^k$, where $W$ is the central period. The angle estimate gives $-\log\omega_k=\ell_Y(UW^k)+O(\log k)$. Since the latter length is $k\ell_Y(W)+O(1)$,
+\[
+                 \ell_Y(W)=\lim_{k\to\infty}\frac{-\log\omega_k}{k}.
+\]
+Even an unknown integer shift of the indexing leaves this absolute length intact. The full rigidity argument recovers the other two lengths from limiting secants and then uses three traces in a free basis.
+
+\sourceSN{Proof sketch of \emph{Who reaches the boundary?}, §§1--10. The intersection count is in §8. Recovery holds within the constructed family, up to simultaneous cuff relabelling and permutation of the metrics. On a larger surface it concerns the embedded pants alone.}
+\end{document}

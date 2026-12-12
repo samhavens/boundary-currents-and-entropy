@@ -1,0 +1,171 @@
+\newpage
+\bk{3. The chain of edges}{edges}
+\sect{3}{The alternating curves bound exposed edges}
+
+Take $L_0=e^{-12}$. Work near the following data, in order $X,Y,Z$,
+\[
+ h=(40,20,80),\qquad R=(6-1.96L_0,\,3,\,12-4.9L_0),\qquad \eps=0.
+\]
+Allow $h,R$ in a sufficiently small neighborhood (within $.01$ in each
+entry) and $\eta=\max_i|\eps_i|\le10^{-9}$. Put $q=e^{-h_Y}<3\cdot10^{-9}$.
+The bounds are uniform in all jump sizes and word lengths.
+
+Write $V_m=\la(\g_m)/2$ for the half-length vector of the alternating
+pair $+m,-m$. We will support $V_n,V_{n+1}$ simultaneously for each $n$.
+At a tie, changing from one jump size to the other incurs a penalty of order
+$q^{2n}$. An error of order $\eta q^n$ could exceed it. The key is to center
+each leg at \emph{its own} optimal crossing before adding the lengths.
+
+\lead{The preferred crossing.}
+Work in one factor, suppressing its subscript. For even $m$ put $\zeta_m=a_m=0$. For odd $m$ let
+$\phi_\delta(v,w)$ be the distance at span $mh+\delta\eps$ with endpoint
+arclengths $\delta v,-\delta w$, where $\delta=\pm1$. Reflection in the
+bisector gives $\phi_\delta(v,w)=\phi_\delta(w,v)$. Choose $\zeta_m$
+minimizing
+\[
+ \Phi_m(z)=\tfrac12\big(\phi_+(z,z)+\phi_-(z,z)\big).
+\]
+We have $\Phi_m''\ge1.6$ on $|z|\le.06$. For $v\ge19$ the formulas give
+$|g_R'(v)|\le 2e^{-R-v}/(1-e^{-v})^2<.11e^{-v}$ and
+$0<C_R'(v)-1<3e^{-v}$. Hence
+\[
+ |\Phi_m'(0)|=|g_R(mh-\eps)-g_R(mh+\eps)|\le .23\eta q^m.
+\]
+Thus $|\zeta_m|\le .2\eta q^m$ is interior since each seam interval
+contains $[-10^{-6},10^{-6}]$.
+
+At $z_j=z_{j+1}=\zeta_m$, a leg of modulus $m$ and sign parameter
+$\delta=\delta_j$ has value and gradient in the glued coordinates
+\[
+ V_m+\mathbf1_{m\ {\rm odd}}\delta a_m,\qquad
+        \big(-\delta\widetilde g_m,\;(-1)^m\delta\widetilde g_m\big).
+\]
+For odd $m$, $a_m$ is half the difference of the two costs in $\Phi_m$.
+The two partial derivatives agree for each sign and change sign together
+by stationarity of $\Phi_m$. For even $m$ the formula follows directly at
+the centers. Thus both derivatives at a junction cancel on the alternating
+pair. Convexity identifies its mean cost with $V_m$ as claimed.
+
+Moving the two endpoints costs at most $2|\zeta_m|$ and changes each
+partial by at most $1.01\sqrt2|\zeta_m|$. The span estimates above give
+\[
+ |V_m-c(m)|\le4\eta q^m,\quad
+ |a_m-\eps|\le4\eta q^m\ \ (m\text{ odd}),\quad
+ |\widetilde g_m-g_R(mh)|\le .5\eta q^m .
+\]
+The two initial parities of an alternating pair represent the same
+unoriented class by reversal or a cyclic shift.
+
+\newpage
+\sect{3\enspace{\small continued}}{The cost of changing jumps}
+
+For a cyclic itinerary let $N$ count consecutive jumps of the same sign.
+At the $j$th turn put $l=m_{j-1}$, $m=m_j$, and define
+\[
+ T_j=\begin{cases}
+  1& e_{j-1}=e_j,\\
+  0& e_{j-1}\ne e_j,\ l=m,\\
+  q^{\min(l,m)}& e_{j-1}\ne e_j,\ l\ne m.
+ \end{cases}
+ \qquad
+ \begin{aligned}
+ \bar z_j&=(\zeta_l+\zeta_m)/2,\qquad w_j=(\zeta_l-\zeta_m)/2,\\
+ G_j&=-\sigma_j(e_{j-1}\widetilde g_l+e_j\widetilde g_m).
+ \end{aligned}
+\]
+Here $G_j$ adds the two incident derivatives, using
+$\sigma_j=-(-1)^l\sigma_{j-1}$. For odd $m$ put
+$A_m=a_m+2\widetilde g_m\zeta_m$, so $|A_m-\eps|\le5\eta q^m$.
+
+\lead{Expanding at two different optima.}
+Expand each leg at its preferred pair of coordinates. Writing its
+linear part in the actual coordinates adds a constant
+$\delta_j\,2\widetilde g_m\zeta_m$ for odd $m$ and zero for even $m$.
+The sum of the two squared displacements at a turn is
+$2(z_j-\bar z_j)^2+2w_j^2$. Consequently, for
+\[
+ D=\ell-\sum_j V_{m_j}-\sum_{m_j\ {\rm odd}}\delta_j A_{m_j},
+\]
+the lower and upper quadratic estimates give
+\[
+ -\frac{\norm G^2}{3.2}
+ \ \le\ D-\sum_j G_j\bar z_j\
+ \le\ 1.01\sum_j w_j^2-\frac{\norm G^2}{4.4}.
+\]
+Minimize the lower quadratic freely and test the upper at
+$z=\bar z-G/2.2$. This is admissible since each half seam exceeds
+$e^{-R}$ and $|\bar z_j|+|G_j|/2.2<.92e^{-R}$ by the estimates above.
+
+\lead{One metric dominates.}
+We claim $|G_j|\le T_j$, $|G_{Y,j}|\ge .07 T_j$ and
+$|G_{X,j}|\le .1|G_{Y,j}|$. For $u=e^{-v}$, $v\ge19$,
+\[
+ g_R(v)=\frac{e^{-R}(1+u)}{\sqrt{(1-u)^2+4e^{-2R}u}},
+ \qquad 1.9u<e^R g_R(v)-1<2.1u .
+\]
+Thus $\widetilde g_{Y,m}-e^{-R_Y}$ lies between $.08q^m$ and $.12q^m$,
+while $|\widetilde g_{X,m}-e^{-R_X}|<.006q^m$ since $h_X>1.9h_Y$.
+For unequal moduli the smaller one dominates differences. For sums use
+$\widetilde g_{Y,m}>.045$ and $\widetilde g_{X,m}<.003$.
+Thus $|G_j\bar z_j|+1.01w_j^2\le\eta T_j^2$, including exact zeros at
+$T_j=0$. For $H(v)=v_X-sv_Y-tv_Z$ with $.35\le s,t\le .45$,
+\[
+ H(D)\ \ge\ \big((.35/4.4-.01/3.2)\cdot .07^2-2\eta\big)
+                   \sum_j T_j^2\ \ge\ .0003\sum_j T_j^2 .
+\]
+
+\newpage
+\sect{3\enspace{\small continued}}{Choosing the supports}
+
+For trial coefficients in the preceding box write
+\[
+ H(V_m)=am+B_*+E_m,\qquad a=H(h),\quad B_*=2H(R),\qquad
+                .6q^m<E_m<q^m .
+\]
+Indeed in each factor, with $u=e^{-mh}$,
+\[
+ mh+2R-c(m)=-2\log\frac{1-u+\sqrt{(1-u)^2+4e^{-2R}u}}2
+                         \ \in [1.9u,2.1u].
+\]
+The log argument lies between $1-u$ and $1-u+e^{-2R}u/(1-u)$.
+Use $h_X>1.9h_Y$, $h_Z>3h_Y$ and the estimate for $V_m-c(m)$.
+
+\lead{Consecutive contacts.}
+The solution $(s_0,t_0)$ at $a=B_*=0$ is $(.4,.4)$ at the base
+triple. In general
+\[
+ s-s_0=\frac{2R_Z a/h_Z-B_*}{2R_Y-2R_Z h_Y/h_Z},\qquad
+ t-t_0=-\frac{h_Y}{h_Z}(s-s_0)-\frac a{h_Z}.
+\]
+The denominator equals $2.45 L_0$ at the base triple. Keep it above
+$2L_0$, both central coefficients within $.01$ of $.4$, and
+$2R_Z/h_Z<.31$. Given trial coefficients compute $E_m$, then reset
+the coefficients by the display with $a=E_n-E_{n+1}$ and
+$B_*=-na-E_n$. This affine map preserves the box since
+$|s-s_0|\le(n+1.31)q^n/(2L_0)<.001$ and likewise $|t-t_0|<.001$.
+It has a fixed point by averaging iterates and taking a convergent
+subsequence. There $a>0$, $H(V_n)=H(V_{n+1})=0$, and for every other
+modulus, called bad, $H(V_m)\ge .5(q^m+q^n)$. For $m<n$ use
+$.6q^m-(n-m+1)q^n$ as lower bound. For $m>n+1$ use $a-E_{n+1}$.
+
+\lead{Only one of the contacts is odd.}
+Call its index $o$. Subtract the same $A_o$ at every odd step, using
+\[
+ \sum_{m_j\ {\rm odd}}\delta_j
+ =\tfrac12\sum_j(\sigma_j+\sigma_{j+1})e_j
+ =\tfrac12\sum_j\sigma_j(e_{j-1}+e_j).
+\]
+The common contribution to $H$ costs at most $4\eta N\le4\eta\sum T_j^2$.
+Only bad steps have residual offsets, costing at most $10\eta(q^m+q^n)$
+each. Hence with $c_*=.0002$,
+\[
+ H(\la(\g))\ \ge\ c_*\left(\sum_j T_j^2+
+                  \sum_{m_j\ {\rm bad}}(q^{m_j}+q^n)\right).
+\]
+The only primitive equalities are $\g_n,\g_{n+1}$, since $H(\la(A))=2a$.
+At the limiting form $(s_0,t_0)$ all steps cost at least $.6q^m$ before
+offsets. Use $\eps$ instead of $A_o$ to get the same bound with
+$\sum_j q^{m_j}$ in place of the bad sum. Only $A$ remains at equality.
+Each forbidden finite pattern thus costs a fixed positive amount.
+Applying Section 2, the contact currents are exactly the nonnegative
+combinations of the named periodic currents.

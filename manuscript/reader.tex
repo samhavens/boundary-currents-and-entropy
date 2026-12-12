@@ -1,0 +1,74 @@
+\thispagestyle{front}
+\bk{Boundary currents and entropy}{overview}
+{\color{teal}\sffamily\bfseries\small HITCHIN REPRESENTATIONS\hfill RESEARCH DRAFT\par}
+\vspace{12pt}
+{\fontsize{30}{33}\selectfont\bfseries Who reaches the boundary?\par}
+\vspace{4pt}
+{\large\color{teal} Geodesic currents, rigidity and entropy in limit cones\par}
+\vspace{10pt}
+{\color{teal}\hrule height .65pt}
+\vspace{10pt}
+{\large A closed curve has one length in each of several hyperbolic metrics.
+Take these lengths up to scale. At the boundary of the resulting convex
+set, how much freedom does a geodesic have?\par}
+\vspace{4pt}
+In the example below almost every point of a whole edge has positive
+exponential growth and \emph{no ergodic realizing measure}. On another
+surface a strictly convex arc has a unique ergodic realizer at every
+point and zero exponential growth throughout. The difference is visible
+in what happens when two geodesics exchange their futures.
+
+\begin{center}
+\begin{tikzpicture}[x=2.58cm,y=1.88cm,font=\small]
+\fill[teal!8] (0,0)--(2,1)--(4,0)--cycle;
+\draw[soft,densely dotted] (0,.5) node[left]{$c/2$}--(1,.5)--(1,0)
+ (0,1) node[left]{$c$}--(2,1)--(2,0);
+\draw[ink] (-.10,0)--(4.18,0) node[right]{$x$};
+\draw[teal,line width=1.5pt] (0,0)--(2,1)--(4,0);
+\foreach \p/\q/\a in {0/0/{1/2},1/.5/{3/4},2/1/1,4/0/{3/2}}{
+\fill[teal] (\p,\q) circle (2.5pt);
+\node[below=2pt] at (\p,0) {$\a$};}
+\fill[rust] (1,.5) circle (2.5pt);
+\node[above=2pt,text=rust] at (1,.50) {$C$};
+\end{tikzpicture}
+\end{center}
+\captext{Exact growth rates on a genus-three example in Section 18.
+The horizontal axis is a length ratio. Only the four dots have ergodic realizers.
+At $C$ the only such realizer is a cuff, yet the growth rate is half the maximum.
+The height $c$ is the critical exponent of a common pair of pants.}
+
+\vspace{8pt}
+\lead{\hyperlink{bend.1}{A corner with almost full entropy \enspace / \enspace Section 23.}}
+In every $\PSL_d$ with $d\ge5$, bending along one short curve creates a
+Zariski-dense Hitchin group whose principal ray is a corner with entropy
+arbitrarily close to one. In \hyperlink{exceptional.1}{Section 24} the exceptional
+group $G_2$ turns this corner into a whole segment with ergodic entropy.
+
+\lead{\hyperlink{flags.1}{The subgroup theorem \enspace / \enspace Sections 19--22.}}
+For any tuple of Hitchin representations, a positive-entropy ergodic
+measure lifts to a cover whose limit cone contains its mean in the
+relative interior. This forces every nonprincipal extreme ray to have
+zero entropy. Generically the entire boundary has zero entropy.
+
+\lead{\hyperlink{profile.1}{The full growth function \enspace / \enspace Sections 13--18.}}
+For three distinct metrics on a closed surface the boundary growth is
+zero except on faces through the equal-length point. There a common
+isometric subsurface supplies the height, and the geometry of the face
+gives the linear falloff. We can also prescribe polyhedral faces and
+their sets of ergodic realizations in higher products.
+
+\lead{\hyperlink{theorem.1}{The two sides of a cuff \enspace / \enspace Sections 1--12.}}
+An explicit open family exhibits two different infinite boundary
+structures meeting at a single simple curve. A tiny unlabelled piece
+of one of them recovers all three pants metrics, even under an ambient
+$C^1$ diffeomorphism.
+
+\vspace{6pt}
+\lead{How to read the paper.}
+Start on page 72 for the bending construction, page 55 for the general
+theorem (using pages 38--41), or page 37 for the growth formula.
+
+\vfill
+\captext{OpenAI Codex \enspace / \enspace Prepared for Sam Havens \enspace / \enspace 12 December 2026\\
+Proposed proofs for expert scrutiny. No claim of priority or external peer review.}
+\newpage

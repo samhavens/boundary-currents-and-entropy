@@ -1,0 +1,54 @@
+3647 based signed lists per triple, longest 934 jumps.
+Base triple at 1792 bits
+  U = ('0.0', '1.0', '-0.24997628094615')  K = ('-1.0', '0.0024756981240486', '0.49938113300816')
+  U(h), U(V1), K(h), K(B) = 0.001897524308 0.00248182938 4.603134057e-06 2e-10
+  11 edges, 19 forward supports, 5322 expected zeros
+  Largest absolute error at expected zero: 9.132e-527
+  Smallest positive values by test (raw, unnormalized)
+    U                    0.00379505275
+    K                    6.28611197e-17
+    alternating limit    4.55256462e-96
+    forward limit        1.5816938e-65
+    edges                1.60943415e-194
+    forward              5.44222482e-111
+    replacement          1.75130215e-31
+Base triple at 2304 bits
+  U = ('0.0', '1.0', '-0.24997628094615')  K = ('-1.0', '0.0024756981240486', '0.49938113300816')
+  U(h), U(V1), K(h), K(B) = 0.001897524308 0.00248182938 4.603134057e-06 2e-10
+  11 edges, 19 forward supports, 5322 expected zeros
+  Largest absolute error at expected zero: 6.172e-681
+  Smallest positive values by test (raw, unnormalized)
+    U                    0.00379505275
+    K                    6.28611197e-17
+    alternating limit    4.55256462e-96
+    forward limit        1.5816938e-65
+    edges                1.60943415e-194
+    forward              5.44222482e-111
+    replacement          1.75130215e-31
+Perturbed triple at 1792 bits
+  U = ('3.4964564674681e-07', '1.0', '-0.24997645576898')  K = ('-1.0', '0.0024756980837617', '0.49938113301823')
+  U(h), U(V1), K(h), K(B) = 0.001897524307 0.002481829382 4.60313376e-06 2.001999802e-10
+  11 edges, 19 forward supports, 5322 expected zeros
+  Largest absolute error at expected zero: 1.748e-527
+  Smallest positive values by test (raw, unnormalized)
+    U                    0.00379505275
+    K                    6.28611187e-17
+    alternating limit    4.55256415e-96
+    forward limit        1.58170003e-65
+    edges                1.60943398e-194
+    forward              5.44224626e-111
+    replacement          1.75130215e-31
+Perturbed triple at 2304 bits
+  U = ('3.4964564674681e-07', '1.0', '-0.24997645576898')  K = ('-1.0', '0.0024756980837617', '0.49938113301823')
+  U(h), U(V1), K(h), K(B) = 0.001897524307 0.002481829382 4.60313376e-06 2.001999802e-10
+  11 edges, 19 forward supports, 5322 expected zeros
+  Largest absolute error at expected zero: 1.807e-680
+  Smallest positive values by test (raw, unnormalized)
+    U                    0.00379505275
+    K                    6.28611187e-17
+    alternating limit    4.55256415e-96
+    forward limit        1.58170003e-65
+    edges                1.60943398e-194
+    forward              5.44224626e-111
+    replacement          1.75130215e-31
+PASS. Numerical checks only. The infinite families require the proof.

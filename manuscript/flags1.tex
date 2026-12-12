@@ -1,0 +1,151 @@
+\newpage
+\bk{19. A subgroup theorem for Hitchin representations}{flags}
+\sect{19}{A subgroup theorem for Hitchin representations}
+
+The two ingredients of Sections 13--14, exchange and conditional
+information, have a common extension. Let $\Gamma$ be the fundamental
+group of a closed oriented hyperbolic surface. Let $\rho$ be a tuple
+of Hitchin representations into split real simple groups with product
+$G$. Pass to adjoint groups, which does not change Jordan projections.
+Write $\mathfrak a$ for a split Cartan space, $\Pi$ for the combined
+list of simple roots and $\lambda$ for dominant Jordan projection. Take
+\[
+       H=\sum_{\alpha\in\Pi}h_\alpha\alpha,\qquad
+       H(\lambda(\rho\gamma))\ge0\quad(\gamma\in\Gamma).
+\]
+Use the oriented flow since an individual root length need not be
+invariant under reversal. Write $L$ for the mean Jordan vector of an
+ergodic probability $\mu$ on that flow, defined by the Hölder length
+functions with the indicated periods. Their integrals are independent
+of choices by periodic approximation.
+
+\lead{Subgroup theorem.}
+Suppose $\mu$ has positive entropy and $H(L)=0$. Then
+\[
+ \boxed{\qquad\sum_{\alpha:\,\alpha(L)=r}h_\alpha=0
+                       \quad\text{for every }r.\qquad}            \tag{21}
+\]
+Moreover there is a non-elementary subgroup $K<\Gamma$ such that
+$\mu$ lifts to an invariant probability on the associated cover and
+\[
+             H(\lambda(\rho k))=0 \qquad(k\in K).
+\]
+In fact $\rho K$ lies in a real algebraic subgroup with semisimple
+Lie algebra whose dominant Cartan chamber is inside the ambient
+dominant chamber and annihilated by $H$, after conjugation.
+For $H\ne0$ this algebraic subgroup is proper. We do not assume that
+$K$ is finitely generated.
+
+In particular a single Zariski-dense Hitchin representation into
+$\mathrm{PSL}_3(\R)$ has no positive-entropy contact on a supporting
+line. The only possible nonzero form in (21) would be a multiple
+of $\alpha_1-\alpha_2$. Inversion changes its sign, so support would
+force it to vanish on the entire cone, contradicting nonempty
+interior \cite{Ben}. In all ranks the hyperplane must contain the
+principal direction $\alpha=1$ for all simple roots. This condition
+concerns the hyperplane and need not put the direction inside the cone.
+
+\lead{Proof plan.}
+Both halves of a typical geodesic determine the same linear space of
+flag tensors. Its stabilizer gives the cancellation law. We then show
+that the space has countably many possible values. Returns to one value
+produce the subgroup and the invariant lift.
+
+\newpage
+\sect{19\enspace{\small continued}}{From endpoints to flags}
+
+Hitchin representations are Borel Anosov with a transverse positive
+Hölder full-flag curve \cite{FG,GLW}. Use an irreducible proximal
+representation of highest weight $m_\alpha\omega_\alpha$ for each
+fundamental weight, taking a positive integer multiple descending to
+the group. The corresponding flag line $v_\alpha(F)$ and opposite
+covector line $\phi_\alpha(P)$ pair nontrivially for distinct boundary
+points. Their log expansion periods divided by $m_\alpha$ give the
+fundamental weights of the Jordan projection. See \cite[Section 4]{PS}.
+Simple roots are linear combinations of these weights and have strictly
+positive means by the uniform Anosov gap.
+In the cell based at two boundary flags, the unipotent giving any third
+has nonzero entries in every simple root coordinate. This follows from
+positivity of triples in \cite{FG}, since simple coordinates in a positive
+factorization are sums of positive parameters. Reversing the order can
+change signs but preserves nonvanishing.
+
+\lead{Conventions for the shift.}
+Repeat Section 13 using an auxiliary hyperbolic surface. Use edges as
+symbols so the deck change for each step is known at that step, and
+the vertex at the cut is known from either half. We denote both an
+infinite word and its full flag by $P$ or $F$ when unambiguous.
+For a step from the chosen lifted box to $\gamma$ times the next,
+recentering acts by $g=\rho(\gamma)^{-1}$. The future observable for
+$\omega_\alpha$ is the log norm expansion of $\rho(\gamma)$ on the
+\emph{next} highest line, divided by $m_\alpha$. This has the desired
+periods, is Hölder, and its mean is $\omega_\alpha(D)$ with $D$ equal
+to $L$ times the mean roof. In bounded frames adapted to the pair
+$(P,F)$ as negative and positive flags, the recentering cocycle lies in
+the split Cartan times its finite compact centralizer. Thus its Cartan
+logarithm over $n$ steps is $-nD+o(n)$ almost surely, by Birkhoff on
+these observables and bounded changes of norm.
+
+Write $H=\sum c_\alpha\omega_\alpha$. In (17) replace the scalar log
+cross ratio by the sum over $\alpha$ with coefficients $c_\alpha/m_\alpha$
+of the logs of absolute values of
+\[
+ \frac{\phi_\alpha(P)v_\alpha(G')\ \phi_\alpha(Q)v_\alpha(F)}
+      {\phi_\alpha(P)v_\alpha(F)\ \phi_\alpha(Q)v_\alpha(G')}.
+\]
+Here $(P,F),(Q,G')$ are the two supported pairs. The resulting sum
+is nonnegative. The proof is identical using the future observables
+above. On a long periodic word, division by the dominant eigenvalue
+leaves a rank-one projection up to an error tending to zero. Indeed the
+periodic pair stays in a compact transverse set in the box and the
+other weights have exponentially smaller moduli by the Anosov gaps.
+
+\newpage
+\sect{19\enspace{\small continued}}{A span known to both halves}
+
+For fixed future $F$ define $E(F)$ as the span of the lines
+\[
+                         Z(P)=\bigotimes_{\alpha}\phi_\alpha(P)
+\]
+over the conditional support of the past. The proofs of equivariance
+and sublinear mesh entropy in Section 14 apply verbatim. Projective
+tensors can be sampled by local unit representatives with arbitrary
+signs, since neither a singular value nor a span depends on their signs.
+We strengthen these conclusions to exact past measurability.
+
+Write $X_j$ for the edge symbols and $\mathcal P$ for the past strictly
+before time zero. The finite set of recentering actions on the
+Grassmannian has a common Lipschitz bound $A>1$. Let $Q_n$ record $E$
+at precision $e^{-Cn}$ with $C>\log A$. By equivariance, from $Q_n$
+and the first $j$ symbols one can approximate $E(\sigma^j x)$ with
+error $O(A^n e^{-Cn})$ for $0\le j<n$. Fix any finite partition
+$\mathcal B$ of the Grassmannian with null boundary. The chance of
+misidentifying its cell at time $j$ tends uniformly to zero by stationarity.
+Thus the extra conditional entropy of this cell is $o(1)$, by charging
+the binary entropy of error plus error probability times the log of the
+number of cells. Since $\mathsf H(Q_n)=o(n)$, the chain rule gives
+\[
+\begin{aligned}
+ nh-o(n)
+ &\le \mathsf H(X_0,\ldots,X_{n-1}\mid\mathcal P,Q_n)\\
+ &\le \sum_{j=0}^{n-1}\mathsf H\big(X_j\mid (X_l)_{l<j},
+                  \mathcal B(E(\sigma^j x))\big)+o(n)\\
+ &= n\mathsf H(X_0\mid\mathcal P,\mathcal B(E))+o(n).
+\end{aligned}
+\]
+Taking refining partitions gives $\mathsf H(X_0\mid\mathcal P,E)=h$.
+Thus $X_0$ and $E$ are conditionally independent given the past.
+Equivariance is invertible along each known word. The same equality
+at successive cuts therefore gives conditional independence of the
+whole future and $E$ given the past. As $E$ is future measurable, it
+is past measurable modulo null sets too.
+
+\lead{The mean Cartan.}
+Write $\mathfrak s=\operatorname{Lie}\operatorname{Stab}_G E$.
+In the frame of an actual pair let $D_x$ be $D$ transported to its
+Cartan. Then $D_x\in\mathfrak s$ almost surely. Indeed, as in Section 14,
+decompose the line of maximal minors of $E$ in adapted frames into
+weight components. The norm ratio of two nonzero components of weights
+$\chi,\psi$ changes over $n$ steps by
+$\exp(-n(\chi-\psi)(D)+o(n))$. Recurrence forces equal values on $D$.
+Thus $\exp(tD_x)$ preserves the line of minors and the subspace.

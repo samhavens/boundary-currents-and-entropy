@@ -1,0 +1,156 @@
+\newpage
+\bk{16. What a balanced support sees}{common}
+\sect{16}{What a balanced support sees}
+
+We now determine the geometry of the entropy exception for triples.
+The argument works in any number of factors for a support of the form
+\[
+    H(v)=\sum_{i=1}^k w_i v_i-v_0,\qquad
+                   w_i>0,\quad\sum_i w_i=1.                      \tag{18}
+\]
+Here we relabel the active factors, omitting any others. Call this a
+balanced support in this section. We work on a closed surface.
+
+\lead{Structure theorem.}
+The union of the supports of the contact currents consists of finitely
+many complete geodesic systems of compact subsurfaces with geodesic
+boundary, together with a lamination outside their interiors.
+The subsurfaces have negative Euler characteristic and disjoint embedded
+interiors. Their boundary circles are understood on the surface cut
+along the corresponding geodesics, since two boundary copies may be
+identified. On each piece all the active metrics agree up to marked
+isometry. Every current supported on the indicated union is a contact.
+A complete geodesic system here means all bi-infinite geodesics staying
+in the piece, including its cuffs.
+
+\lead{The full contact support.}
+Work with unoriented lifted lines, using both orientations when computing.
+In a compact flow box take a countable base, and for each basic open
+set charged by some contact choose a witness. A summable positive
+combination of the normalized witnesses, over a countable cover, is a
+contact with support equal to the closure of the union. Write $\mathcal D$
+for this closed family of lines upstairs.
+
+In fact every current supported there is a contact. The Busemann sum for
+$H$ along a segment of a supported orbit is uniformly bounded in absolute
+value. Indeed lift the full-support measure to the Markov coding of
+Section 13. A stationary lift lives on finitely many recurrent
+components. Each charged component has mean cost zero by nonnegativity.
+Return sums on the support telescope using its bounded function $u$. Changing from rectangle basepoints to the actual
+marked points adds bounded endpoint errors by the cocycle identity,
+and incomplete first and last returns cost bounded amounts. The image
+of the compact coded support is the whole support downstairs. Integrate
+this bound against any invariant probability there and divide by time.
+This proves the assertion.
+
+The proof of (17) now applies to any finite cyclic list of lines in
+$\mathcal D$, wherever no consecutive expanding and contracting endpoints
+coincide. Approximate by recurrent lines, then use one near-return product
+per line. Reversing orientations and changing lifts are allowed. If $P_a$
+is projection onto the attracting line along the repelling line of an
+oriented geodesic $a$, we obtain
+\[
+                  H\big(\log|\operatorname{tr}
+                        (P_{a_1}\cdots P_{a_m})|\big)\ge0,         \tag{19}
+\]
+with the expression inside $H$ evaluated in each factor.
+
+\newpage
+\sect{16\enspace{\small continued}}{Angles and distances between crossings}
+
+\lead{Angles.}
+For two transverse lines in $\mathcal D$, the two traces in (19)
+obtained by reversing the second are $R$ and $1-R$ with $0<R<1$.
+Indeed the endpoint pairs interlace, and the reversed projection
+is the complementary projection. This is the crossing exchange of
+\cite[Section 3]{DGK}. By (18) and (19),
+\[
+        R_0\le\prod_i R_i^{w_i}\le\sum_i w_i R_i,\qquad
+        1-R_0\le\prod_i(1-R_i)^{w_i}\le\sum_i w_i(1-R_i).
+\]
+Adding forces equality. Thus every $R_i=R_0$.
+
+\lead{Spacing.}
+Suppose two lines $A,C$ cross a third line $B$. Normalize the repelling
+and attracting endpoints of $B$ to $0,\infty$ in each factor. Orient
+both crossing lines from left to right. Write the endpoints of $A$ as
+$-e^{s_A-u_A},e^{s_A+u_A}$ and similarly for $C$. The paired trace with
+$B$ is $e^{u_A}/(2\cosh u_A)$, so $u_A,u_C$ already agree across the
+factors. It remains to show that $t=s_C-s_A$ agrees too.
+
+The four-line trace in cyclic order $A,B,C,-B$ is
+\[
+                \frac{\exp(t)}{4\cosh u_A\cosh u_C}.
+\]
+Indeed $P_B,P_{-B}$ are the two diagonal coordinate projections, and
+for endpoints $p,f$ the matrix is
+$(f,1)^{\mathsf T}(1,-p)/(f-p)$. Exchanging $A,C$ now gives $H(t)=0$.
+If $A,C$ share an endpoint, one of $t\pm(u_C-u_A)$ vanishes in every
+factor, as required. Otherwise let $a=u_C-u_A$. Direct multiplication
+gives
+\[
+ |\operatorname{tr}(P_A P_{-C})|=
+ \frac{|\sinh((t+a)/2)\sinh((t-a)/2)|}{\cosh u_A\cosh u_C}.
+\]
+Both signs inside the numerator are fixed by endpoint order. Thus all
+the $t_i$ belong to one interval on which the logarithm of this expression
+is strictly concave, since $(\log|\sinh z|)''=-\csch^2 z$.
+Inequality (19) and $t_0=\sum w_i t_i$ force equality in Jensen's
+inequality, proving $t_i=t_0$.
+
+It follows that one projectivity in each factor matches the endpoints
+of the entire crossing-connected family containing $B$. Start with
+one crossing pair. The projectivity is unique on its four endpoints.
+The spacing calculation extends that same map to any line crossing
+either member, and induction along finite chains finishes the argument.
+
+\newpage
+\sect{16\enspace{\small continued}}{From a family of lines to a subsurface}
+
+Let $\mathcal A$ be a component with a crossing in the graph on
+$\mathcal D$ joining transverse lines. Let $K$ be its closed endpoint
+set, $D$ the convex hull of $K$ in the plane, and $G$ its component
+stabilizer. A line crossing no member of $\mathcal A$ misses the interior
+of $D$. Indeed all members lie on the same closed side, since a crossing
+chain cannot pass from one side to the other. The connected union of
+a different component thus avoids the interior. It lies in a single
+closed complementary half-plane of $D$, since the exterior of the hull
+is cut out by the gaps of $K$. Hence distinct hulls have disjoint
+interiors, and $\operatorname{int}(D)/G$ embeds in the surface.
+
+\lead{The limit set.}
+Given $a\in\mathcal A$ choose $b\in\mathcal A$ crossing it. Approximate
+$a$ by lifts of lines recurrent in both time directions still crossing
+$b$, using the full-support contact measure. For each such approximant,
+the translates bringing long returns back near the initial frame still
+cross $b$. Thus the returning deck transformations preserve $\mathcal A$.
+Their inverses take a fixed point to within bounded distance of points
+escaping in either direction on the approximant. Both endpoints belong
+to the limit set of $G$, and hence $K$ lies in that limit set. There
+are at least four endpoints, so $G$ is non-elementary. The reverse
+inclusion follows from closedness and invariance of $K$.
+
+\lead{Compactness.}
+The open subsurface $\operatorname{int}(D)/G$ is incompressible, since
+it lifts to a convex disk. Its group is finitely generated. To see this,
+exhaust by connected compact subsurfaces, filling in disk holes in the
+open surface. Once a non-elementary compact piece has been reached,
+their boundaries are essential in the closed surface by incompressibility.
+Their negative Euler characteristics are nondecreasing and bounded
+by that of the ambient surface, by additivity. Their genera are also
+bounded and nondecreasing. Once both stabilize the differences consist
+of annular collars, since an annulus joining two old boundaries would
+increase genus. Thus the fundamental groups stabilize. A finitely
+generated Fuchsian group without parabolics has compact convex core,
+so $D/G$ is compact. Its area is at least $2\pi$, giving finiteness
+up to deck translation. The geodesic sides project to disjoint simple
+boundary curves, possibly identified in pairs, by interior disjointness.
+
+\lead{Filling the hull.}
+The matching projectivities conjugate the marked restrictions to $G$
+by equivariance on at least three endpoints. Thus all $G$-axes are
+contacts by (18). Their endpoint pairs are dense in the distinct pairs
+in $K$ by the usual hyperbolic fixed-point argument, so every line of
+the core belongs to $\mathcal D$. The lines left outside the interiors
+cannot cross one another, since a crossing belongs to a hull interior.
+This closed residual family, including sides, is a lamination. \hfill$\square$

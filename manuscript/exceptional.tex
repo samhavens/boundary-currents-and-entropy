@@ -1,0 +1,130 @@
+\newpage
+\bk{24. The exceptional face in dimension seven}{exceptional}
+\sect{24}{The exceptional face in dimension seven}
+
+The second row in Section 22 is necessary. In $\PSL_7$ we can replace
+the corner of Section 23 by an exposed projective segment. Every
+interior point of the segment is realized by a positive-entropy
+\emph{ergodic} probability. Its rays have gaps $(a,b,a,a,b,a)$.
+In particular the boundary has positive-entropy ergodic realizers
+away from the principal ray.
+
+\lead{Two successive deformations.}
+Keep the short separating cuff and the principal representation of
+Section 23. First deform inside the split $G_2$ containing that
+principal group. Choose a nonseparating simple curve in the interior
+of the left side. In the HNN presentation for cutting there, keep
+the cut surface fixed and multiply the stable letter on the appropriate
+side by $\exp(\tau Z)$ centralizing the corresponding boundary
+holonomy. Choose $Z$ in its split $G_2$ Cartan outside the principal
+line. The defining relation is unchanged. Choose base lifts so that
+the original separating cuff and the right side keep their exact
+matrices. Call the new representation $\rho_\tau$.
+
+For $\tau\ne0$ the left side is Zariski dense in $G_2$. The part cut
+open still contains a nonelementary principal group. Thus its algebraic
+closure together with the deformed stable letter contains the principal
+group and $\exp(\tau Z)$, hence the one-parameter group of $Z$ by
+Zariski closure in a split torus. For the last assertion, group equal
+exponents in a Laurent polynomial on the torus and use independence
+of distinct positive exponential sequences on the integers.
+The principal decomposition of $\mathfrak g_2$ consists of the
+three- and eleven-dimensional summands of Section 22. Any vector
+outside the first generates the second modulo the first.
+
+Next conjugate the right side by $\exp(\eps X)$ as in Section 23.
+The result is Hitchin by the paths and Zariski dense in $\PSL_7$ by
+the same two principal groups used there. In the weight basis
+\[
+ H=240\operatorname{diag}(1,-1,-1,0,1,1,-1).
+\]
+In particular $H$ annihilates the entire split $G_2$ Cartan by the
+weight list of Section 22. We show it is still supporting.
+
+\newpage
+\sect{24\enspace{\small continued}}{A uniform comparison at the cuff}
+
+Use the full flags of $\rho_\tau$ before the second deformation.
+They depend continuously and uniformly on $\tau$ on the ideal circle
+by Anosov stability. They belong to the $G_2$ flag variety, as is seen
+first at attracting fixed points and then by density. In the frame of a
+fixed lift of the separating cuff, its endpoints have unchanged flags.
+For a geodesic crossing that lift translate by a cuff power so that
+the intersection lies in a fixed compact fundamental segment.
+Write $s=|\sin\theta|$. The two endpoint flags change by
+\[
+                          o_{\tau\to0}(1)\,s
+\]
+in a fixed smooth flag metric, uniformly over these geodesics.
+
+\lead{Proof of the factor $s$.}
+At angles bounded away from tangency this is ordinary uniform
+continuity. Near tangency take upper half-plane coordinates with cuff
+endpoints $0,\infty$ and crossing height in a fixed compact interval
+of positive heights. The nearer endpoint has absolute coordinate
+comparable to $s$, and the reciprocal coordinate of the farther
+endpoint is comparable to $s$. Indeed the two absolute coordinates
+are the height times $\tan(\theta/2)$ and $\cot(\theta/2)$ in some
+order for $0<\theta<\pi$.
+For each endpoint separately use a power of the cuff of length $b$
+to move its small coordinate into $[1,e^b]$ in absolute value.
+The two flags there differ by $o(1)$ in a compact part of the open
+cell opposite the repelling flag of the return power. In logarithmic
+unipotent coordinates on that cell the return power contracts by
+at most $e^{-mb}$ for $m$ iterates, since the cuff is unchanged and
+all its simple gaps equal $b$. This is $O(s)$ by the choice of power.
+The charts have bounded derivatives on the compact sets in use.
+
+\lead{Adapted frames.}
+At a crossing use the original principal frame $F_0$ carrying the
+standard ordered pair to the axis endpoints, based at the crossing.
+These frames range in a compact set and are a translation along the
+cuff followed by a rotation. Choose the new $G_2$ frame $F$ carrying
+the same standard pair to the deformed flags, with
+$F=F_0+o(1)s$. Such frames exist by smooth local sections of the map
+to transverse flag pairs, uniformly by compactness. The crossing
+generator in this frame is $Y_\tau=F^{-1}XF$. At $\tau=0$ this gives
+the rotated generator of Section 23, with a possible reversal of
+angle. Thus $Y_\tau-Y_0=o(1)s$.
+
+\newpage
+\sect{24\enspace{\small continued}}{The supported segment}
+
+In the single-crossing expansion replace $Y_{ij}^2$ by
+$(Y_\tau)_{ij}(Y_\tau)_{ji}$. Both off-diagonal entries are $O(s)$,
+so the quadratic form changes by $o(1)s^2$. The same Taylor argument
+bounds the remainder by $O(|\eps|^3s^2)$. The linear term vanishes
+exactly. Indeed the principal invariant symmetric form is antidiagonal
+in the weight basis and is preserved by $G_2$. Relative to it $H$ is
+skew-adjoint and $X$ self-adjoint. Hence $Y_\tau$ is self-adjoint
+and $\operatorname{tr}(HY_\tau)=0$.
+
+\lead{Between the crossings.}
+In the adapted frames the intervening transport is diagonal in the
+split $G_2$ Cartan up to signs. Explicitly if the successive lifts
+are $a_i c$ in deck notation, the intervening matrix is
+$F_i^{-1}\rho_\tau(a_i^{-1}a_{i+1})F_{i+1}$. Both frames represent the
+same ordered ideal pair after that deck change. The cyclic product
+with the crossing matrices follows by the same tree argument as before,
+taking the last lifted frame to be the translate of the first.
+For a uniform contraction bound divide each gap into pieces of lengths
+in $[L,2L]$. At internal cuts recenter in a compact fundamental region
+and use adapted frames uniformly close to the original principal
+geodesic frames. Only finitely many deck changes occur on such pieces
+by properness. At $\tau=0$ every piece has all simple gaps at least
+$L$. Thus for sufficiently small $|\tau|$ the logs of successive
+diagonal moduli differ by at least $L/2$ on every piece. They add,
+and $H$ kills their contribution.
+
+Choose $L$ large, then $|\tau|$ small and nonzero, then $|\eps|$
+small and nonzero. The exterior-power estimate on page 75 with
+$q=e^{-L/2}$ gives $H\cdot\lambda\ge c\eps^2 J$ for some $c>0$.
+Consequently the contact measures are again exactly those carried on
+the two sides. The exposed cone equals the left side's limit cone,
+since the right contributes only the principal ray already present
+at the cuff. It spans the $G_2$ plane by Benoist's theorem.
+On the left compact core, every interior normalized direction admits
+a maximizing ergodic measure by the pressure argument on page 66.
+Its entropy is positive by mixing a small amount of a positive-entropy
+law with a law in a compensating direction before maximizing.
+Projection preserves entropy. \hfill$\square$

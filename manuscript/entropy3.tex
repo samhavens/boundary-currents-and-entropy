@@ -1,0 +1,100 @@
+\newpage
+\sect{14\enspace{\small continued}}{Why only parallel relations survive}
+
+We claim the class representatives are affinely independent as
+coordinate functions modulo constants on $A_{F_0}$. Suppose otherwise.
+Take a minimal dependent set $J$ of representatives. It has at least
+three members. The same dependence pattern holds everywhere on $K$
+by the choice of ranks. In the charts of $G_n$ write this relation as
+\[
+                   \sum_{i\in J}\frac{a_{n,i}}{p_i-g_i}=b_n,
+                   \qquad \sum_{i\in J} a_{n,i}^2=1 .
+\]
+After passing to a subsequence the coefficients converge, with every
+limiting $a_i$ nonzero by minimality. The constants are bounded by
+separation. Clear denominators by multiplying by $\prod_{i\in J}(p_i-g_i)$.
+The resulting equation has bounded coefficients and annihilates
+$E(G_n)$. Since the two projections are $O(e^{-Nn})$ apart, its value on
+a vector in $E(F_n)$ is $O(e^{-Nn})$ times that vector's norm.
+
+Changing to $y_i=1/(p_i-f_i)$ on $A_{F_n}$, the affine span lemma gives
+for every bounded $y$ there
+\[
+             \sum_{i\in J} a_{n,i}\frac{y_i}{1-\Delta_i y_i}
+                    = b_n+O(e^{-Nn}),\qquad \Delta_i=g_i-f_i .
+\]
+Indeed in homogeneous coordinates the point $(1,p_i)$ is represented
+by $(y_i,1+f_i y_i)$, so this also holds at $y_i=0$. The new denominator
+factors are uniformly near one. In each unused tensor slot take the
+covector $(-f_i,1)$, which evaluates to one and preserves annihilation
+on $E(G_n)$. The bounds are uniform on bounded sets.
+
+Subtract twice this identity at a bounded center from its values at
+the center plus and minus a bounded direction $w_n$ in the affine span.
+Put $r_n=\max_{i\in J}|\Delta_i|$. The constant and linear terms cancel,
+leaving
+\[
+             2\sum_{i\in J}a_{n,i}\Delta_i w_{n,i}^2
+                          =O(r_n^2+e^{-Nn}).
+\]
+Here $r_n\to0$ and $r_n\ge e^{-Cn}$. Divide by $r_n$ and pass to a
+subsequence with $\Delta_i/r_n\to v_i$ on $J$, $\max|v_i|=1$.
+Continuity of the affine spans allows bounded centers and directions
+converging to any specified center and direction. Hence
+\[
+                        \sum_{i\in J}a_i v_i w_i^2=0
+\]
+for every direction in the limiting span. This is impossible. All but
+one of the coordinate functions on $J$ are independent and the last
+is their linear combination with every coefficient nonzero. Its square
+is the only one with mixed terms. Thus the squares are linearly
+independent, proving the claim.
+
+\newpage
+\sect{14\enspace{\small continued}}{Cancellation by classes}
+
+Write $\mathcal J$ for the representatives. For $j\in\mathcal J$
+let $c_j$ be the sum of the coefficients $h_i$ in its class.
+Apply (17) to the two selected futures, taking arbitrary conditional
+pasts $p$ at $F_n$ and $q$ at $G_n$. Within a class its cross ratios
+are identical up to $O(e^{-Nn})$ in the logarithm. Indeed use the single
+map $M_i(F_n)$ on all four entries. This preserves the cross ratio.
+On the second pair it differs from $M_i(G_n)$ by $O(e^{-Nn})$, uniformly
+by compactness and invertibility on $K$. The log expression has bounded
+derivatives since the two endpoint ranges stay separated. This estimate
+does not require any separation between the two futures.
+
+Suppose some $c_j$ is nonzero and set
+$r_n=\max_{j:c_j\ne0}|g_j-f_j|$. Again $r_n\ge e^{-Cn}$.
+For each representative with nonzero sum, pass to limits
+$(g_j-f_j)/r_n\to v_j$, with at least one of these limits of modulus one.
+Given any $p^0,q^0$ in the conditional support at $F_0$, we can choose
+$p\to p^0$, $q\to q^0$ as above by weak continuity on $K$ and positivity
+on every neighborhood of a support point. Taylor expansion of (17)
+after grouping, followed by division by $r_n$, gives
+\[
+      \sum_{j:c_j\ne0}c_jv_j
+        \left(\frac1{f_j^0-p_j^0}-\frac1{f_j^0-q_j^0}\right)\ge0,
+                \qquad f^0=f(F_0).
+\]
+Interchange the two limiting pasts. This is an equality for every pair.
+It gives a nonzero affine relation among the representatives, contradicting
+the preceding page. Hence every class has coefficient sum zero.
+
+\lead{Equal lengths.}
+Each parallel class lies in a single level set of the mean lengths.
+Indeed the direction space of $A_F$ is invariant under $D_t$ by the
+affine span lemma and its proof. For a parallel pair choose a direction
+with both coordinates nonzero. Their ratio must be preserved under
+$D_t$, so their exponents $\ell_i^*$ are equal. These exponents differ
+from the $L_i$ by one common factor. Summing the class identities
+therefore proves (15). \hfill$\square$
+
+\lead{Where entropy entered.}
+The exact reason for the constraint is the disparity between two
+amounts of information. Typical future words have entropy linear in
+their length. The linear span determined by their possible pasts has
+sublinear entropy at every comparable exponential precision. This
+allowed the comparison of two almost identical spans through two
+genuinely different choices of poles. The mixed terms of a square
+then ruled out every minimal dependence of size at least three.

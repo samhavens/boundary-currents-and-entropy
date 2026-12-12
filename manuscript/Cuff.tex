@@ -1,0 +1,368 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,top=.91in,bottom=.90in,headheight=23pt,headsep=12pt,footskip=29pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,tikz}
+\usepackage{newpxtext,newpxmath}
+\usepackage[scale=.94]{sourcesanspro}
+\usepackage{microtype,graphicx,xcolor,booktabs,fancyhdr}
+\definecolor{ink}{HTML}{162D40}
+\definecolor{teal}{HTML}{006B73}
+\definecolor{rust}{HTML}{A53B23}
+\definecolor{soft}{HTML}{496276}
+\usepackage[colorlinks,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={Who reaches the boundary? Geodesic currents, rigidity and entropy in limit cones},
+pdfauthor={OpenAI Codex, research draft}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{soft}\sffamily\small Geodesic currents and limit cones}
+\fancyhead[R]{\color{soft}\sffamily\small Rigidity and entropy}
+\fancyfoot[L]{\color{soft}\sffamily\footnotesize Research draft \enspace / \enspace 12 December 2026}
+\fancyfoot[R]{\color{ink}\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{teal!40}\leaders\hrule height\headrulewidth\hfill}}
+\fancypagestyle{front}{\fancyhead[L]{}\fancyhead[R]{}\renewcommand{\headrulewidth}{0pt}}
+\setlength\parindent{0pt}\setlength\parskip{4.5pt plus 1pt minus .7pt}
+\setlength\abovedisplayskip{6pt plus 2pt minus 2pt}
+\setlength\belowdisplayskip{6pt plus 2pt minus 2pt}
+\setlength\abovedisplayshortskip{4pt}\setlength\belowdisplayshortskip{4pt}
+\setlength\emergencystretch{1.5em}
+\newcommand{\sect}[2]{\par{\sffamily\bfseries\color{teal}\fontsize{17}{20}\selectfont #1\quad #2\par}\vspace{2pt}}
+\newcommand{\lead}[1]{\textbf{\color{teal}#1}\enspace}
+\newcommand{\captext}[1]{\par{\small\sffamily\color{soft}#1\par}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\N}{\mathbb N}
+\newcommand{\la}{\lambda}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\ol}{\overline}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\DeclareMathOperator{\asinh}{arsinh}
+\DeclareMathOperator{\acosh}{arcosh}
+\DeclareMathOperator{\sech}{sech}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\PSL}{PSL}
+\DeclareMathOperator{\csch}{csch}
+\newcommand{\PF}{\mathrm{P}\Lambda}
+\newcommand{\g}{\gamma}
+\newcommand{\ds}{\displaystyle}
+\raggedbottom
+\DeclareMathOperator{\atanh}{artanh}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\len}{\ell}
+\newcommand{\calM}{\mathcal M}
+\newcommand{\sH}{\mathcal H}
+\newcommand{\bk}[2]{\pdfbookmark[1]{#1}{#2}}
+\begin{document}
+\color{ink}
+\input{reader}
+\thispagestyle{front}
+\bk{The two sides of a cuff}{theorem}
+{\color{teal}\sffamily\bfseries\small HYPERBOLIC GEOMETRY\hfill RESEARCH DRAFT\par}
+\vspace{9pt}
+{\fontsize{30}{34}\selectfont\bfseries The two sides of a cuff\par}
+{\large\color{teal} Shape and rigidity of a multi-Fuchsian limit cone\par}
+\vspace{5pt}
+{\color{teal}\hrule height .65pt}
+\vspace{7pt}
+{\large Three hyperbolic metrics turn a closed curve into a point in a plane by
+taking its three lengths up to scale. What does the boundary of the convex hull
+look like near the point of a simple geodesic?\par}
+
+\lead{Main theorem.}
+There is a nonempty open set of triples of marked hyperbolic metrics on a
+pair of pants for which one cuff $A$ is a corner with the following two sides.
+
+\input{frontfigure}
+\lead{On one side} an infinite chain of straight edges converges to $A$.
+Its vertices are primitive closed curves with exactly $1,3,5,\ldots$
+self-intersections. Only combinations of the endpoint currents realize an edge.
+
+\lead{On the other side} a strictly convex arc converges to $A$. It has a natural
+parameter $1\le x<\infty$. Every point is exposed. The corners occur
+precisely at rationals. At irrationals the unique realizing current is
+aperiodic. Normalized by seam crossings, these currents satisfy
+$\boldsymbol{i(\mu_x,\mu_y)=\min(x,y)-1}$ for \emph{all} finite parameters.
+
+\lead{Rigidity.} Any open piece of the curved side determines all three metrics
+in this family up to relabeling, even if we erase the curve labels and
+apply an unknown ambient $C^1$ diffeomorphism. This includes absolute scale.
+
+\lead{Closed surfaces.} Both sides of this same corner, including the assertions
+about realizing currents, persist on an open set of triples on each closed
+orientable surface of sufficiently large genus. The recovery statement
+there concerns the three restrictions to the embedded pants.
+
+All the joint holonomies are Zariski dense. For the pants the only remaining
+edges connect $B$ to $C$ to $[\la(\g_1)]$.
+\vfill
+\captext{The drawing enlarges both effects. In this family some neighboring
+vertices are exponentially close. See Section 10 for the precise recovery statement.}
+\newpage
+\bk{The mechanism and the proof}{idea}
+\sect{}{Why the two sides differ}
+
+For a marked triple on $S$ write
+\[
+ \la(\g)=(\ell_X(\g),\ell_Y(\g),\ell_Z(\g)),\qquad
+ \Lambda=\ol{\operatorname{cone}\{\la(\g)\mid\g\text{ a closed geodesic}\}}.
+\]
+We take the positive hull. Its projectivization $\PF$ is a compact convex
+set in the section with coordinate sum one. It is the projectivized Benoist
+limit cone of the joint representation. A point is \emph{exposed} if a line
+supports the set there alone, and a \emph{corner} if it has distinct supporting
+lines. We work with unoriented curves. A cuff name also denotes its length
+vector or projective point when the meaning is clear.
+
+\lead{The question.}
+Danciger asks which curves and currents can reach the boundary for some
+Zariski-dense Hitchin representation \cite[p.~5]{D}. For a pair of distinct metrics on a closed surface, measured
+laminations realize the extreme length ratios \cite{T}. Danciger, Guéritaud and Kassel find finite polygons
+and strictly convex examples for triples. They suggest in
+\cite[Remark 1.9]{DGK} that these behaviors might coexist. Here they meet
+at one simple curve, and neither side can be detected by testing simple
+curves. Our chosen supports along both sides have \emph{two} negative coefficients,
+outside the azimuthal criterion of \cite[Theorem 1.8]{DGK}.
+
+\lead{The mechanism.}
+Cut the pants along the seam opposite $A$. Record how far each excursion
+winds in the resulting annulus. In each metric two prices are natural.
+One measures a chord between seam centers, the other the shortest
+distance between the seam lifts. For long excursions their difference
+tends to a small positive constant depending on the metric.
+
+A linear combination of lengths can see either price. If the first one
+governs, the best way to return is to reverse the preceding jump exactly.
+Mixing two optimal jump sizes has a cost. This gives the straight edges.
+If the second governs, the preferred feet are on the same side at every
+return. Now mixing can improve the answer. Exchanging the futures of two
+trajectories forces the optimal jumps to be as evenly distributed as
+possible. The resulting binary codes are the balanced words of circle
+rotations. The same cuff is the limit of arbitrarily long excursions in
+both regimes.
+
+\lead{Guide.}
+Sections 1--2 give the common geometry. Section 3 proves the straight
+edges. Sections 4--6 determine the other side, and Section 7 computes its
+derivative jumps by a commutator identity. Section 8 computes intersections.
+Section 9 closes the remaining edges. Section 10 recovers all three metrics.
+Section 11 transfers the corner to closed surfaces. Section 12 measures
+the size of the set of irrational tangent directions.
+
+\lead{Conventions.}
+Metrics on pants have geodesic boundary, equivalently one may attach
+funnels. We use standard facts on geodesic currents as in
+\cite[Section 2]{DGK}. These are flip-invariant geodesic-flow measures on
+the trapped set, or invariant measures on unoriented lifted lines.
+Length is linear and continuous, weighted periodic orbits are dense,
+and a unit-length slice is compact. Thus $\PF$ is exactly the image
+of projective currents. All parameters below refer to marked metrics
+with labeled cuffs and no boundary parametrizations.
+\newpage
+\bk{1. Geometry and the seam code}{seam}
+\sect{1}{An annulus with two seam segments}
+
+Use Fermi coordinates $(x,y)$ on $\HH^2$ with metric
+$dy^2+\cosh^2 y\,dx^2$. Put $L=\{y=0\}$ and fix $h,r>0$. We use two
+different functions of $r$,
+\[
+          R=\log\cosh r,\qquad b=\log\sinh r,\qquad
+          2b=2R+\log(1-e^{-2R}).
+\]
+Place $p_i=(x_i,r)$ at $x_i=ih+\frac12(1-(-1)^i)\eps$.
+Through $p_i$ draw the geodesic tangent to $y=r$. Cut each line down to
+the segment $F_i$ between its common perpendiculars to its two neighbors.
+The parameters below always have $h>19$, $R>2.9$, $|\eps|\le10^{-9}$.
+
+\lead{The strip.}
+These segments, the common perpendiculars and $L$ bound a convex strip.
+To see the construction, cut by the normals to $L$ at the $x_i$ and at
+the intermediate midpoints. This makes right-angled pentagons. At $p_0$,
+arclength $u$ in the direction of increasing $x$ traces the hyperboloid
+point $(\cosh r\cosh u,\sinh u,\sinh r\cosh u)$ with first coordinate
+timelike. The signed hyperbolic sine of its distance to $x=v/2$ is
+\[
+          \cosh r\cosh u\,\sinh(v/2)-\sinh u\,\cosh(v/2).
+\]
+Minimize and reflect across $x=v/2$. For two lines at positive span $v$
+the distance and the initial foot arclength are
+\[
+ d(v)=2\acosh(e^b\sinh(v/2)),\qquad
+ u(v)=\atanh(e^{-R}\coth(v/2)).
+\]
+The terminal foot has arclength $-u(v)$. In particular the required
+pentagons are nondegenerate. Consecutive spans are $h+\eps,h-\eps$.
+The signed seam intervals at even and odd indices are reflected copies.
+
+Quotient by translation through $2h$ along $L$ and identify the two
+remaining $F$ segments by $u\mapsto-u$ about the reference centers $p_i$ (not necessarily midpoints).
+This gives pants $P(h,R,\eps)$ with seam $F$ and cuffs
+\[
+                  A=2h,\qquad B=d(h+\eps),\qquad C=d(h-\eps).
+\]
+These are full local coordinates. With $h$ fixed, the two $R$ derivatives
+are positive and the two $\eps$ derivatives have opposite signs.
+
+\lead{The code.}
+Cut a closed geodesic at $F$. A leg goes from $F_i$ to $F_{i+k_j}$ with
+signed jump $k_j\ne0$. Let $m_j=|k_j|$, $e_j=\sgn k_j$, $\sigma_j=(-1)^i$
+at departure, and $\delta_j=\sigma_j e_j$. Its span and the next
+departure parity are
+\[
+ v_j=m_jh+\mathbf1_{m_j\ {\rm odd}}\delta_j\eps,\qquad
+                 \sigma_{j+1}=-(-1)^{m_j}\sigma_j .
+\]
+Only $A$ and its powers miss $F$. Count seam endpoints for $B,C$.
+Any cyclic signed list with consistent parity gives a closed class.
+Indeed cutting along all three seams gives two hexagons. The leg
+traverses $m_j$ intermediate seams in the chosen direction, with no
+backtracking. The lifted hexagons form a tree, so tightening preserves
+this itinerary. Conversely the itinerary and initial parity determine
+the oriented class up to cyclic shift.
+
+\newpage
+\bk{2. Distances and currents}{distance}
+\sect{2}{Two ways to measure a leg}
+
+Use raw departure arclength $y_j$. The terminal arclength of the preceding
+leg is $-y_j$. Put $d_j=d(v_j)$ and $u_j=e_j u(v_j)$. The length $D_j(x,y)$
+with initial and terminal arclengths $x,-y$ satisfies
+\[
+ \cosh D_j=\cosh d_j\,\cosh(x-u_j)\cosh(y-u_j)
+                         -\sinh(x-u_j)\sinh(y-u_j).
+\]
+Indeed the reflection in the midline transports one foot tangent to the
+negative of the other. The minus in the terminal coordinate makes the
+offsets parallel. At the centers, length and absolute first partials are
+\[
+ C_R(v)=2\asinh(e^R\sinh(v/2)),\qquad
+ g_R(v)=\frac{\cosh(v/2)}{\sqrt{1+e^{2R}\sinh^2(v/2)}} .
+\]
+Write $c(m)=C_R(mh)$. In glued coordinates $z_j=\sigma_j y_j$, after
+reflecting $x$ to orient the leg rightward, the arclengths on its lines
+are $\delta_j z_j$ and $(-1)^{m_j}\delta_j z_{j+1}$.
+
+\lead{Minimization.}
+The length of the geodesic is $\min\sum_j D_j(y_j,y_{j+1})$.
+We may minimize on the complete lines. Indeed the actual geodesic
+is stationary by first variation, including at cuff endpoints. For two
+moving endpoints at distance $D$, the Hessian on their signed normal
+velocity components $a,c$ relative to the chord has quadratic form
+$\coth D(a^2+c^2)-2ac/\sinh D$. This follows by integrating the index
+form of $(a\sinh(D-x)+c\sinh x)/\sinh D$. Since distinct lines here
+are ultraparallel neither normal projection of a unit tangent vanishes.
+Hence the distance is strictly convex. Minima exist also on open runs
+with free ends by the displayed distance formula. Every minimizing
+coordinate lies between the least and greatest signed feet of the
+entire run or cycle. At a maximum above all feet, for example, the incident
+partial derivatives are strictly positive.
+
+Throughout $|x|,|y|\le .06$, $|u_j|\le .051$ and $d_j>25$ near our examples.
+There $|\partial_xD_j|\le|\tanh(x-u_j)|\coth D_j+
+|\sinh(y-u_j)|/\sinh D_j<.12$, and similarly in $y$.
+The Hessian therefore lies between $.8I$ and $1.01I$ in either coordinate
+convention, using the eigenvalues $\tanh(D_j/2),\coth(D_j/2)$.
+
+\lead{From words to currents.}
+Marking every seam hit codes trapped oriented geodesics by bi-infinite
+non-backtracking paths on the two-vertex, three-edge graph of hexagons.
+Indeed one obtains a line by taking limits of segments through successive
+hexagons of a lifted path. The intervening seam sides separate, and their
+successive hit times are bounded below by a positive distance and above
+by the hexagon diameter. Two realizations stay a bounded distance apart
+in both directions, hence coincide. Tangency would leave the core.
+Compactness gives continuity of the coding and return times, including
+at cuffs. Thus invariant path measures suspend to flow measures, with
+length given by integrating the return time in each metric. Periodic
+approximation follows by decomposing finite block frequencies as
+circulations into cycles. A fixed finite jump pattern is a finite union
+of cylinders. A positive cost per occurrence in a periodic inequality
+therefore excludes it almost surely at equality. Apply this separately
+to each of the countably many forbidden cylinders and their translates.
+By recurrence almost every itinerary hitting $F$ does so infinitely often
+in both directions. The only component missing $F$ is $A$.
+\newpage
+\bk{The geometry of the two families}{families}
+\sect{2\enspace{\small continued}}{The geometry of the candidates}
+
+\lead{Alternating jumps.}
+Denote by $\g_n$ the curve with repeating jumps $+n,-n$. Changing
+the starting parity gives the same unoriented curve up to shift or
+reversal. For its topology we can take $\eps=0$. Join $p_0$ to $p_n$
+and $p_{n+1}$ to $p_1$. The two chords fit smoothly by reflection and
+reversal of arclength on gluing. They give $\g_n$.
+
+\includegraphics[width=\linewidth]{crossings.pdf}
+\captext{The case $n=3$ drawn schematically. Blue runs from $0$ to $3$ and orange
+from $4$ to $1$. Quotienting by $2$ gives four interior crossings.
+Identifying the two seam centers gives the fifth.}
+
+Each chord is a graph over $x$, symmetric and strictly monotone in height
+on either side of its midpoint. In units of $h$, each graph therefore has
+$\lfloor(n-1)/2\rfloor$ self-crossings, one per positive even shift below
+$n$. Between graphs there are $2\lfloor n/2\rfloor$ crossings, one per
+signed odd shift of absolute value below $n$. Each height gives at most
+two parameters on the common graph, and equal parameters on different
+chords are offset by one unit modulo two. Thus no triple points occur.
+At $p$ the two tangent lines are distinct since $0<g_R(nh)<1$. This adds
+one crossing and proves primitivity, since a multiple cover would have
+repeated the same tangent. In all,
+\[
+             i_{\rm self}(\g_n)=2n-1,\qquad \ell(\g_n)=2c(n)
+                              \quad\text{when }\eps=0 .
+\]
+The crossing number is geometric since a primitive closed geodesic
+realizes minimal self-intersection. Each linked pair of lifts forces a
+crossing in every representative and crosses just once here.
+
+\lead{Forward jumps.}
+An odd positive jump leaving an even segment has $\delta=+1$ and returns
+to the same departure parity. Any sequence of these jumps is therefore
+legal. Its reversal has only negative jumps leaving odd segments.
+For an odd $n\ge1$ we will force the alphabet $\{n,n+2\}$ and show
+that every frequency of the second symbol occurs. The mean jump
+$x=n+2\rho$ will parametrize the curved side.
+
+Every such leg with $k\ge3$ crosses its translate by $2h$ in the strip.
+The endpoints interlace on the outer boundary in the order
+$F_j,F_{j+2},F_{j+k},F_{j+k+2}$. Convexity forces an interior transverse
+crossing. Thus an invariant measure giving mass to such a leg has
+positive self-intersection. In detail, take a support line with this
+pattern. Its two crossing lifts have neighborhoods of positive measure
+whose lines all cross one another between the two neighborhoods.
+The product definition of intersection gives the assertion.
+Only the constant forward jump $1$ stays simple. It gives $B$.
+
+\lead{The example.} Use the values of $h,R$ on the next page and take
+$\eps=(-10^{-10},0,0)$ in factor order $X,Y,Z$. All results below hold
+on a common open neighborhood of this triple with $|\eps_i|<2\cdot10^{-10}$.
+The small asymmetry distinguishes the two short-jump choices.
+\input{alternating}
+\input{forward}
+\input{corners}
+\input{kernel}
+\input{closure}
+\input{synthesis}
+\input{capsGeneral}
+\input{applications}
+\input{angle}
+\input{gauge}
+\input{rotations}
+\input{entropy1}
+\input{entropy2}
+\input{entropy3}
+\input{entropy4}
+\input{common}
+\input{profile}
+\input{prescribed}
+\input{flags1}
+\input{flags2}
+\input{atoms}
+\input{relative}
+\input{relativeplus}
+\input{principal}
+\input{generic}
+\input{bend}
+\input{exceptional}
+\input{references}
+\end{document}

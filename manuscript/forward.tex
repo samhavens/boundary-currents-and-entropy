@@ -1,0 +1,340 @@
+\newpage
+\bk{4. Forward jumps and two symbols}{forward}
+\sect{4}{The other side. Two consecutive odd jumps}
+
+Start with the common perpendicular lengths $d_j$. The tiny shift in the
+$X$ metric breaks a tie.
+It rewards odd forward jumps leaving one particular side of $F$.
+
+Keep $H=X-sY-tZ$ in coordinate notation. Fix any odd $n\ge1$. Set
+$q=e^{-h_Y}$ and solve the two linear equations
+\[
+ a=H(h),\qquad c=H(2b+\eps),\qquad
+    10^{-5}q^n\le a\le 2\cdot10^{-4}q^n,\quad |c|\le10^{-3}nq^n.
+ \tag{1}
+\]
+The following bounds hold on one open neighborhood for all $n$,
+\[
+ \begin{gathered}
+ 4.7\cdot10^{-5}<s<5.4\cdot10^{-5},\qquad .49<t<.51,\qquad
+  .8\cdot10^{-10}<-H(\eps)<1.2\cdot10^{-10},\\
+ |\partial_c s|<500,\qquad |\partial_c t|<150 .
+ \end{gathered}                                                     \tag{2}
+\]
+For verification put $l_i=-\log(1-e^{-2R_i})$ and $D=2b+\eps$.
+Then $t=(h_X-sh_Y-a)/h_Z$ and
+\[
+         s=\frac{D_X-D_Zh_X/h_Z+aD_Z/h_Z-c}{D_Y-D_Zh_Y/h_Z}.
+\]
+At the displayed example $D_X-D_Z/2=.98L_0-l_X+l_Z/2-10^{-10}$
+lies between $-1.25\cdot10^{-7}$ and $-1.22\cdot10^{-7}$.
+The denominator is between $-.00248$ and $-.00245$.
+Use $nq^n\le q<3\cdot10^{-9}$ and strictness for uniformity.
+
+\lead{The cost per jump.}
+Call a leg good if $m_j\in\{n,n+2\}$ and $\delta_j=+1$. Write
+$\xi_j=\mathbf1_{m_j\ {\rm odd}}\delta_j$. Then
+\[
+ H(d_j)=a m_j+c+(1-\xi_j)(-H(\eps))+\tau_j,\qquad
+     .8\cdot10^{-4}q^{m_j}<\tau_j<1.3\cdot10^{-4}q^{m_j}.       \tag{3}
+\]
+Indeed for $w=e^b\sinh(v/2)$, $z=e^{-v}$,
+\[
+ v+2b-d(v)=-2\log(1-z)
+     -2\log\!\left((1+\sqrt{1-w^{-2}})/2\right)\in[2z,2.1z]
+\]
+by $w^{-2}=4e^{-2b}z/(1-z)^2$. Use $h_X>1.9h_Y$, $h_Z>3h_Y$ and
+$|\eps_i|<2\cdot10^{-10}$ in (2).
+
+Replace any cyclic list by positive preferred jumps, assigning $n$ to
+$m\le n+1$ and $n+2$ otherwise. The resulting word closes with even
+departure indices. Each bad leg loses at least
+$1.5\cdot10^{-5}q^{\min(m,n)}$ in (3) under replacement.
+For $m<n$ use $(n-m)q^{n-m}\le q$ and the lower bound on $\tau_j$.
+For $m>n+2$ with odd $m$ use the slope for at least two steps.
+All remaining bad legs, including $m=n+1$, pay at least one copy
+of $-H(\eps)$ before the exponentially small corrections.
+
+\newpage
+\sect{4\enspace{\small continued}}{Why no other words intervene}
+
+A comparison of single-leg minima is not enough. The endpoints have to
+meet. This page bounds the correction uniformly, even for a single error
+in a very long periodic orbit.
+
+In one metric write $E=\ell-\sum d_j$ for the minimum excess over the
+separate common perpendiculars. For an open run use the same definition
+with endpoints free. At the free minimum the first variation vanishes.
+By Section 2 the increase in cost from moving the coordinates is bounded
+below by $1/4$ and above by $1$ times the sum of their squared changes,
+counted once for each incident leg. All coordinates we use have modulus
+below $.06$.
+
+Let $u_\infty=\atanh(e^{-R})$ in one metric. The foot formula gives
+\[
+ \big||u_j|-u_\infty\big|\le q^{m_j},\qquad
+ |u_j^X|>.99 e^{-6},\quad |u_j^Y|<.051,\quad |u_j^Z|<7\cdot10^{-6}.
+\]
+Split the original list at sign changes and at both ends of every bad leg.
+This gives good runs of constant sign and single bad legs.
+Make the same cuts in the replacement. The sum $E_0$ of free minimum
+excesses is unchanged. A negative good run becomes its reflection in
+raw arclength coordinates, and singleton excess is zero. If there are no
+cuts, reflection alone suffices.
+
+Write $J$ for the number of sign changes and
+$W=\sum_{\rm bad}q^{2\min(m_j,n)}$. At a sign change the two free ends
+in $X$ are of opposite signs, both of modulus at least $.99 e^{-6}$,
+by the preferred-foot interval property in Section 2. Joining them costs
+at least $\tfrac18(2\cdot.99e^{-6})^2>.48 L_0$.
+All such losses add since endpoints are counted by incidence. Hence
+\[
+ E_X\ge E_0^X+.48L_0 J,\quad
+ E_Y\le E_0^Y+2(.051)^2J+4W,\quad
+ E_Z\le E_0^Z+2(7\cdot10^{-6})^2J+4W .
+\]
+For the upper bounds join at zero at sign changes and at the signed
+$u_\infty$ at every other cut. Each bad leg has two ends and at most
+two neighboring good ends to charge. For the replacement, marked by
+primes, join at $u_\infty$ throughout. This gives
+\[
+     E_X'\le E_0^X+2q^{2n}J+4W,\qquad E_Y'\ge E_0^Y,\quad E_Z'\ge E_0^Z .
+\]
+Consequently (2), (3) and the replacement margins imply
+\[
+ H(\la(\g))-H(\la(\g'))\ \ge\
+ .4L_0J+10^{-5}\sum_{\rm bad}q^{\min(m_j,n)}.                    \tag{4}
+\]
+This also covers a periodic list with one cut, by freeing the two copies
+of that endpoint.
+
+It remains to support the lengths of all positive binary periods with
+symbols $n,n+2$. The negative words are their reversals. Since the good
+jumps are odd, positive ones always depart on the even sheet, and no
+extra parity choice remains. This will give uniqueness of the actual
+current, including at rational frequencies.
+
+\newpage
+\bk{5. A family of supporting forms}{support}
+\sect{5}{A supporting form for every slope}
+
+Use the upper half-plane with $L$ the imaginary axis,
+$p_0=\tanh r+i\sech r$. In a single factor let $J$ be the half-turn about
+$p_0$ and $T(v)$ the translation by $v$ along $L$. We use the matrices
+\[
+ J=\begin{pmatrix}\sinh r&-\cosh r\\ \cosh r&-\sinh r\end{pmatrix},
+ \quad T(v)=\begin{pmatrix}e^{v/2}&0\\0&e^{-v/2}\end{pmatrix},
+ \qquad M_k=JT(kh+\eps).
+\]
+For each positive preferred jump, the next strip frame is obtained by
+$T(kh+\eps)J$. It reverses the seam coordinate and exchanges sides.
+The new departure index is again even, so the frame is the same type.
+Conjugating the whole product by $J$ gives the $M_k$ in chronological
+order. Hence a binary period has the translation length of its product.
+
+Set $\alpha=\tanh r$, $\beta=1-\alpha^2$, $z_k=e^{-kh-\eps}$.
+The actions of $M_k$ and its inverse on the real line are
+\[
+ f_k(w)=\frac{\alpha w-z_k}{w-\alpha z_k}
+       =\alpha-\frac{\beta z_k}{w-\alpha z_k},
+ \qquad g_k(w)=z_k\frac{1-\alpha w}{\alpha-w}.
+\]
+They preserve $I=[.95,1]$ and $U=[0,.05]$, respectively, and have
+derivatives in $[\beta z_k,2\beta z_k]$ there since $\alpha>.99$.
+On $\Sigma=\{n,n+2\}^{\ZZ}$, with shift $\sigma$, write
+\[
+ P(x)=\lim_{m\to\infty}f_{x_0}\cdots f_{x_m}(1),\qquad
+ Q(x)=\lim_{m\to\infty}g_{x_{-1}}\cdots g_{x_{-m}}(0).
+\]
+These are attracting and repelling endpoints for periodic sequences
+based at the cut. The future-dependent function
+$\phi(x)=-\log f_{x_0}'(P(\sigma x))$ has exponentially decreasing
+variations by contraction. Its sum on a period is the translation length,
+by the chain rule. Denote the three functions by $\phi_X,\phi_Y,\phi_Z$.
+
+\lead{Calibration.}
+For fixed $a$ in (1), choose $c=c(a)$ so that
+\[
+         \min_{\nu}\int\psi\,d\nu=0,\qquad
+                    \psi=\phi_X-s\phi_Y-t\phi_Z,                  \tag{5}
+\]
+over invariant probabilities on $\Sigma$. They form a compact set and
+mixtures of periodic probabilities are dense by the block argument of Section 2.
+For a positive period of $l$ symbols, $0\le E_i/l\le2q^{2n}$ by setting
+all coordinates to $u_\infty$. Thus (3) gives opposite signs at the two
+extremes of $c$ in (1). The derivative in $c$ of the average differs
+from $1$ by at most $2000q^n$, using (2) on the corrections to the
+linear terms $m h+2b+\eps$. These uniform difference bounds pass to
+invariant measures and their minimum. This proves existence, uniqueness,
+and continuity of $c(a)$. Now (4) gives a support inequality on every
+word, including $A$ separately since $H(A)=2a>0$.
+
+\newpage
+\bk{6. Exchanging futures}{exchange}
+\sect{6}{An exchange forces balance}
+
+At the left endpoint of the $a$-interval the unique minimizing probability
+is on the constant $n+2$ sequence. At the right it is on the constant $n$
+sequence. Indeed (3) gives a gap of at least $5\cdot10^{-5}q^n$ per
+occurrence of the losing letter. Put every joining coordinate at the
+preferred foot of the winning letter. Only losing letters then incur
+excess, at most $2q^{2n}$ each. This proves the two assertions, also
+for invariant probabilities by approximation.
+
+\lead{Ordering.}
+A larger lexicographic future gives a larger $P$ in each factor.
+A larger lexicographic reverse past $(x_{-1},x_{-2},\ldots)$ gives a
+smaller $Q$. For $u,v\in I$, $f_{n+2}(u)-f_n(v)$ lies between
+$.9\beta z_n$ and $2\beta z_n$. For $u,v\in U$,
+$g_n(u)-g_{n+2}(v)$ lies between $.9z_n$ and $2z_n$.
+Prefixes preserve the strict orders. Moreover for two sequences
+$x,y$, whenever the respective difference is nonzero,
+\[
+ \frac{|P_X(x)-P_X(y)|}{|P_Y(x)-P_Y(y)|}<10^{-3},
+ \qquad \frac{|Q_X(x)-Q_X(y)|}{|Q_Y(x)-Q_Y(y)|}<10^{-3}.         \tag{6}
+\]
+At the first differing symbol use $\beta_X/\beta_Y<.004$ and
+$z_k^X/z_k^Y<2e^{-19n}$ for $k\ge n$.
+Each common prefix symbol contributes a further factor at most
+$2\beta_X z_k^X/(\beta_Y z_k^Y)$.
+
+\lead{Nearly costless returns.}
+We show that among all sequences in minimizing supports, no one sequence
+can be strictly larger than another in \emph{both} lexicographic orders.
+On the one-sided shift set
+\[
+         u(x)=\inf_{m\ge0,\ \sigma^m z=x}
+                     \sum_{j=0}^{m-1}\psi(\sigma^j z).
+\]
+The infimum is bounded below, since replacing the initial $m$-block by
+its periodic repetition changes the sum by at most the sum of the
+variations of $\psi$, and every periodic sum is nonnegative. Here the
+order-$j$ variation is the oscillation on futures agreeing for $j$ letters,
+maximized over such cylinders. Prefixing two futures by the same word
+bounds the order-$l$ variation of $u$ by the tail of this convergent series
+starting at $l$. Thus $u$ is continuous. The definition gives
+$\psi+u-u\circ\sigma\ge0$, with equality on every minimizing support by
+integration.
+
+For a recurrent two-sided sequence $x$ in such a support, take returns
+$\sigma^m x\to x$, $m\to\infty$. Telescoping shows the sum of $\psi$ up
+to $m$ tends to zero. Its difference from the sum on the periodic repetition
+of $x_0\ldots x_{m-1}$ also tends to zero. A return matching $l$ future
+letters gives agreement through at least $m+l$ letters, so the error
+is bounded by a tail of the variation series. The periodic repetitions
+converge to $x$ on both sides of the cut. This includes periodic $x$ by
+using multiples of its period.
+
+\newpage
+\sect{6\enspace{\small continued}}{The gain in a product}
+
+Suppose both strict comparisons hold for $x$ over $y$. They persist in
+finite cylinders. By recurrence we can therefore take $x,y$ recurrent
+in their respective minimizing supports. The preceding argument gives
+return words $V,W$ whose cyclic $H$-costs tend to zero. In each metric
+their lengths tend to infinity and the endpoints converge to
+$P_x=P(x),Q_x=Q(x)$ and $P_y,Q_y$.
+
+The gain on concatenation has a simple limit,
+\[
+ \ell(VW)-\ell(V)-\ell(W)\ \longrightarrow\
+ G=2\log\left(1+\frac{(P_x-P_y)(Q_y-Q_x)}
+                         {(P_x-Q_x)(P_y-Q_y)}\right).            \tag{7}
+\]
+To see it, lift both word matrices with positive dominant eigenvalue
+and divide by it. They converge to projections onto $(P,1)$ along
+$(Q,1)$, with matrices $(P,1)^{\mathsf T}(1,-Q)/(P-Q)$.
+The product of the limiting projections has determinant zero, and its
+trace is exactly the positive argument of the logarithm. Taking twice
+the logarithm of the spectral radius proves (7).
+
+Both inequalities are strict in every factor, hence $G_i>0$.
+All $P-Q$ lie in $[.90,1]$, and the fraction in (7) lies in $(0,1)$.
+By (6) and $v/2\le\log(1+v)\le v$ on $[0,1]$,
+$G_X\le 3\cdot10^{-6}G_Y$. It follows that
+\[
+              H(\la(VW))\longrightarrow G_X-sG_Y-tG_Z<0,
+\]
+contradicting (5). This proves the asserted ordering restriction.
+The gain is small at long common prefixes, but its \emph{sign} survives
+comparisons at arbitrary depth.
+
+\lead{Balance.}
+Relabel $n,n+2$ by $0,1$. The union of the minimizing supports is jointly
+balanced. The counts of ones in two blocks of the same length differ by
+at most one. Indeed choose a shortest violating pair, larger count first.
+Its discrepancy is exactly two by deleting the first letter. Splitting
+at any interior position shows each proper nonempty prefix and its
+complementary suffix have discrepancy one. Thus the blocks are
+$1v1$ and $0v0$ with the same $v$. Cutting just after their first letters
+violates the ordering restriction.
+
+In particular every minimizing measure has the same frequency $\rho$ of
+ones, since the mean counts on length-$m$ blocks differ by at most one for
+all $m$. This frequency depends continuously on $a$. Any weak limit of
+minimizers as $a_j\to a$ minimizes the limiting potential by continuity.
+The endpoint frequencies are one and zero, so every frequency occurs.
+
+\lead{Realization.}
+A current in the contact set of (5) can have neither a bad jump nor a
+sign change by (4) and the cylinder argument of Section 2. It has no
+component on $A$. Up to reversal we have exactly the positive preferred
+binary shift. Return times to $F$ are bounded above and below for fixed
+$n$. Inducing on $F$ gives an invariant probability up to normalization.
+Conversely suspending and symmetrizing gives a current. The mean vector
+per return is $\int(\phi_X,\phi_Y,\phi_Z)\,d\nu$, first on cycles and
+then by periodic approximation. Its contact condition is precisely (5).
+
+\newpage
+\sect{6\enspace{\small continued}}{One current at every frequency}
+
+Write $S_0=0$, $S_{j+1}-S_j=x_j$ for the relabeled two-sided code.
+Each length-$m$ block in a minimizing support has either $\lfloor m\rho\rfloor$
+or $\lceil m\rho\rceil$ ones, by balance and integration. In the integral
+case every such block has exactly $m\rho$ ones, since each occurring
+cylinder has positive measure in some minimizing measure of this same
+frequency.
+
+\lead{Irrational frequency.}
+The numbers $S_j-j\rho$ have pairwise differences strictly less than one
+in absolute value. Their fractional parts are dense in the circle, so
+their supremum $\theta$ and infimum differ by exactly one.
+In particular $0\le\theta\le1$ and
+$S_j\le\theta+j\rho\le S_j+1$. Modulo one, $\theta$ is a measurable
+phase since $\theta(\sigma x)=\theta(x)+\rho-x_0$. Its distribution is Lebesgue
+measure by unique ergodicity of irrational rotation. Off the null set
+where some $\theta+j\rho$ is integral, the entire code is therefore
+\[
+ x_j=\lfloor\theta+(j+1)\rho\rfloor-\lfloor\theta+j\rho\rfloor .  \tag{8}
+\]
+Thus the only minimizing probability is the Sturmian measure at that
+frequency. No periodic component is possible.
+
+\lead{Rational frequency.}
+At $\rho=p/d$ in lowest terms every $d$-block has $p$ ones. Subtracting
+successive counts proves $d$-periodicity. Now $S_j-j\rho$ is periodic
+with range of diameter less than one. Take its maximum for $\theta$ to
+obtain (8) exactly. The code is constant on each half-open phase interval
+$[l/d,(l+1)/d)$, and rotation by $p/d$ permutes these intervals transitively.
+The result is one periodic orbit and a unique invariant probability,
+including at the two constant words. The return parity here is fixed,
+so a single orbit represents one primitive unoriented closed geodesic.
+
+\lead{The arc.}
+Let $L_i(\rho)$ be the integral of $\phi_i$ on the probability in (8),
+with uniform phase. This is continuous, by convergence on every finite
+cylinder outside the finitely many phase endpoints. Every
+$[L(\rho)]$ is exposed, with just one projective realizing current.
+Two different frequencies cannot give the same point, since the
+corresponding measures would minimize for a common form, violating
+joint balance. Successive odd alphabets meet precisely at their common
+constant symbol. Indeed the equality description forces support in
+the intersection of the alphabets. Nonadjacent alphabets cannot meet.
+
+Combining parameters by $x=n+2\rho$ gives a single arc from $B$ to $A$,
+the latter in the limit since $L(\rho)=nh+O(1)$ uniformly as $n\to\infty$.
+No finite parameter gives $A$ since every supporting form in (1) has
+$H(h)>0$. All points before the limit are exposed, so the arc contains
+no line segment. All except $B$ have a leg of size at least three with
+positive probability. Their realizing currents have positive
+self-intersection by Section 2.

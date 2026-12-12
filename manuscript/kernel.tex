@@ -1,0 +1,100 @@
+\newpage
+\bk{8. Intersection numbers}{kernel}
+\sect{8}{An intersection formula}
+
+Let $\mu_x$ be the forward current of Section 6 normalized per return
+to $F$, for $1\le x<\infty$. Write $i$ for the current intersection
+pairing. On closed curves it counts ordered pairs of transversely crossing lifts modulo
+the deck group, so the diagonal counts each geometric self-crossing
+twice. We claim
+\[
+                  \boxed{\ i(\mu_x,\mu_y)=\min\{x,y\}-1.\ }
+\]
+In particular, for $x=n+2p/d$ as in Section 6, with $p/d$ reduced,
+the primitive period $W_x$ has current $d\mu_x$ and
+\[
+       i_{\rm self}(W_x)=\tfrac12 d^2(x-1)
+                        =\tfrac{n-1}{2}d^2+pd .
+\]
+Thus the primitive curves approaching any fixed irrational parameter
+have quadratically many crossings in their return periods.
+
+\lead{The two kinds of crossing.}
+First take rational $x\ge y>1$ and periods $d,e$.
+Write the respective jumps as $2m_i+1,2m'_j+1$, indexing cyclically.
+The means of $m,m'$ are $u=(x-1)/2$ and $v=(y-1)/2$.
+By (8) every block of length $l$ in $m$ has sum $\lfloor lu\rfloor$
+or $\lceil lu\rceil$, and likewise for $m'$ and $v$.
+This description works even for different alphabets.
+
+In the universal cover the lifts of $F$ separate the core into strips.
+Their dual graph is a tree since each lifted segment separates.
+A forward axis traces a simple path in this tree, entering each strip
+at an even segment and leaving at an odd one. Two such paths have
+connected intersection and traverse any common edge in the same direction.
+
+If crossing axes share no edge, they share exactly one strip.
+In it the four endpoint segments are distinct. The chords cross exactly
+when their endpoints alternate on the outer boundary, by convexity.
+Suppose the first axis starts farther left. Modulo the strip stabilizer,
+which translates indices by two, the starts are then $0,2t$ and the test is
+\[
+       0<2t<2m_i+1<2t+2m'_j+1
+       \quad\Longleftrightarrow\quad
+       \max(0,m_i-m'_j)<t\le m_i .
+\]
+Each choice of the two cuts $i,j$ and this displacement determines
+the lifts uniquely. Counting both orders of the starts thus gives
+$2\sum_{i,j}\min(m_i,m'_j)$, including translates of a single leg.
+
+\newpage
+\sect{8\enspace{\small continued}}{Crossings along shared itineraries}
+
+\lead{The last common seam.}
+Distinct periodic axes sharing an edge have a last common edge.
+Indeed an infinite common tail would make their periodic codes
+identical in a common frame, hence the axes identical.
+Move this last seam to a fixed lift of $F$. Its stabilizer is trivial,
+so the pairs in question are indexed exactly by pairs of cuts $i,j$
+with $\Delta_{ij}=m_i-m'_j\ne0$. Different outgoing jumps force
+immediate separation in the tree.
+
+Follow the cycle of $(i,j)\mapsto(i+1,j+1)$, deleting zero differences.
+The current sign is the comparison of the two futures, and the previous
+surviving sign compares the reverse pasts. In the common frame of
+Section 5 the two $P$ endpoints are ordered by the former sign
+and the two $Q$ endpoints by the negative of the latter.
+The estimates of Section 6 apply to any two unequal positive odd jumps
+since their gap is at least two. As both $Q$'s lie below both $P$'s,
+the endpoints alternate precisely at a cyclic sign change.
+This counts a crossing just once per ordered pair even when the axes
+share many successive seams. An all-zero cycle contributes nothing.
+
+Along any $l$ successive steps before deletion, the sum of differences is
+at least $\lfloor lu\rfloor-\lceil lv\rceil\ge-1$. Hence each negative
+entry is $-1$, and between any two negatives in the repeated cycle
+there is a positive. There are exactly two sign changes per negative.
+Adding the two kinds of crossing gives
+\[
+ de\,i(\mu_x,\mu_y)
+ =2\sum_{i,j}\big(\min(m_i,m'_j)+\max(0,m'_j-m_i)\big)
+ =2de\,v .
+\]
+The cuff $\mu_1=B$ pairs to zero throughout. The phase formula (8)
+gives continuous cylinder probabilities, hence continuous currents by
+suspension, agreeing at the constant words where alphabets meet.
+Continuity of intersection now proves the formula for all parameters.
+
+\lead{Independence.}
+After shifting the origin to $1$ this is the Brownian covariance kernel.
+For any finite signed measure $\eta$ on a compact parameter interval,
+put $\nu=\int\mu_x\,d\eta(x)$. Then
+\[
+                 i(\nu,\nu)=\int_1^\infty \eta([t,\infty))^2\,dt .
+\]
+Indeed the kernel integrates the product of the two tail indicators.
+If this vanishes, left continuity of the tails forces $\eta$ to be
+supported at $1$. Thus the pairing is positive definite on the span
+for $x>1$. Moreover $\nu=0$ would then give $\eta(\{1\})B=0$, so
+$\eta=0$. Even including the cuff, distinct mixing measures give distinct
+currents.

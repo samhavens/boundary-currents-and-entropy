@@ -1,0 +1,156 @@
+\newpage
+\bk{13. An entropy obstruction in every dimension}{entropy}
+\sect{13}{An entropy obstruction in every dimension}
+
+The curved boundary above has uncountably many different aperiodic
+realizers. How complicated can a single realizing measure be? Here the
+same exchange of endpoints used in Section 6 gives a general obstruction.
+This part is independent of the construction. It is motivated by
+Canary and Kim's vanishing theorem for a pair of closed-surface
+representations \cite{CK}.
+
+Take any finite family of marked hyperbolic metrics on a compact
+orientable surface of negative Euler characteristic, closed or with
+geodesic boundary. Use indices $1,\ldots,d$. Suppose
+\[
+ H(v)=\sum_i h_i v_i,\qquad H\ne0,\qquad H\ge0\quad\text{on }\Lambda .
+\]
+An invariant probability of the oriented trapped geodesic flow gives a
+current by symmetrization. Use metric $1$ for time and denote its mean
+length vector by $L$, so $L_1=1$. A contact means $H(L)=0$.
+
+\lead{Cancellation theorem.}
+For every ergodic contact of positive metric entropy,
+\[
+             \boxed{\qquad\sum_{\{i:L_i=s\}}h_i=0
+                         \quad\text{for every }s.\qquad}        \tag{15}
+\]
+In particular every support with $H(\mathbf1)\ne0$ has only zero-entropy
+contacts, including mixtures. This applies to every support transferred
+by Section 11, with no dynamical assumption on the core.
+
+\lead{Counting consequence.}
+Let a nonempty closed face in the section $v_1=1$ be cut out by $H$
+with $H(\mathbf1)\ne0$. Or take an extreme point $v$ and any support
+through it for which (15) fails with $L=v$. For either target $K$, let
+$N(T,\epsilon)$ count closed classes of first length at most $T$ with
+normalized vector within $\epsilon$ of $K$. Then
+\[
+         \lim_{\epsilon\downarrow0}\limsup_{T\to\infty}
+                 \frac{\log(1+N(T,\epsilon))}{T}=0 .             \tag{16}
+\]
+The same holds for group elements with simultaneous basepoint
+displacements in place of lengths. Thus the directional growth indicator
+vanishes there. Section 15 proves this passage.
+
+\lead{In particular.}
+For three distinct metrics on a closed surface, (16) holds at
+\emph{every extreme point off the diagonal}. Indeed if all three
+coefficients are active, (15) forces all three lengths to coincide.
+If just two are active, (15) forces opposite equal coefficients,
+impossible by strict length-ratio domination in neither direction
+for distinct closed metrics \cite{T}. A single coefficient cannot support.
+The diagonal exception is real, as we will see.
+
+\newpage
+\sect{13\enspace{\small continued}}{Geodesics as a stationary process}
+
+We prove (15). A contact of positive entropy has many possible pasts
+for a typical future. Comparing two close futures in the exchange
+inequality will force a linear relation on those pasts. The key question
+is whether such a relation could be specific to the future chosen.
+Finite blocks of the past carry too little information to specify the
+future endpoint. This observation will leave only Möbius identifications
+between factors.
+
+\lead{Coding details.}
+Use a finite Markov section for the trapped flow, with bounded-to-one
+coding by a suspension over a two-sided shift of finite type, positive
+Hölder roof and small transverse rectangles. See \cite[Proposition
+6.2]{DS} and the Markov construction there. With boundary, work in the
+double and use the compact nonwandering set of the convex cocompact
+surface with funnels. This set is hyperbolic, locally maximal and
+transitive, as is also seen from the reduced paths in a free basis.
+Choose a shift-ergodic lift of the probability on the base of the
+suspension. Such a lift exists by first lifting the flow probability,
+averaging in time and taking an ergodic component, then inducing.
+The entropy rate $h$ of the shift is positive by the factor inequality
+and the suspension formula.
+
+Fix lifts of the rectangles to the universal cover. The deck change to
+the next lifted rectangle is locally constant in the code, by continuity
+of the return in the lifted flow and discreteness. After higher block
+recoding we have a one-step shift, and the change depends only on the
+current edge. Write $G_n$ for the product of the first $n$ changes,
+so the lifted return is in $G_n$ times its chosen rectangle. The future
+$F=(x_0,x_1,\ldots)$ determines the positive endpoint $f_i$ in each
+metric. The past $(\ldots,x_{-1},x_0)$ determines the negative endpoint
+$p_i$. Indeed a common prefix of length $n$ gives lifted orbits passing
+through the same bounded sets for $n$ steps, going a distance at least
+$cn-O(1)$. This gives endpoint error $O(e^{-cn})$ in a visual circle
+coordinate, also after changing metrics by equivariant quasi-isometries,
+by stability of quasi-geodesics. The past estimate is identical.
+
+Use finite affine charts on the endpoint circles, chosen separately at
+each symbol after refinement. The past and future ranges lie in bounded
+separated intervals. The future endpoint in any one metric has uniformly
+bounded multiplicity as a function of the future word at a fixed symbol.
+Indeed attach one common allowable past. Both endpoints are then fixed,
+so the oriented lifted orbit is fixed. It hits the small transverse
+flow box section at most once locally, and the suspension coding has
+bounded multiplicity. For a smaller rectangle inside a flow box the
+lifted line cannot return to it outside this local time interval, since
+distance along a hyperbolic line is elapsed time. The assertion holds
+also for pasts.
+
+\newpage
+\sect{13\enspace{\small continued}}{The exchange inequality}
+
+Use a basepoint $o_i$ in each plane and write $G_{n,i}$ for the deck
+product there. With $B_\xi(a,b)=\lim_{z\to\xi}(d(a,z)-d(b,z))$ put
+\[
+             \phi_i(F)= B_{f_i}(o_i,G_{1,i}o_i).
+\]
+This is a Hölder future function. The sum for $n$ steps is
+$B_{f_i}(o_i,G_{n,i}o_i)$ by equivariance. It differs from
+$d(o_i,G_{n,i}o_i)$ by $O(1)$ since the orbit points follow a ray
+to $f_i$ within bounded distance. On periods the sum is the actual
+translation length by the axis formula. Hence the vector of means
+$\ell_i^*=\int\phi_i$ equals $L$ times the mean roof. One can see
+this by approximating the invariant shift law by periodic mixtures,
+suspending with weights proportional to total time and using current
+continuity. In particular all $\ell_i^*>0$.
+
+All periodic sums of $\psi=\sum h_i\phi_i$ are nonnegative and its mean
+is zero. As in Section 6, the infimum $u$ of predecessor sums including
+the empty sum is finite and continuous. Here we work on the irreducible
+component carrying the measure, joining a word to itself by a uniformly
+bounded bridge when estimating its sum from below. The cost of a bridge
+and the sum of variations are bounded. Prefixes admissible before two
+futures with the same first letter are identical. Thus
+$\psi+u-u\circ\sigma\ge0$ with equality on the support.
+
+For almost every two-sided code take longer and longer returns to itself.
+The intervening words already close because the first symbol returns.
+Their periodic sums of $\psi$ tend to zero by telescoping and the
+summable variation tail. Their lifted axes tend to the given axis by
+the endpoint estimates. For two such axes with endpoints $(p,f)$ and
+$(q,g)$ in a common rectangle, concatenate the corresponding two deck
+products in the surface group. The product need not be a coded return.
+Its $H$-length is nevertheless nonnegative. In each factor divide the
+two matrices by their expanding eigenvalues. The rank-one projection
+calculation of (7) gives, on passing to the limit,
+\[
+       \boxed{\quad \sum_i h_i\log\left|
+          \frac{(g_i-p_i)(f_i-q_i)}{(f_i-p_i)(g_i-q_i)}
+                          \right|\ \ge0 .\quad}                   \tag{17}
+\]
+The limiting product trace is nonzero by separation of the endpoint
+ranges. The use of absolute values also permits reversing one orientation
+when the four differences remain nonzero.
+
+This inequality holds for all pasts in the respective conditional
+supports for a full set of futures. Indeed disintegrate the full set
+of recurrent calibrated codes and use continuity. The same proof
+works in different boxes or after applying deck transformations to
+either line wherever the displayed quotient is defined and nonzero.

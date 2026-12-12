@@ -1,0 +1,55 @@
+\newpage
+\sect{18\enspace{\small continued}}{A face one can read by hand}
+
+On a closed genus-three surface glue four pants according to the
+complete graph $K_4$. At one vertex put the common pants $P$.
+On the three opposite edges prescribe the length triples
+\[
+                A=(1,2,3),\qquad B=(3,2,1),\qquad C=(3/2,2,5/2).
+\]
+The middle metric is the midpoint in the chart above. The supporting
+form is $v_1-2v_2+v_3$. Use the section $v_2=1$ and horizontal
+coordinate $x=v_1$. The face and its entire growth function are
+\[
+   \tfrac12\le x\le\tfrac32,\qquad
+   \boxed{\quad\Psi(x,1,2-x)=\delta(P)\big(1-2|x-1|\big).\quad}
+\]
+The point $x=3/4$ is realized by the third cuff $C$, has positive
+growth $\delta(P)/2$, and yet its only ergodic realizations up to
+orientation are periodic. At almost every point of the face there is
+no ergodic realization at all.
+
+\begin{center}
+\begin{tikzpicture}[x=2.75cm,y=2.45cm,font=\small]
+\fill[teal!8] (0,0)--(2,1)--(4,0)--cycle;
+\draw[soft,densely dotted] (0,.5) node[left]{$\delta(P)/2$}--(1,.5)--(1,0)
+ (0,1) node[left]{$\delta(P)$}--(2,1)--(2,0);
+\draw[ink] (-.10,0)--(4.18,0) node[right]{$x$};
+\draw[teal,line width=1.5pt] (0,0)--(2,1)--(4,0);
+\foreach \p/\q/\a/\b in {0/0/A/{1/2},1/.5/C/{3/4},2/1/D/1,4/0/B/{3/2}}{
+\fill[teal] (\p,\q) circle (2.5pt) node[above=2pt,ink]{$\a$};
+\node[below=2pt] at (\p,0) {$\b$};}
+\fill[rust] (1,.5) circle (2.5pt);
+\end{tikzpicture}
+\end{center}
+\captext{Only the four marked points have ergodic realizing measures.
+The height records growth in shrinking cones and therefore also sees mixtures.}
+
+\lead{A boundary qualification concerning strict concavity.}
+The all-finite formulation in \cite[page 3, Theorem 1.1]{KOZ}, read
+literally on the closed cone, appears incompatible with this calculation.
+Distinct cuff data give Zariski density by \cite[Lemma 2.1]{DGK}.
+Convex cocompactness and the circle markings give Borel Anosovness. On either half of
+the displayed segment one has equality in concavity even between
+distinct positive values.
+
+The issue can be checked independently of our positive-growth proof.
+Use \cite[Theorem 7.4]{N} on the genus-two double of pants, with cuff
+vectors a sufficiently small common multiple of
+$u=(1,2,1),v=(1,2,2),w=(3,1,3/2)$, zero twists. The vectors are independent
+and $u+3v+2w=10D$. On the resulting face $[u,v]$ the first two lengths
+have maximal ratio $2$. Project the displacement count onto these two
+factors. Projection is injective on the group and preserves the first
+cutoff. Thus \cite[Corollary 1.2]{CK} already forces zero growth on the
+entire face. This issue leaves interior strict concavity untouched.
+See the interior argument in \cite[proof of Corollary C]{RW}.
